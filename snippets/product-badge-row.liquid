@@ -23,35 +23,120 @@
 -%}
 
 <div class="product-badge-row product-badge-row--{{ badge_context }}">
-  {% render 'discount-badge', product: product, variant: variant, badge_class: discount_badge_class %}
+  {%- if badge_context == 'pdp' -%}
+    {%- comment -%}
+      W-9 (2026-11-27, PDP redesign item 1): cap PDP at 3 total badges
+      (discount + extra + promotion combined), and drop a generic "SALE"
+      discount label when a more specific extra/campaign badge already
+      shows the same campaign on the same product. Card behavior (the
+      else branch here, and everything after this if/else) is unchanged.
+    {%- endcomment -%}
 
+    {%- assign badge_total_cap = 3 -%}
+    {%- assign badge_total_count = 0 -%}
+
+    {%- assign has_extra_value = false -%}
+    {%- for extra in product.metafields.custom_features.extra_storefront.value -%}
+      {%- capture extra_name_peek -%}{{ extra.name }}{%- endcapture -%}
+      {%- assign extra_name_peek = extra_name_peek | strip -%}
+      {%- if extra_name_peek != blank -%}
+        {%- assign has_extra_value = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- comment -%}
+      Only count a campaign promotion inside the promotion limit, so SALE is not
+      dropped for a campaign badge that never renders. The 3-badge cap needs no
+      check here: with no Extra, at most 2 promotions render.
+    {%- endcomment -%}
+    {%- assign has_campaign_promotion = false -%}
+    {%- assign promo_slot = 0 -%}
+    {%- if product.metafields.custom_features.promotion_storefront.value != blank -%}
+      {%- for promotion in product.metafields.custom_features.promotion_storefront.value -%}
+        {%- capture promo_name_peek -%}{{ promotion.name }}{%- endcapture -%}
+        {%- assign promo_name_peek = promo_name_peek | strip -%}
+        {%- if promo_name_peek != blank -%}
+          {%- if promotion.type == 'campaign' and promo_slot < maximum_promotions -%}
+            {%- assign has_campaign_promotion = true -%}
+          {%- endif -%}
+          {%- assign promo_slot = promo_slot | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+
+    {%- capture discount_badge_html -%}
+    {%- render 'discount-badge', product: product, variant: variant, badge_class: discount_badge_class -%}
+  {%- endcapture -%}
+    {%- assign discount_is_active = false -%}
+    {%- if discount_badge_html contains 'product-badge-row__badge--discount' -%}
+      {%- assign discount_is_active = true -%}
+    {%- endif -%}
+    {%- assign discount_is_generic = true -%}
+    {%- if discount_badge_html contains '%' -%}
+      {%- assign discount_is_generic = false -%}
+    {%- endif -%}
+
+    {%- assign show_discount = true -%}
+    {%- if discount_is_active and discount_is_generic -%}
+      {%- if has_extra_value or has_campaign_promotion -%}
+        {%- assign show_discount = false -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- if show_discount -%}
+      {{ discount_badge_html }}
+      {%- if discount_is_active -%}
+        {%- assign badge_total_count = badge_total_count | plus: 1 -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- else -%}
+    {% render 'discount-badge', product: product, variant: variant, badge_class: discount_badge_class %}
+  {%- endif -%}
+
+  {%- assign has_extra_badge = false -%}
   {%- for extra in product.metafields.custom_features.extra_storefront.value -%}
     {%- capture extra_name -%}{{ extra.name }}{%- endcapture -%}
     {%- assign extra_name = extra_name | strip -%}
 
     {%- if extra_name != blank -%}
-      <span
-        class="product-badge-row__badge product-badge-row__badge--extra"
-        title="{{ extra_name | escape }}"
-      >
-        <span class="product-badge-row__label">{{ extra_name | escape }}</span>
-      </span>
+      {%- if badge_context != 'pdp' or badge_total_count < badge_total_cap -%}
+        <span
+          class="product-badge-row__badge product-badge-row__badge--extra"
+          title="{{ extra_name | escape }}"
+        >
+          <span class="product-badge-row__label">{{ extra_name | escape }}</span>
+        </span>
+        {%- assign has_extra_badge = true -%}
+        {%- if badge_context == 'pdp' -%}
+          {%- assign badge_total_count = badge_total_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endif -%}
     {%- endif -%}
   {%- endfor -%}
 
-  {%- if product.metafields.custom_features.promotion_storefront.value != blank -%}
+  {%- assign show_promotion = true -%}
+  {%- if badge_context == 'card' and has_extra_badge -%}
+    {%- assign show_promotion = false -%}
+  {%- endif -%}
+
+  {%- if product.metafields.custom_features.promotion_storefront.value != blank and show_promotion -%}
     {%- for promotion in product.metafields.custom_features.promotion_storefront.value -%}
       {%- capture promotion_name -%}{{ promotion.name }}{%- endcapture -%}
       {%- assign promotion_name = promotion_name | strip -%}
 
       {%- if promotion_count < maximum_promotions and promotion_name != blank -%}
-        <span
-          class="product-badge-row__badge product-badge-row__badge--promotion"
-          title="{{ promotion_name | escape }}"
-        >
-          <span class="product-badge-row__label">{{ promotion_name | escape }}</span>
-        </span>
-        {%- assign promotion_count = promotion_count | plus: 1 -%}
+        {%- if badge_context != 'pdp' or badge_total_count < badge_total_cap -%}
+          <span
+            class="product-badge-row__badge product-badge-row__badge--promotion{% if badge_context == 'pdp' and promotion.type == 'merchandising' %} product-badge-row__badge--merchandising{% endif %}"
+            title="{{ promotion_name | escape }}"
+          >
+            <span class="product-badge-row__label">{{ promotion_name | escape }}</span>
+          </span>
+          {%- assign promotion_count = promotion_count | plus: 1 -%}
+          {%- if badge_context == 'pdp' -%}
+            {%- assign badge_total_count = badge_total_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endif -%}
       {%- endif -%}
     {%- endfor -%}
   {%- endif -%}
@@ -73,21 +158,53 @@
     margin-bottom: 0.375rem;
   }
 
+  /* v3 position (DEC-22/DEC-23): bottom-left hug-content overlay, never full-width */
+  .product-badge-row--card {
+    position: absolute;
+    top: auto;
+    left: 0.625rem;
+    right: auto;
+    bottom: 0.625rem;
+    z-index: 2;
+    margin-bottom: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    width: auto;
+    max-width: calc(100% - 12px);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /* Color refined (2026-11-26, Gemini follow-up, owner-approved): true near-black #1A1A1A, replacing Carbon #2B3C48 which read as slate-blue under "BLACK FRIDAY" */
+  .product-badge-row--card .product-badge-row__badge--extra {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+  }
+
+  .product-badge-row--card .product-badge-row__badge--promotion {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+  }
+
   .product-badge-row__badge {
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
     max-width: 100%;
     min-width: 0;
-    padding: 0.25rem 0.5rem;
+    padding: 0.3125rem 0.5625rem;
     overflow: hidden;
-    border: 1px solid var(--product-badge-border-color);
     border-radius: 0.125rem;
     background-color: var(--product-badge-background-color);
     color: var(--product-badge-text-color);
     line-height: 1rem;
     text-transform: uppercase;
     white-space: nowrap;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   .product-badge-row__label {
@@ -107,6 +224,14 @@
     font-weight: 700;
   }
 
+  /* Discount badge color (DEC-15/DEC-16, final): minimal darken for AA contrast.
+     Scoped under .product-badge-row so it beats .product-discount-badge in
+     section-main-product.css, which loads later and reset the PDP badge to #EC0009. */
+  .product-badge-row .product-badge-row__badge--discount {
+    background: #dc350e;
+    border-color: #dc350e;
+  }
+
   .product-badge-row__badge--extra,
   .product-badge-row__badge--promotion {
     --product-badge-background-color: transparent;
@@ -116,5 +241,66 @@
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 0.01em;
+  }
+
+  /* Responsive sizing refined (2026-11-26, Gemini follow-up, owner-approved): mobile badges tightened, scaled up above md/lg (768px/1024px, this theme's own breakpoint convention) */
+  .product-badge-row--card .product-badge-row__badge--discount {
+    font-size: 12px;
+  }
+
+  .product-badge-row--card .product-badge-row__badge--extra,
+  .product-badge-row--card .product-badge-row__badge--promotion {
+    font-size: 11px;
+  }
+
+  @media (min-width: 768px) {
+    .product-badge-row--card .product-badge-row__badge--discount {
+      font-size: 13px;
+    }
+
+    .product-badge-row--card .product-badge-row__badge--extra,
+    .product-badge-row--card .product-badge-row__badge--promotion {
+      font-size: 12px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .product-badge-row--card .product-badge-row__badge--discount {
+      font-size: 14px;
+    }
+  }
+
+  /* W-9 (2026-11-27, PDP redesign items 2/3/4): horizontal row + spacing
+   on PDP only (card keeps its own vertical-stack rules above, untouched),
+   and unify PDP Extra/Promotion to the same solid-fill pill the card
+   uses -- today PDP badges render with the plain bordered/transparent
+   base style below, not the card's solid near-black fill. */
+  .product-badge-row--pdp {
+    gap: 0.375rem;
+    margin-bottom: 0.625rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-badge-row--pdp {
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  .product-badge-row--pdp .product-badge-row__badge--extra,
+  .product-badge-row--pdp .product-badge-row__badge--promotion {
+    background: #1a1a1a;
+    border-color: #1a1a1a;
+    color: #fff;
+  }
+
+  /* New third style (DEC-33/Q-16, owner-approved path (b)): evergreen
+   merchandising/social-proof tags (e.g. Bestsellers) get a light-grey
+   fill, distinct from the near-black campaign/extra pills above. Source
+   order after the rule above lets this win for badges carrying both
+   classes. */
+  .product-badge-row--pdp .product-badge-row__badge--merchandising {
+    background: #f2f2f2;
+    border-color: #f2f2f2;
+    color: #1a1a1a;
   }
 {% endstylesheet %}
