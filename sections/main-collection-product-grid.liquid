@@ -34,10 +34,26 @@
     padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
   }
 
+  /* Badges now overlay the photo, so the grid needs its own row spacing.
+     Column gap stays as is: a wider gap changes the column count at the breakpoints. */
+  #product-grid {
+    row-gap: 28px;
+  }
+
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
+    }
 
+    #product-grid {
+      row-gap: 44px;
+    }
+
+    /* The badge sits on the photo's bottom edge; 12px (mb-3) made it touch the title. */
+    @layer utilities {
+      #product-grid .card-product-northfinder__media {
+        margin-bottom: 16px !important;
+      }
     }
   }
 

@@ -26,8 +26,6 @@
   {%- endif -%}
   <div class="card-wrapper h-full">
     <div class="relative flex h-full flex-col">
-      {% render 'product-badge-row', product: card_product, context: 'card', promotion_limit: 2 %}
-
       {%- if card_product.media.size > 0 -%}
         {%- liquid
           # Canonical front-first order, color-aware:
@@ -189,6 +187,7 @@
         -%}
 
         <div class="card-product-northfinder__media relative mb-3 overflow-hidden">
+          {% render 'product-badge-row', product: card_product, context: 'card', promotion_limit: 2 %}
           <a
             href="{{ card_url }}"
             class="card-product-northfinder__link"
@@ -221,6 +220,7 @@
       {%- else -%}
         {%- comment -%} Product has no media - show placeholder with consistent dimensions {%- endcomment -%}
         <div class="card-product-northfinder__media relative mb-3 overflow-hidden">
+          {% render 'product-badge-row', product: card_product, context: 'card', promotion_limit: 2 %}
           <a
             href="{{ card_url }}"
             class="card-product-northfinder__link block"
