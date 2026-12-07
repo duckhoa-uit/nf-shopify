@@ -6,7 +6,10 @@
 .mega-menu__list--v2 {
   grid-template-columns: repeat(var(--mega-menu-cols, 6), minmax(0, max-content));
   justify-content: space-between;
-  gap: 2rem 2.5rem;
+  /* Column gap is a minimum: space-between spreads any leftover width, so at
+     1440px the gaps still render ~38px. 2.5rem made the row 9px too wide there
+     and the grid squeezed the longest heading onto two lines. */
+  gap: 2rem;
   max-width: none;
 }
 
@@ -24,6 +27,7 @@
   display: inline-flex;
   align-items: flex-start;
   gap: 0.5rem;
+  text-wrap: balance; /* narrow screens: two even lines, not one word + arrow */
 }
 
 .mega-menu__list--v2 .mega-menu__heading .mega-menu-icon {
@@ -103,9 +107,9 @@
   display: block;
   overflow: hidden;
   border-radius: 0.375rem;
-  color: #fff;
+  color: var(--color-white, #fff);
   text-decoration: none;
-  background: #121212;
+  background: var(--color-foreground, #121212);
 }
 
 .mm-promo__img {
@@ -164,7 +168,7 @@
 .mm-akt--desktop .mm-akt__block--looks {
   grid-column: 1 / -1;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-gray-200, #e5e5e5);
+  border-top: 1px solid var(--color-border-light, #e0dfdf);
 }
 
 .mm-akt__title {
@@ -173,7 +177,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-gray-600, #6b6b6b);
+  color: var(--color-gray-700, #666);
 }
 
 .mm-akt__activities,
@@ -220,8 +224,9 @@
   gap: 0.375rem;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
-  background: #fff;
-  color: #121212;
+  background: var(--color-white, #fff);
+  box-shadow: 0 0 0 1px var(--color-border-light, #e0dfdf); /* edge on white product shots */
+  color: var(--color-foreground, #121212);
   font-weight: 600;
   font-size: 0.875rem;
 }
@@ -241,7 +246,7 @@
   display: grid;
   grid-template-columns: 7rem 1fr;
   overflow: hidden;
-  border: 1px solid var(--color-gray-200, #e5e5e5);
+  border: 1px solid var(--color-border-light, #e0dfdf);
   border-radius: 0.375rem;
   color: inherit;
   text-decoration: none;
@@ -322,6 +327,34 @@
   scroll-snap-align: start;
 }
 
+/* Fade the right edge while more outfits sit past it. The timeline is inactive
+   when the row fits, so --mm-looks-fade stays 0 and nothing fades. */
+@property --mm-looks-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@supports (animation-timeline: scroll()) {
+  .mm-akt__looks {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--mm-looks-fade)), transparent);
+    animation: mm-looks-fade linear both;
+    animation-timeline: scroll(self inline);
+  }
+
+  @keyframes mm-looks-fade {
+    from {
+      --mm-looks-fade: 4rem;
+    }
+    95% {
+      --mm-looks-fade: 4rem;
+    }
+    to {
+      --mm-looks-fade: 0px;
+    }
+  }
+}
+
 .mm-akt__look {
   display: flex;
   flex-direction: column;
@@ -344,7 +377,7 @@
   font-size: 0.6875rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--color-gray-600, #6b6b6b);
+  color: var(--color-gray-700, #666);
 }
 
 .mm-akt__look-title {
@@ -375,7 +408,7 @@
   overflow: hidden;
   border-radius: 0.375rem;
   background: var(--color-gray-100, #f5f5f5);
-  color: #121212;
+  color: var(--color-foreground, #121212);
   text-decoration: none;
   cursor: pointer;
 }
@@ -401,9 +434,13 @@
   font-size: 0.9375rem;
 }
 
+.mm-tile:not(.mm-tile--red):active {
+  background: var(--color-gray-200, #f0f0f0);
+}
+
 .mm-tile--red {
   background: var(--color-accent);
-  color: #fff;
+  color: var(--color-white, #fff);
 }
 
 .mm-tile__media--red {
@@ -425,7 +462,7 @@
 }
 
 .mm-list > li {
-  border-bottom: 1px solid var(--color-gray-200, #ebebeb);
+  border-bottom: 1px solid var(--color-border-light, #e0dfdf);
 }
 
 .mm-list summary {
@@ -449,6 +486,10 @@
   cursor: pointer;
 }
 
+.mm-row:active {
+  background-color: var(--color-gray-50, #f9f9f9);
+}
+
 .mm-row__label {
   flex: 1;
   min-width: 0;
@@ -457,7 +498,7 @@
 .mm-row__chevron {
   font-size: 1.25rem;
   line-height: 1;
-  color: var(--color-gray-500, #9a9a9a);
+  color: var(--color-gray-700, #666); /* ≥3:1 on white: it says the row opens a level */
 }
 
 .mm-row--red {
@@ -508,7 +549,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--color-gray-600, #6b6b6b);
+  color: var(--color-gray-700, #666);
 }
 
 .mm-list__heading a {
@@ -531,7 +572,7 @@
   min-height: 3.25rem;
   padding: 0 1rem;
   background: rgb(var(--color-base-background, 255, 255, 255));
-  border-bottom: 1px solid var(--color-gray-200, #ebebeb);
+  border-bottom: 1px solid var(--color-border-light, #e0dfdf);
 }
 
 .mm-drawer__back {
@@ -575,8 +616,8 @@
   margin: 0.75rem 1rem;
   padding: 0.75rem 1rem;
   border-radius: 0.25rem;
-  background: #121212;
-  color: #fff;
+  background: var(--color-foreground, #121212);
+  color: var(--color-white, #fff);
   font-weight: 600;
   font-size: 0.9375rem;
   text-decoration: none;
