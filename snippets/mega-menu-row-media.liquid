@@ -1,0 +1,30 @@
+{% doc %}
+  44px media square for a mobile menu row: JSON thumb, else icon, else (when
+  allow_image) the linked collection/page image. Outputs nothing when none apply.
+
+  @param {object} st - links[<key>] from the mega menu JSON
+  @param {object} link - menu link
+  @param {boolean} [allow_image] - fall back to the link's own image
+
+  @example
+  {% render 'mega-menu-row-media', st: cst, link: childlink, allow_image: true %}
+{% enddoc %}
+{%- liquid
+  assign has_img = false
+  if allow_image
+    if link.object.metafields.menu.image.value != blank or link.object.featured_image or link.object.image
+      assign has_img = true
+    endif
+  endif
+-%}
+{%- if st.thumb != blank -%}
+  <span class="mm-row__media">
+    {%- render 'mega-menu-image', src: st.thumb, width: 44, ratio: 1, class: 'mm-row__img', sizes: '44px' -%}
+  </span>
+{%- elsif st.icon != blank -%}
+  <span class="mm-row__media mm-row__media--icon">{% render 'mega-menu-icon', name: st.icon %}</span>
+{%- elsif has_img -%}
+  <span class="mm-row__media">
+    {%- render 'menu-link-image', link: link, size: 88, image_class: 'mm-row__img', widths: '44,88', sizes: '44px' -%}
+  </span>
+{%- endif -%}

@@ -1,0 +1,130 @@
+{% doc %}
+  One level-1 entry of the Phase 2 mobile drawer: a tile or a row. Opens level 2
+  (mega-menu-drawer-panel) when it has children or an activities panel, else
+  it is a plain link. Applies the campaign (label, menu, url) to its item.
+
+  @param {object} link - menu link
+  @param {string} tkey - handle path / JSON key
+  @param {object} mm - mega menu JSON
+  @param {boolean} camp_on - campaign active
+  @param {string} variant - 'tile' or 'row'
+  @param {boolean} [red] - red tile
+  @param {number} position - position for tracking
+
+  @example
+  {% render 'mega-menu-drawer-item', link: link, tkey: 'men', mm: mm, camp_on: false, variant: 'tile', position: 1 %}
+{% enddoc %}
+{%- liquid
+  assign tst = mm.links[tkey]
+  assign camp = mm.campaign
+  assign kids = link.links
+  assign t_url = link.url
+  assign t_typed = false
+  if link.type == 'http_link'
+    assign t_typed = true
+  endif
+  assign title = link.title | escape
+  assign all_label = tst.all_label
+  assign mode = 'list'
+  if tst.mobile == 'flat'
+    assign mode = 'flat'
+  endif
+  assign is_red = red
+  if tst.red
+    assign is_red = true
+  endif
+
+  if camp_on and camp.for == tkey
+    assign kids = linklists[camp.menu].links
+    capture title
+      render 'mega-menu-text', text: camp.label, fallback: link.title
+    endcapture
+    if camp.url != blank
+      assign t_url = camp.url
+      assign t_typed = true
+    endif
+    if camp.all_label != blank
+      assign all_label = camp.all_label
+    endif
+    assign mode = 'flat'
+    assign is_red = true
+  endif
+
+  assign panel = mm.panels[tkey]
+  if kids == blank and panel.type == 'activities'
+    assign mode = 'activities'
+  endif
+  assign opens = false
+  if kids != blank or mode == 'activities'
+    assign opens = true
+  endif
+-%}
+{%- capture href -%}{% render 'mega-menu-url', url: t_url, localize: t_typed %}{%- endcapture -%}
+{%- assign href = href | strip -%}
+
+{%- capture face -%}
+  {%- if variant == 'tile' -%}
+    {%- if is_red -%}
+      <span class="mm-tile__media mm-tile__media--red">
+        {%- if tst.icon != blank -%}
+          {% render 'mega-menu-icon', name: tst.icon, class: 'mm-tile__icon' %}
+        {%- else -%}
+          {% render 'mega-menu-icon', name: 'tag', class: 'mm-tile__icon' %}
+        {%- endif -%}
+      </span>
+    {%- else -%}
+      <span class="mm-tile__media">
+        {%- if tst.thumb != blank -%}
+          {% render 'mega-menu-image', src: tst.thumb, width: 240, ratio: 1.1, class: 'mm-tile__img', sizes: '33vw' %}
+        {%- else -%}
+          {% render 'menu-link-image', link: link, size: 512, image_class: 'mm-tile__img', widths: '256,512', sizes: '33vw' %}
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+    <span class="mm-tile__label">{{ title }}<span aria-hidden="true"> ›</span></span>
+  {%- else -%}
+    {% render 'mega-menu-row-media', st: tst, link: link %}
+    <span class="mm-row__label">{{ title }}</span>
+    {%- if opens -%}<span class="mm-row__chevron" aria-hidden="true">›</span>{%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture face_cls -%}
+  {%- if variant == 'tile' -%}mm-tile{% if is_red %} mm-tile--red{% endif %}{%- else -%}mm-row{% if opens %} mm-row--drill{% endif %}{% if is_red %} mm-row--red{% endif %}{%- endif -%}
+{%- endcapture -%}
+
+{%- if opens -%}
+  <details id="Details-mm-{{ tkey | handleize }}" class="mm-item mm-item--{{ variant }}">
+    <summary
+      class="{{ face_cls }}"
+      data-menu-level="1"
+      data-menu-path="{{ tkey }}"
+      data-menu-position="{{ position }}"
+    >
+      {{- face -}}
+    </summary>
+    {% render 'mega-menu-drawer-panel',
+      kids: kids,
+      tkey: tkey,
+      title: title,
+      href: href,
+      all_label: all_label,
+      mm: mm,
+      mode: mode,
+      panel: panel
+    %}
+  </details>
+{%- else -%}
+  <a
+    href="{{ href | default: '#' }}"
+    class="{{ face_cls }}"
+    data-menu-level="1"
+    data-menu-path="{{ tkey }}"
+    data-menu-position="{{ position }}"
+    {% if link.current %}
+      aria-current="page"
+    {% endif %}
+  >
+    {{- face -}}
+  </a>
+{%- endif -%}
