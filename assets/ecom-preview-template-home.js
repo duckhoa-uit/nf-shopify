@@ -1,4 +1,5 @@
-/* Publish by EComposer at 2026-12-07 07:48:03*/
+/* Publish by EComposer at 2026-12-07 07:51:52*/
+
                 if(window.location.search.indexOf("ecom-token=") < 0)
                 {
                     document.querySelector(".ecom-builder").innerHTML = '<h3 style="width:100%;display:block;text-align:center">This template for preview purposes only</h3>';
