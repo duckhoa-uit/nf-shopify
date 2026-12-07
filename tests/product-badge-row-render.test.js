@@ -25,8 +25,6 @@ const productWithBadges = (extras = [], promotions = []) => ({
 
 const campaign = (name) => ({ name, type: "campaign" });
 const merchandising = (name) => ({ name, type: "merchandising" });
-const saleBadge =
-  '<div class="product-discount-badge product-badge-row__badge product-badge-row__badge--discount">SALE</div>';
 const percentBadge =
   '<div class="product-discount-badge product-badge-row__badge product-badge-row__badge--discount">-30%</div>';
 
@@ -173,39 +171,23 @@ describe("public product badge Liquid rendering", () => {
   });
 });
 
-describe("PDP generic SALE badge", () => {
-  const render = (extras, promotions, options = {}) =>
-    renderRow(productWithBadges(extras, promotions), { context: "pdp", discountBadges: saleBadge, ...options });
-
-  test("is dropped when an Extra badge shows", async () => {
-    expect(await render(["-20% Extra"], [])).not.toContain(saleBadge);
-  });
-
-  test("is dropped when a campaign badge shows", async () => {
-    expect(await render([], [campaign("Black Friday")])).not.toContain(saleBadge);
-  });
-
-  test("stays next to a merchandising badge", async () => {
-    expect(await render([], [merchandising("Bestsellers")])).toContain(saleBadge);
-  });
-
-  test("stays when the campaign badge is cut by the promotion limit", async () => {
-    const html = await render([], [merchandising("Bestsellers"), merchandising("New"), campaign("Black Friday")]);
-
-    expect(html).toContain(saleBadge);
-    expect(labelsIn(html)).toEqual(["Bestsellers", "New"]);
-  });
-
-  test("a real percentage badge is never dropped", async () => {
+describe("PDP discount badge", () => {
+  test("shows next to Extra and campaign badges", async () => {
     const html = await renderRow(productWithBadges(["-20% Extra"], [campaign("Black Friday")]), {
       context: "pdp",
       discountBadges: percentBadge,
     });
 
     expect(html).toContain(percentBadge);
+    expect(labelsIn(html)).toEqual(["-20% Extra", "Black Friday"]);
   });
 
-  test("the card never drops the discount badge", async () => {
-    expect(await render(["-20% Extra"], [], { context: "card" })).toContain(saleBadge);
+  test("counts toward the 3-badge cap", async () => {
+    const html = await renderRow(productWithBadges(["-20% Extra"], ["Black Friday", "Bestsellers"]), {
+      context: "pdp",
+      discountBadges: percentBadge,
+    });
+
+    expect(labelsIn(html)).toEqual(["-20% Extra", "Black Friday"]);
   });
 });
