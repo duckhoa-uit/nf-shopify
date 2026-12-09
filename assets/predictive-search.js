@@ -21,7 +21,8 @@ class PredictiveSearch extends SearchForm {
       articles: this.decodeHtmlEntities(window.theme?.strings?.search?.articles || 'Articles'),
       products: this.decodeHtmlEntities(window.theme?.strings?.search?.products || 'Products'),
       no_results: this.decodeHtmlEntities(window.theme?.strings?.search?.no_results || 'No results found for {{ terms }}. Check the spelling or use a different word or phrase.'),
-      no_results_suggestion: this.decodeHtmlEntities(window.theme?.strings?.search?.no_results_suggestion || 'Try checking your spelling or using different words.')
+      no_results_suggestion: this.decodeHtmlEntities(window.theme?.strings?.search?.no_results_suggestion || 'Try checking your spelling or using different words.'),
+      view_all_results: this.decodeHtmlEntities(window.theme?.strings?.search?.view_all_results || 'View all results')
     };
 
     // Popper.js integration
@@ -77,8 +78,12 @@ class PredictiveSearch extends SearchForm {
   }
 
   onFormSubmit(event) {
-    // Always prevent form submission to avoid redirecting to search page
-    event.preventDefault();
+    // Enter on a highlighted suggestion opens that suggestion (handled on keyup), and an empty query goes nowhere.
+    // Otherwise let the form submit to the search results page.
+    const hasHighlightedOption = this.getAttribute('open') && this.querySelector('[aria-selected="true"]');
+    if (!this.getQuery().length || hasHighlightedOption) {
+      event.preventDefault();
+    }
   }
 
   onFormReset(event) {
@@ -315,6 +320,11 @@ class PredictiveSearch extends SearchForm {
         };
       })
       .filter(({ items }) => items.length);
+    const allResultsUrl = new URL(routes.search_url, window.location.origin);
+    allResultsUrl.searchParams.set('q', this.searchTerm);
+    allResultsUrl.searchParams.set('type', 'product');
+    allResultsUrl.searchParams.set('options[prefix]', 'last');
+    allResultsUrl.searchParams.set('options[unavailable_products]', 'last');
 
     const html = template`
     <div class="nf__predictive-search-results">
@@ -421,6 +431,16 @@ class PredictiveSearch extends SearchForm {
           })
           .filter(Boolean)}
       </div>
+      ${hasResults ? hyperHTML.wire()`
+        <a
+          id="predictive-search-view-all"
+          class="nf__predictive-search__view-all-button"
+          href="${allResultsUrl.toString()}"
+          role="option"
+          aria-selected="false"
+          tabindex="-1"
+        >${this.translations.view_all_results}</a>
+      ` : ''}
     </div>
   `;
 

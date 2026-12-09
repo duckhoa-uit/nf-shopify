@@ -1,0 +1,43 @@
+{% comment %}
+  "X of Y products" progress and the load-more button under the product grid (collection and search).
+
+  Accepts:
+  - paginate: {Object} Current paginate object
+  - products_per_page: {Number} Current page size
+
+  Usage:
+  {% render 'product-listing-count', paginate: paginate, products_per_page: products_per_page %}
+{% endcomment %}
+
+<div
+  class="product-count"
+  id="ProductCount"
+  data-total-count="{{ paginate.items }}"
+  data-current-page="{{ paginate.current_page }}"
+  data-default-per-page="{{ products_per_page }}"
+>
+  <p class="product-count-text">
+    <!-- Initial calculation will be updated by JavaScript -->
+    {% assign viewed_items = paginate.current_page | times: products_per_page %}
+    {% if viewed_items > paginate.items %}
+      {% assign viewed_items = paginate.items %}
+    {% endif %}
+    {{ 'products.facets.product_count' | t: viewed: viewed_items, total: paginate.items }}
+  </p>
+  <div class="product-count-progress">
+    <div
+      class="product-count-progress-bar"
+      style="width: {{ viewed_items | times: 100.0 | divided_by: paginate.items }}%"
+    ></div>
+  </div>
+</div>
+
+{%- if paginate.pages > 1 -%}
+  {% if paginate.next.url %}
+    <div class="view-more-container">
+      <button class="view-more-button" data-url="{{ paginate.next.url }}">
+        {{ 'products.facets.view_more' | t }}
+      </button>
+    </div>
+  {% endif %}
+{%- endif -%}

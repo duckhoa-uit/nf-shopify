@@ -34,7 +34,7 @@
             autocapitalize="off"
             spellcheck="false"
           >
-          <input type="hidden" name="options[prefix]" value="last">
+          {% render 'search-scope-inputs' %}
           <div class="absolute top-0 right-3 flex h-full flex-row items-center gap-4">
             <button
               type="reset"
@@ -46,7 +46,7 @@
               </span>
             </button>
             <button
-              type="button"
+              type="submit"
               class="flex cursor-pointer flex-col items-center justify-center"
               aria-label="{{ 'general.search.search' | t }}"
             >

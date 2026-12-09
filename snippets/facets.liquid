@@ -27,7 +27,7 @@
     assign results_url = results.url
   else
     assign terms = results.terms | escape
-    assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+    assign results_url = '?q=' | append: terms | append: '&type=product&options%5Bprefix%5D=last&options%5Bunavailable_products%5D=last&sort_by=' | append: sort_by
   endif
 -%}
 
@@ -39,8 +39,7 @@
         class="{% if filter_type == 'horizontal' %}facets__form{% else %}facets__form-vertical{% endif %}"
       >
         {%- if results.terms -%}
-          <input type="hidden" name="q" value="{{ results.terms | escape }}">
-          <input name="options[prefix]" type="hidden" value="last">
+          {% render 'search-scope-inputs', terms: results.terms %}
         {%- endif -%}
 
         {% if enable_filtering %}
@@ -94,7 +93,7 @@
 
                 <div class="active-filters">
                   <div id="active-filters" class="active-filters-list">
-                    {%- if collection.filters.size > 0 -%}
+                    {%- if results.filters.size > 0 -%}
                       {%- for filter in results.filters -%}
                         {%- unless filter.param_name == sale_off_filter_param -%}
                           {%- for active_value in filter.active_values -%}
@@ -142,7 +141,7 @@
                           {%- endif -%}
                         {% endif %}
                       {%- endfor -%}
-                      <a href="{{ collection.url }}?sort_by={{ collection.sort_by }}" class="clear-all-filters">
+                      <a href="{% if results.url %}{{ results.url }}?sort_by={{ results.sort_by }}{% else %}{{ results_url }}{% endif %}" class="clear-all-filters">
                         {{- 'products.facets.clear_all' | t -}}
                         <span class="svg-wrapper size-3 ml-2">
                           {{- 'icon-close.svg' | inline_asset_content -}}
@@ -767,8 +766,7 @@
             {% endif %}
 
             {%- if results.terms -%}
-              <input type="hidden" name="q" value="{{ results.terms | escape }}">
-              <input name="options[prefix]" type="hidden" value="last">
+              {% render 'search-scope-inputs', terms: results.terms %}
             {%- endif -%}
           </div>
         </form>
@@ -838,8 +836,7 @@
         {% endif %}
 
         {%- if results.terms -%}
-          <input type="hidden" name="q" value="{{ results.terms | escape }}">
-          <input name="options[prefix]" type="hidden" value="last">
+          {% render 'search-scope-inputs', terms: results.terms %}
         {%- endif -%}
       </form>
     </facet-filters-form>
