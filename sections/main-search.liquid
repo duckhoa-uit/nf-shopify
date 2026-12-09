@@ -53,6 +53,21 @@
   }
 {%- endstyle -%}
 
+{%- comment -%}
+  The page lists products only. A search form elsewhere (a page builder section, an old link) may submit
+  without type=product; reload with the product scope so the count and load more match the cards.
+{%- endcomment -%}
+<script>
+  (function () {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.get('q') || url.searchParams.get('type') === 'product') return;
+    url.searchParams.set('type', 'product');
+    url.searchParams.set('options[prefix]', 'last');
+    url.searchParams.set('options[unavailable_products]', 'last');
+    window.location.replace(url.toString());
+  })();
+</script>
+
 {%- liquid
   assign products_per_page = 24
   assign search_terms = search.terms | strip
