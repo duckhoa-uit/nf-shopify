@@ -211,8 +211,11 @@
   transition: transform 300ms ease;
 }
 
-.mm-akt__activity:hover .mm-akt__activity-img {
-  transform: scale(1.03);
+/* Touch browsers keep :hover on the last tapped or swiped item (sticky hover). */
+@media (hover: hover) {
+  .mm-akt__activity:hover .mm-akt__activity-img {
+    transform: scale(1.03);
+  }
 }
 
 .mm-akt__chip {
@@ -301,10 +304,12 @@
   font-size: 0.9375rem;
 }
 
-.mm-akt__brand-link:hover,
-.mm-akt__serie:hover .mm-akt__serie-title,
-.mm-akt__look:hover .mm-akt__look-title {
-  color: var(--color-accent);
+@media (hover: hover) {
+  .mm-akt__brand-link:hover,
+  .mm-akt__serie:hover .mm-akt__serie-title,
+  .mm-akt__look:hover .mm-akt__look-title {
+    color: var(--color-accent);
+  }
 }
 
 .mm-akt--desktop .mm-akt__brand-link .mm-row__media {
