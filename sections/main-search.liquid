@@ -70,8 +70,13 @@
 
 {%- liquid
   assign products_per_page = 24
+  comment
+    Shopify returns search.terms HTML-escaped already, so it is printed as is (no second escape).
+    raw_terms undoes that escape for building URLs.
+  endcomment
   assign search_terms = search.terms | strip
-  assign escaped_terms = search_terms | escape
+  assign escaped_terms = search_terms
+  assign raw_terms = search_terms | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&'
 -%}
 
 <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
@@ -94,7 +99,7 @@
               id="Search-In-Template"
               type="search"
               name="q"
-              value="{{ search_terms | escape }}"
+              value="{{ search_terms }}"
               placeholder="{{ 'general.search.search' | t }}"
               autocorrect="off"
               autocomplete="off"
@@ -181,7 +186,7 @@
                   <div class="search-page__empty">
                     {%- if active_filter_count > 0 -%}
                       {%- liquid
-                        assign encoded_terms = search_terms | url_encode
+                        assign encoded_terms = raw_terms | url_encode
                         assign clear_filters_url = routes.search_url | append: '?q=' | append: encoded_terms | append: '&type=product&options%5Bprefix%5D=last&options%5Bunavailable_products%5D=last'
                       -%}
                       <h2 class="title title--primary">

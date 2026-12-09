@@ -4,14 +4,15 @@
   Render inside every form that submits to the search page.
 
   Accepts:
-  - terms: {String} Current search terms (optional). When given, a hidden `q` input is added.
+  - terms: {String} Current search terms (optional), as Shopify returns them: already HTML-escaped.
+    When given, a hidden `q` input is added.
 
   Usage:
   {% render 'search-scope-inputs', terms: search.terms %}
 {% endcomment %}
 
 {%- if terms != blank -%}
-  <input type="hidden" name="q" value="{{ terms | escape }}">
+  <input type="hidden" name="q" value="{{ terms }}">
 {%- endif -%}
 <input type="hidden" name="type" value="product">
 <input type="hidden" name="options[prefix]" value="last">

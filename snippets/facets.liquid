@@ -26,7 +26,10 @@
   if results.url
     assign results_url = results.url
   else
-    assign terms = results.terms | escape
+    comment
+      results.terms comes back HTML-escaped; undo it, then URL-encode for the query string.
+    endcomment
+    assign terms = results.terms | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | url_encode
     assign results_url = '?q=' | append: terms | append: '&type=product&options%5Bprefix%5D=last&options%5Bunavailable_products%5D=last&sort_by=' | append: sort_by
   endif
 -%}
