@@ -18,8 +18,10 @@ Every check first confirmed `Shopify.theme.id === 212762788172` and `Shopify.the
 | 11 | Mobile 390×844: header search icon submits, dropdown has the link, no horizontal scroll | Pass: 204 results for "mikina" | `05-mobile-predictive.png`, `06-mobile-search-results.png` |
 | 12 | German locale (`shop.northfinder.com/de/search?q=jacke`) | Pass: translated header, sort and breadcrumb; product links keep `/de/` | `08-search-de.png` |
 | 13 | Collection regression (`/collections/panske-oblecenie-bundy`, filtered + sorted section HTML, draft vs live theme `190888247628`) | Pass: same 424 element signatures (same hash), same 24 products in the same order, 185 total | `07-collection-regression.png` |
+| 14 | 0 results for "9999999999" (desktop and 390 px) | Pass (2026-12-10): one no-results message (the duplicate suggestion line is gone), "Pokračovať v nákupe" button to `/collections/all`, no horizontal scroll | `09-no-results-continue-shopping.png` |
 
 Fixed during QA (in this PR):
 - `search.terms` is already HTML-escaped by Shopify. Escaping it again showed `&quot;` and re-sent a corrupted `q`. Removed the extra escape in the search page, the header inputs and the scope inputs; the facets "clear" URL now URL-encodes the raw term.
 - Card colour swatches on search results linked to `…&_ss=r?variant=…` (two `?`). They now use `&variant=` when the product URL already has a query string.
 - German count string had stray spaces (`" jacke "`); now `„jacke“`.
+- The no-results state repeated the spelling hint twice (`no_results` already says it in every locale). It now shows the message once plus a "Continue shopping" button (`general.continue_shopping`, already translated). The button has its own class because the load-more script hides and intercepts every `.view-more-button`.
