@@ -499,7 +499,8 @@
     {% sections 'header-group' %}
 
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-      {% capture ICART_FULL_PAGE_LAYOUT %}{{ content_for_layout }}{% endcapture %}{% include 'icart-variables', ICART_FULL_PAGE_LAYOUT: ICART_FULL_PAGE_LAYOUT %}
+      {% capture ICART_FULL_PAGE_LAYOUT %}{{ content_for_layout }}{% endcapture -%}
+      {%- include 'icart-variables', ICART_FULL_PAGE_LAYOUT: ICART_FULL_PAGE_LAYOUT %}
     </main>
 
     {% sections 'footer-group' %}
@@ -637,6 +638,7 @@
           products: `{{ 'templates.search.products' | t | escape }}`,
           no_results: `{{ 'templates.search.no_results' | t | escape }}`,
           no_results_suggestion: `{{ 'templates.search.no_results_suggestion' | t | escape }}`,
+          view_all_results: `{{ 'templates.search.view_all_results' | t | escape }}`,
         };
       </script>
       <script src="{{ 'predictive-search.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,67 @@
+{% comment %}
+  Stylesheets, scripts and grid styles shared by the product listing pages (collection and search).
+
+  Accepts:
+  - image_shape: {String} Card image shape setting
+  - quick_add: {String} Quick add setting ('none', 'standard', 'bulk')
+  - enable_filtering: {Boolean}
+  - enable_sorting: {Boolean}
+
+  Usage:
+  {% render 'product-listing-assets', image_shape: section.settings.image_shape, quick_add: section.settings.quick_add, enable_filtering: section.settings.enable_filtering, enable_sorting: section.settings.enable_sorting %}
+{% endcomment %}
+
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{% if image_shape == 'blob' %}
+  {{ 'mask-blobs.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
+
+{%- unless quick_add == 'none' -%}
+  {{ 'quick-add.css' | asset_url | stylesheet_tag }}
+{%- endunless -%}
+
+{%- if enable_filtering or enable_sorting -%}
+  <script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<script src="{{ 'product-card-hover.js' | asset_url }}" defer="defer"></script>
+
+{%- if quick_add == 'standard' -%}
+  <script src="{{ 'quick-add.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- if quick_add == 'bulk' -%}
+  <script src="{{ 'quick-add-bulk.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quantity-popover.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'quick-order-list.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+{%- style -%}
+  /* Badges now overlay the photo, so the grid needs its own row spacing.
+     Column gap stays as is: a wider gap changes the column count at the breakpoints. */
+  #product-grid {
+    row-gap: 28px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #product-grid {
+      row-gap: 44px;
+    }
+
+    /* The badge sits on the photo's bottom edge; 12px (mb-3) made it touch the title. */
+    @layer utilities {
+      #product-grid .card-product-northfinder__media {
+        margin-bottom: 16px !important;
+      }
+    }
+  }
+
+  .products-per-page-form {
+    margin-right: 1rem;
+  }
+{%- endstyle -%}

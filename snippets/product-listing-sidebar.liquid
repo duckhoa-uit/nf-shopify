@@ -1,0 +1,45 @@
+{% comment %}
+  Filter sidebar of the product listing pages (collection and search), with the mobile sort controls under it.
+
+  Accepts:
+  - results: {Object} Collection or Search object
+  - paginate: {Object} Current paginate object
+  - section_id: {String} Id of the rendering section
+  - has_products: {Boolean} Whether the current page has products
+  - enable_filtering: {Boolean}
+  - enable_sorting: {Boolean}
+  - products_per_page: {Number} Current page size
+  - action_url: {String} URL the products-per-page form submits to
+
+  Usage:
+  {% render 'product-listing-sidebar', results: collection, paginate: paginate, section_id: section.id, has_products: true, enable_filtering: true, enable_sorting: true, products_per_page: 24, action_url: collection.url %}
+{% endcomment %}
+
+{%- if enable_filtering and has_products -%}
+  <div class="filter-sidebar">
+    <aside
+      aria-labelledby="verticalTitle"
+      class="facets-wrapper"
+      id="main-collection-filters"
+      data-id="{{ section_id }}"
+    >
+      {% render 'facets',
+        results: results,
+        enable_filtering: enable_filtering,
+        enable_sorting: enable_sorting,
+        filter_type: 'vertical',
+        paginate: paginate,
+        show_price_filter: true,
+        price_filter_range_max: settings.price_filter_max
+      %}
+    </aside>
+    {%- if enable_sorting -%}
+      {% render 'product-listing-sort',
+        results: results,
+        variant: 'mobile',
+        products_per_page: products_per_page,
+        action_url: action_url
+      %}
+    {%- endif -%}
+  </div>
+{%- endif -%}

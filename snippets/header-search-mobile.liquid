@@ -47,7 +47,7 @@
               id="{{ input_id }}"
               type="search"
               name="q"
-              value="{{ search.terms | escape }}"
+              value="{{ search.terms }}"
               placeholder="{{ 'general.search.search' | t }}"
               {%- if settings.predictive_search_enabled -%}
                 role="combobox"
@@ -62,7 +62,7 @@
                 spellcheck="false"
               {%- endif -%}
             >
-            <input type="hidden" name="options[prefix]" value="last">
+            {% render 'search-scope-inputs' %}
             <button
               type="reset"
               class="field__button{% if search.terms == blank %} hidden{% endif %} right-9 h-8 w-6"
@@ -73,7 +73,7 @@
               </span>
             </button>
             <button
-              type="button"
+              type="submit"
               class="field__button top-1/2 h-8 -translate-y-1/2"
               aria-label="{{ 'general.search.search' | t }}"
             >

@@ -504,7 +504,7 @@
               {%- endif -%}
 
               <a
-                href="{{ card_product.url }}?variant={{ color_variant.id }}"
+                href="{{ card_product.url }}{% if card_product.url contains '?' %}&{% else %}?{% endif %}variant={{ color_variant.id }}"
                 class="bg-background variant-swatch hover:border-accent flex size-9 items-center justify-center overflow-hidden border-b-2 border-transparent transition-colors xl:size-[3.75rem]"
                 data-variant-id="{{ color_variant.id }}"
                 data-product-id="{{ card_product.id }}"

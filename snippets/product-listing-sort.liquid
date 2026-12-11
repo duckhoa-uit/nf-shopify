@@ -1,0 +1,142 @@
+{% comment %}
+  Products-per-page select and sort select of the product listing pages (collection and search).
+  Rendered twice: once in the header (desktop) and once under the filters (mobile).
+
+  Accepts:
+  - results: {Object} Collection or Search object
+  - variant: {String} 'desktop' or 'mobile'
+  - products_per_page: {Number} Current page size
+  - action_url: {String} URL the products-per-page form submits to
+
+  Usage:
+  {% render 'product-listing-sort', results: collection, variant: 'desktop', products_per_page: products_per_page, action_url: collection.url %}
+{% endcomment %}
+
+{%- liquid
+  assign is_search = false
+  if request.page_type == 'search'
+    assign is_search = true
+  endif
+
+  if variant == 'mobile'
+    assign id_suffix = 'Mobile'
+    assign container_class = 'sorting-container mt-2 md:hidden'
+  else
+    assign id_suffix = ''
+    assign container_class = 'sorting-container hidden md:flex'
+  endif
+
+  assign sort_by = results.sort_by | default: results.default_sort_by
+-%}
+
+<div class="{{ container_class }}">
+  <!-- Separate form for products per page (full page reload) -->
+  <form
+    method="get"
+    action="{{ action_url }}"
+    id="ProductsPerPageForm{{ id_suffix }}"
+    class="products-per-page-form"
+  >
+    <div class="products-per-page">
+      <label for="ProductsPerPage{{ id_suffix }}">{{ 'products.facets.products_per_page' | t }}</label>
+      <div class="select after:border-0 after:shadow-none">
+        <select
+          name="products_per_page"
+          id="ProductsPerPage{{ id_suffix }}"
+          class="select__select pl-[5px]"
+          onchange="handleProductsPerPageChange(this);"
+        >
+          {%- assign page_sizes = '24,48,120' | split: ',' -%}
+          {%- for page_size in page_sizes -%}
+            {%- assign size_value = page_size | plus: 0 -%}
+            <option
+              value="{{ size_value }}"
+              {% if products_per_page == size_value %}
+                selected
+              {% endif %}
+            >
+              {{ size_value }}
+            </option>
+          {%- endfor -%}
+        </select>
+        <span class="svg-wrapper">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+      </div>
+    </div>
+
+    <!-- Hidden inputs will be populated by JavaScript -->
+  </form>
+
+  <!-- Facets form for sorting only (AJAX) -->
+  <facet-filters-form class="facets">
+    <form class="facets-form" id="FacetSortForm{{ id_suffix }}">
+      <div class="facet-filters sorting">
+        <div class="facet-filters__field">
+          <div class="select after:border-0 after:shadow-none">
+            <select
+              name="sort_by"
+              class="facet-filters__sort select__select"
+              id="SortBy"
+              aria-describedby="a11y-refresh-page-message"
+            >
+              {%- if is_search -%}
+                {%- comment -%} Search sorts by relevance and price; Shopify returns the localized names. {%- endcomment -%}
+                {%- for option in results.sort_options -%}
+                  <option
+                    value="{{ option.value | escape }}"
+                    {% if option.value == sort_by %}
+                      selected="selected"
+                    {% endif %}
+                  >
+                    {{ option.name | escape }}
+                  </option>
+                {%- endfor -%}
+              {%- else -%}
+                <option
+                  value="manual"
+                  {% if results.sort_by == 'manual' %}
+                    selected="selected"
+                  {% endif %}
+                >
+                  {{ 'products.facets.sort_by.manual' | t }}
+                </option>
+                <option
+                  value="created-descending"
+                  {% if results.sort_by == 'created-descending' %}
+                    selected="selected"
+                  {% endif %}
+                >
+                  {{ 'products.facets.sort_by.created_descending' | t }}
+                </option>
+                <option
+                  value="price-ascending"
+                  {% if results.sort_by == 'price-ascending' %}
+                    selected="selected"
+                  {% endif %}
+                >
+                  {{ 'products.facets.sort_by.price_ascending' | t }}
+                </option>
+                <option
+                  value="price-descending"
+                  {% if results.sort_by == 'price-descending' %}
+                    selected="selected"
+                  {% endif %}
+                >
+                  {{ 'products.facets.sort_by.price_descending' | t }}
+                </option>
+              {%- endif -%}
+            </select>
+            <span class="svg-wrapper">
+              {{- 'icon-caret.svg' | inline_asset_content -}}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {%- if is_search -%}
+        {% render 'search-scope-inputs', terms: results.terms %}
+      {%- endif -%}
+    </form>
+  </facet-filters-form>
+</div>
