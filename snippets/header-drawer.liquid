@@ -9,8 +9,12 @@
   - Tile images come from link.object.featured_image (auto for collections),
     with optional override via metafield `menu.image`.
 
+  Phase 2: when `mm` (mega menu JSON) is passed, the navigation part is
+  rendered by mega-menu-drawer instead; account, blog/FAQ and localization
+  stay the same.
+
   Usage:
-  {% render 'header-drawer' %}
+  {% render 'header-drawer', mm: mm %}
 {% endcomment %}
 
 {%- liquid
@@ -44,84 +48,124 @@
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">
-          <nav class="menu-drawer__navigation" aria-label="{{ 'sections.header.menu' | t }}">
-            {%- if hero_links.size > 0 -%}
-              <div class="menu-drawer__hero">
-                {%- for link in hero_links -%}
-                  {%- if link.links != blank -%}
-                    <details id="Details-menu-drawer-hero-{{ forloop.index }}">
-                      <summary class="menu-drawer__tile" id="HeaderDrawer-{{ link.handle }}">
+          <nav
+            class="menu-drawer__navigation{% if mm != blank %} mm-nav{% endif %}"
+            aria-label="{{ 'sections.header.menu' | t }}"
+          >
+            {%- if mm != blank -%}
+              {% render 'mega-menu-drawer', menu: section.settings.menu, mm: mm %}
+            {%- else -%}
+              {%- if hero_links.size > 0 -%}
+                <div class="menu-drawer__hero">
+                  {%- for link in hero_links -%}
+                    {%- if link.links != blank -%}
+                      <details id="Details-menu-drawer-hero-{{ forloop.index }}">
+                        <summary class="menu-drawer__tile" id="HeaderDrawer-{{ link.handle }}">
+                          {% render 'menu-link-image', link: link %}
+                          <span class="menu-drawer__tile-label">
+                            {{ link.title | escape }}
+                            <span class="svg-wrapper">{{- 'chevron-right.svg' | inline_asset_content -}}</span>
+                          </span>
+                        </summary>
+                        {% render 'menu-drawer-panel', link: link %}
+                      </details>
+                    {%- else -%}
+                      <a href="{{ link.url }}" class="menu-drawer__tile">
                         {% render 'menu-link-image', link: link %}
                         <span class="menu-drawer__tile-label">
                           {{ link.title | escape }}
                           <span class="svg-wrapper">{{- 'chevron-right.svg' | inline_asset_content -}}</span>
                         </span>
-                      </summary>
-                      {% render 'menu-drawer-panel', link: link %}
-                    </details>
-                  {%- else -%}
-                    <a href="{{ link.url }}" class="menu-drawer__tile">
-                      {% render 'menu-link-image', link: link %}
-                      <span class="menu-drawer__tile-label">
-                        {{ link.title | escape }}
-                        <span class="svg-wrapper">{{- 'chevron-right.svg' | inline_asset_content -}}</span>
-                      </span>
-                    </a>
-                  {%- endif -%}
-                {%- endfor -%}
-              </div>
-            {%- endif -%}
-
-            {%- if list_links.size > 0 -%}
-              <hr class="menu-drawer__divider">
-
-              <ul class="menu-drawer__menu has-submenu list-menu flex flex-col gap-7" role="list">
-                {%- for link in list_links -%}
-                  <li>
-                    {%- if link.links != blank -%}
-                      <details id="Details-menu-drawer-menu-item-{{ forloop.index | plus: hero_links.size }}">
-                        <summary
-                          id="HeaderDrawer-{{ link.handle }}"
-                          class="menu-drawer__menu-item list-menu__item link link--text focus-inset p-0 text-lg leading-5 font-bold"
-                        >
-                          <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>
-                            {{ link.title | escape }}
-                          </a>
-                          <span class="svg-wrapper">{{- 'chevron-right.svg' | inline_asset_content -}}</span>
-                        </summary>
-                        {% render 'menu-drawer-panel', link: link %}
-                      </details>
-                    {%- else -%}
-                      <a
-                        id="HeaderDrawer-{{ link.handle }}"
-                        href="{{ link.url }}"
-                        class="menu-drawer__menu-item list-menu__item link link--text focus-inset p-0 text-lg leading-5 font-bold"
-                        {% if link.current %}aria-current="page"{% endif %}
-                      >
-                        {{ link.title | escape }}
                       </a>
                     {%- endif -%}
-                  </li>
-                {%- endfor -%}
-              </ul>
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+
+              {%- if list_links.size > 0 -%}
+                <hr class="menu-drawer__divider">
+
+                <ul class="menu-drawer__menu has-submenu list-menu flex flex-col gap-7" role="list">
+                  {%- for link in list_links -%}
+                    <li>
+                      {%- if link.links != blank -%}
+                        <details id="Details-menu-drawer-menu-item-{{ forloop.index | plus: hero_links.size }}">
+                          <summary
+                            id="HeaderDrawer-{{ link.handle }}"
+                            class="menu-drawer__menu-item list-menu__item link link--text focus-inset p-0 text-lg leading-5 font-bold"
+                          >
+                            <a
+                              href="{{ link.url }}"
+                              {% if link.current %}
+                                aria-current="page"
+                              {% endif %}
+                            >
+                              {{ link.title | escape }}
+                            </a>
+                            <span class="svg-wrapper">{{- 'chevron-right.svg' | inline_asset_content -}}</span>
+                          </summary>
+                          {% render 'menu-drawer-panel', link: link %}
+                        </details>
+                      {%- else -%}
+                        <a
+                          id="HeaderDrawer-{{ link.handle }}"
+                          href="{{ link.url }}"
+                          class="menu-drawer__menu-item list-menu__item link link--text focus-inset p-0 text-lg leading-5 font-bold"
+                          {% if link.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{ link.title | escape }}
+                        </a>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
             {%- endif -%}
 
-            <div class="my-[1.5rem] w-full flex flex-col *:text-gray-600 *:my-0.5 *:leading-6 *:text-md *:font-bold px-6">
+            <div class="*:text-md my-[1.5rem] flex w-full flex-col px-6 *:my-0.5 *:leading-6 *:font-bold *:text-gray-600">
               {% if announcement_section.settings.blog_link != blank %}
-                <a class="text-base" href="{{ announcement_section.settings.blog_link }}">
+                <a
+                  class="text-base"
+                  href="{{ announcement_section.settings.blog_link }}"
+                  {% if mm != blank %}
+                    data-menu-level="1" data-menu-path="info/blog" data-menu-position="1"
+                  {% endif %}
+                >
                   {{- 'general.navigation.blog' | t | default: 'Blog' -}}
                 </a>
               {% else %}
-                <a class="text-base" href="{{ blog.url | default: '/blogs/news' }}">
+                <a
+                  class="text-base"
+                  href="{{ blog.url | default: '/blogs/news' }}"
+                  {% if mm != blank %}
+                    data-menu-level="1" data-menu-path="info/blog" data-menu-position="1"
+                  {% endif %}
+                >
                   {{- 'general.navigation.blog' | t | default: 'Blog' -}}
                 </a>
               {% endif %}
               {% if announcement_section.settings.faq_link != blank %}
-                <a class="text-base" href="{{ announcement_section.settings.faq_link }}">
+                <a
+                  class="text-base"
+                  href="{{ announcement_section.settings.faq_link }}"
+                  {% if mm != blank %}
+                    data-menu-level="1" data-menu-path="info/faq" data-menu-position="2"
+                  {% endif %}
+                >
                   {{- 'general.navigation.faq' | t | default: 'FAQ' -}}
                 </a>
               {% else %}
-                <a class="text-base" href="/pages/faq">{{ 'general.navigation.faq' | t | default: 'FAQ' }}</a>
+                <a
+                  class="text-base"
+                  href="/pages/faq"
+                  {% if mm != blank %}
+                    data-menu-level="1" data-menu-path="info/faq" data-menu-position="2"
+                  {% endif %}
+                >
+                  {{- 'general.navigation.faq' | t | default: 'FAQ' -}}
+                </a>
               {% endif %}
             </div>
           </nav>
@@ -129,26 +173,26 @@
           <hr class="menu-drawer__divider">
 
           <div class="menu-drawer__utility-links my-5 px-6">
-            <div class="flex flex-col w-full gap-y-3">
+            <div class="flex w-full flex-col gap-y-3">
               {% if customer %}
                 <a
                   href="{{ routes.account_url }}"
-                  class="w-full button h-[var(--control-height-md)] leading-7 flex items-center justify-center"
+                  class="button flex h-[var(--control-height-md)] w-full items-center justify-center leading-7"
                 >
-                  <span class="svg-wrapper size-5 mr-2">{{ 'icon-account.svg' | inline_asset_content }}</span>
+                  <span class="svg-wrapper mr-2 size-5">{{ 'icon-account.svg' | inline_asset_content }}</span>
                   {{ 'customer.account.title' | t | default: 'Customer Zone' }}
                 </a>
                 <a
                   href="{{ routes.account_logout_url }}"
-                  class="w-full button h-[var(--control-height-md)] bg-background text-foreground leading-7 flex items-center justify-center"
+                  class="button bg-background text-foreground flex h-[var(--control-height-md)] w-full items-center justify-center leading-7"
                 >
-                  <span class="svg-wrapper size-5 mr-2">{{ 'icon-logout.svg' | inline_asset_content }}</span>
+                  <span class="svg-wrapper mr-2 size-5">{{ 'icon-logout.svg' | inline_asset_content }}</span>
                   {{ 'customer.log_out' | t | default: 'Log out' }}
                 </a>
               {% else %}
                 <a
                   href="{{ routes.storefront_login_url }}"
-                  class="w-full button h-[var(--control-height-md)] leading-7 flex items-center justify-center"
+                  class="button flex h-[var(--control-height-md)] w-full items-center justify-center leading-7"
                 >
                   {{ 'customer.login_page.sign_in' | t | default: 'Login' }}
                 </a>

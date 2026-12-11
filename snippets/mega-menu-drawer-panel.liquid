@@ -1,0 +1,263 @@
+{% doc %}
+  Mobile drawer level 2 (and its level 3 panels), Phase 2.
+
+  Modes:
+    - list (default): "All …" button, then one row per group. A group with
+      links[<key>].mobile = "inline" shows its links as rows here (Výber,
+      Inšpirácia); other groups with children open level 3 (plain text list,
+      "All …" first and bold).
+    - flat (links[<top key>].mobile = "flat", and campaign menus): groups as
+      small headings with their links below, no level 3 (Akcie / Black Friday).
+    - activities (panels[<top key>].type = "activities"): image-led panel.
+  The back bar ("‹ Menu" + title) is sticky inside the scrolling panel.
+  Keeps the details > summary + .menu-drawer__submenu structure MenuDrawer
+  (global.js) relies on; every <button> inside a panel acts as "back".
+
+  @param {object} kids - links of the top-level item (blank for activities)
+  @param {string} tkey - top-level handle path
+  @param {string} title - panel title (escaped)
+  @param {string} href - top-level URL (already localized)
+  @param {object} all_label - JSON text for the "All …" button (optional)
+  @param {object} mm - mega menu JSON
+  @param {string} mode - 'list', 'flat' or 'activities'
+  @param {object} [panel] - panels[tkey] for activities mode
+
+  @example
+  {% render 'mega-menu-drawer-panel', kids: link.links, tkey: 'men', title: 'Muži', href: '/collections/men', mm: mm, mode: 'list' %}
+{% enddoc %}
+{%- liquid
+  assign cfg_links = mm.links
+  assign back_label = 'sections.header.menu' | t
+  assign all_link = blank
+  for childlink in kids
+    assign c_url = childlink.url
+    if c_url == href and childlink.links == blank
+      assign all_link = childlink
+      break
+    endif
+  endfor
+-%}
+<div
+  id="link-{{ tkey | handleize }}"
+  class="menu-drawer__submenu has-submenu gradient motion-reduce mm-drawer"
+  tabindex="-1"
+>
+  <div class="menu-drawer__inner-submenu{% if mode == 'list' %} mm-drawer__level-two-list{% endif %}">
+    <div class="mm-drawer__bar">
+      <button class="mm-drawer__back focus-inset" aria-expanded="true">
+        <span class="mm-drawer__back-icon" aria-hidden="true">‹</span>
+        <span>{{ back_label }}</span>
+      </button>
+      <h2 class="mm-drawer__title">{{ title }}</h2>
+    </div>
+
+    {%- if mode == 'activities' -%}
+      {% render 'mega-menu-panel-activities', panel: panel, key: tkey, layout: 'mobile' %}
+    {%- else -%}
+      {%- if href != blank -%}
+        {%- capture all_fallback -%}{{ 'mobile_menu.view_all' | t: title: title }}{%- endcapture -%}
+        <a
+          href="{{ href }}"
+          class="mm-drawer__all"
+          data-menu-level="2"
+          data-menu-path="{{ tkey }}"
+          data-menu-position="all"
+        >
+          {%- render 'mega-menu-text', text: all_label, fallback: all_fallback %} →</a
+        >
+      {%- endif -%}
+
+      <ul class="mm-list" role="list">
+        {%- for group in kids -%}
+          {%- liquid
+            if all_link != blank and group.handle == all_link.handle
+              continue
+            endif
+            assign gkey = tkey | append: '/' | append: group.handle
+            assign gst = cfg_links[gkey]
+            if gst.hide
+              continue
+            endif
+            assign g_mode = 'drill'
+            if mode == 'flat'
+              assign g_mode = 'flat'
+            elsif group.links == blank
+              assign g_mode = 'leaf'
+            elsif gst.mobile == 'inline'
+              assign g_mode = 'inline'
+            endif
+            assign g_typed = false
+            if group.type == 'http_link'
+              assign g_typed = true
+            endif
+          -%}
+          {%- capture g_href -%}{% render 'mega-menu-url', url: group.url, localize: g_typed %}{%- endcapture -%}
+          {%- assign g_href = g_href | strip -%}
+
+          {%- if g_mode == 'flat' -%}
+            <li class="mm-list__heading">
+              {%- if g_href != blank -%}
+                <a
+                  href="{{ g_href }}"
+                  data-menu-level="2"
+                  data-menu-path="{{ gkey }}"
+                  data-menu-position="{{ forloop.index }}"
+                >
+                  {{- group.title | escape -}}
+                </a>
+              {%- else -%}
+                {{ group.title | escape }}
+              {%- endif -%}
+            </li>
+          {%- endif -%}
+
+          {%- if g_mode == 'flat' or g_mode == 'inline' -%}
+            {%- for item in group.links -%}
+              {%- liquid
+                if g_href != blank and item.url == group.url
+                  continue
+                endif
+                assign ikey = gkey | append: '/' | append: item.handle
+                assign ist = cfg_links[ikey]
+                if ist.hide
+                  continue
+                endif
+                assign i_typed = false
+                if item.type == 'http_link'
+                  assign i_typed = true
+                endif
+              -%}
+              {%- capture i_href -%}{% render 'mega-menu-url', url: item.url, localize: i_typed %}{%- endcapture -%}
+              <li>
+                <a
+                  href="{{ i_href | strip | default: '#' }}"
+                  class="mm-row{% if ist.red %} mm-row--red{% endif %}{% if g_mode == 'flat' %} mm-row--plain{% endif %}"
+                  data-menu-level="3"
+                  data-menu-path="{{ ikey }}"
+                  data-menu-position="{{ forloop.index }}"
+                  {% if item.current %}
+                    aria-current="page"
+                  {% endif %}
+                >
+                  {%- unless g_mode == 'flat' -%}
+                    {% render 'mega-menu-row-media', st: ist, link: item %}
+                  {%- endunless -%}
+                  <span class="mm-row__label">{{ item.title | escape }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- elsif g_mode == 'leaf' -%}
+            <li>
+              <a
+                href="{{ g_href | default: '#' }}"
+                class="mm-row{% if gst.red %} mm-row--red{% endif %}"
+                data-menu-level="2"
+                data-menu-path="{{ gkey }}"
+                data-menu-position="{{ forloop.index }}"
+              >
+                {% render 'mega-menu-row-media', st: gst, link: group, allow_image: true %}
+                <span class="mm-row__label">{{ group.title | escape }}</span>
+              </a>
+            </li>
+          {%- elsif g_mode == 'drill' -%}
+            <li>
+              <details id="Details-mm-{{ gkey | handleize }}">
+                <summary
+                  class="mm-row mm-row--drill{% if gst.red %} mm-row--red{% endif %}"
+                  data-menu-level="2"
+                  data-menu-path="{{ gkey }}"
+                  data-menu-position="{{ forloop.index }}"
+                >
+                  {% render 'mega-menu-row-media', st: gst, link: group, allow_image: true %}
+                  <span class="mm-row__label">{{ group.title | escape }}</span>
+                  <span class="mm-row__chevron" aria-hidden="true">›</span>
+                </summary>
+                <div
+                  id="link-{{ gkey | handleize }}"
+                  class="menu-drawer__submenu has-submenu gradient motion-reduce mm-drawer"
+                  tabindex="-1"
+                >
+                  <div class="menu-drawer__inner-submenu">
+                    <div class="mm-drawer__bar">
+                      <button class="mm-drawer__back focus-inset" aria-expanded="true">
+                        <span class="mm-drawer__back-icon" aria-hidden="true">‹</span>
+                        <span>{{ title }}</span>
+                      </button>
+                      <h2 class="mm-drawer__title">{{ group.title | escape }}</h2>
+                    </div>
+                    <ul class="mm-list" role="list">
+                      {%- liquid
+                        assign g_all = blank
+                        if g_href != blank
+                          for item in group.links
+                            if item.url == group.url
+                              assign g_all = item
+                              break
+                            endif
+                          endfor
+                        endif
+                      -%}
+                      {%- if g_href != blank -%}
+                        <li>
+                          <a
+                            href="{{ g_href }}"
+                            class="mm-row mm-row--plain mm-row--all"
+                            data-menu-level="3"
+                            data-menu-path="{{ gkey }}"
+                            data-menu-position="all"
+                          >
+                            <span class="mm-row__label">
+                              {%- if g_all != blank -%}
+                                {{- g_all.title | escape -}}
+                              {%- else -%}
+                                {{- 'mobile_menu.view_all' | t: title: group.title -}}
+                              {%- endif -%}
+                            </span>
+                          </a>
+                        </li>
+                      {%- endif -%}
+                      {%- for item in group.links -%}
+                        {%- liquid
+                          if g_all != blank and item.handle == g_all.handle
+                            continue
+                          endif
+                          assign ikey = gkey | append: '/' | append: item.handle
+                          assign ist = cfg_links[ikey]
+                          if ist.hide
+                            continue
+                          endif
+                          assign i_typed = false
+                          if item.type == 'http_link'
+                            assign i_typed = true
+                          endif
+                        -%}
+                        {%- capture i_href -%}{% render 'mega-menu-url', url: item.url, localize: i_typed %}{%- endcapture -%}
+                        <li>
+                          <a
+                            href="{{ i_href | strip | default: '#' }}"
+                            class="mm-row mm-row--plain{% if ist.red %} mm-row--red{% endif %}"
+                            data-menu-level="3"
+                            data-menu-path="{{ ikey }}"
+                            data-menu-position="{{ forloop.index }}"
+                            {% if item.current %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            {%- if ist.icon != blank -%}
+                              <span class="mm-row__icon">{% render 'mega-menu-icon', name: ist.icon %}</span>
+                            {%- endif -%}
+                            <span class="mm-row__label">{{ item.title | escape }}</span>
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>

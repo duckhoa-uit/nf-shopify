@@ -1,0 +1,386 @@
+{% doc %}
+  Desktop mega menu, Phase 2. Used when the mega menu JSON (shop metafield
+  picked by the header "Mega menu config" setting) exists; otherwise the header
+  renders header-mega-menu (Phase 1) unchanged.
+
+  Structure comes from the menu (each 2nd-level item = one group); styles come
+  from the JSON, keyed by the link's handle path:
+    links[<key>].highlight  - 2nd level: grey highlight column
+    links[<key>].stack      - 2nd level: render under the previous column
+    links[<key>].icon       - icon name or Files filename (any level)
+    links[<key>].red        - red link (any level)
+    links[<key>].hide       - hide the link (any level)
+    links[<key>].all_label  - top level: text of the bottom "all" link
+  <key> = handles of the item and its parents joined by "/", e.g.
+  "men/highlights/bestsellers" (link.handle alone is not unique: it is the
+  handleized base-language title, e.g. "bestsellers" under Men and Women).
+
+  panels[<top key>]:
+    type "activities" -> image-led panel (mega-menu-panel-activities), for a
+                         top-level item without children
+    promo { image, title, cta, url } -> promo card as the last column
+  campaign { on, for, label, menu, url, style, promo, all_label }:
+    while on, the top-level item <for> shows <label>, links to <url>, takes its
+    columns from the menu <menu> and uses <promo>; style "box" = red outline.
+
+  Layouts per top-level item:
+    - activities panel (JSON)
+    - image: children are leaf links with images -> category cards (as Phase 1)
+    - text: columns of groups (Muži, Ženy, Akcie, …)
+
+  @param {object} menu - linklist
+  @param {object} mm - parsed mega menu JSON
+  @param {string} color_scheme - section menu color scheme
+
+  @example
+  {% render 'header-mega-menu-v2', menu: section.settings.menu, mm: mm, color_scheme: section.settings.menu_color_scheme %}
+{% enddoc %}
+{%- liquid
+  assign cfg_links = mm.links
+  assign camp = mm.campaign
+  assign camp_on = false
+  if camp.on == true and camp.for != blank and camp.menu != blank and linklists[camp.menu].links.size > 0
+    assign camp_on = true
+  endif
+-%}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.mega-menu summary').forEach(function (summary) {
+      summary.addEventListener('click', function (event) {
+        const anchor = this.querySelector('a');
+        if (anchor && event.target.closest('a') === anchor) {
+          window.location.href = anchor.getAttribute('href');
+          event.preventDefault();
+        }
+      });
+    });
+  });
+</script>
+<nav class="header__inline-menu mt-0 h-full px-0 lg:flex lg:items-center lg:justify-center" data-mega-menu-v2>
+  <ul class="list-menu list-menu--inline h-full" role="list">
+    {%- for link in menu.links -%}
+      {%- liquid
+        assign tkey = link.handle
+        assign tst = cfg_links[tkey]
+        if tst.hide
+          continue
+        endif
+
+        assign kids = link.links
+        assign t_url = link.url
+        assign t_typed = false
+        if link.type == 'http_link'
+          assign t_typed = true
+        endif
+        assign t_title = link.title | escape
+        assign t_title_raw = link.title
+        assign t_red = tst.red
+        assign t_box = false
+        assign promo = mm.panels[tkey].promo
+        assign all_label = tst.all_label
+        assign panel = mm.panels[tkey]
+
+        if camp_on and camp.for == tkey
+          assign kids = linklists[camp.menu].links
+          capture t_title
+            render 'mega-menu-text', text: camp.label, fallback: link.title
+          endcapture
+          assign t_title_raw = camp.label[request.locale.iso_code] | default: camp.label.en | default: camp.label.sk | default: link.title
+          if camp.url != blank
+            assign t_url = camp.url
+            assign t_typed = true
+          endif
+          assign t_red = true
+          if camp.style == 'box'
+            assign t_box = true
+          endif
+          assign promo = camp.promo
+          if camp.all_label != blank
+            assign all_label = camp.all_label
+          endif
+        endif
+
+        assign is_panel = false
+        if kids == blank and panel.type == 'activities'
+          assign is_panel = true
+        endif
+
+        assign top_cls = 'text-foreground'
+        if t_red
+          assign top_cls = 'mega-menu__top--red text-accent'
+        endif
+        if t_box
+          assign top_cls = top_cls | append: ' mega-menu__top--box'
+        endif
+      -%}
+      {%- capture t_href -%}{% render 'mega-menu-url', url: t_url, localize: t_typed %}{%- endcapture -%}
+      {%- assign t_href = t_href | strip -%}
+      <li>
+        {%- if kids != blank or is_panel -%}
+          {%- liquid
+            assign mega_layout = 'text'
+            if is_panel
+              assign mega_layout = 'activities'
+            else
+              assign has_grandchildren = false
+              assign has_image = false
+              for childlink in kids
+                if childlink.links != blank
+                  assign has_grandchildren = true
+                endif
+                if childlink.object.metafields.menu.image.value != blank or childlink.object.featured_image or childlink.object.image
+                  assign has_image = true
+                endif
+              endfor
+              if has_grandchildren == false and has_image
+                assign mega_layout = 'image'
+              endif
+            endif
+
+            assign all_link = blank
+            for childlink in kids
+              if childlink.url == t_url and childlink.links == blank
+                if childlink.object.metafields.menu.subtitle.value != blank
+                  continue
+                endif
+                assign all_link = childlink
+                break
+              endif
+            endfor
+
+            assign mega_col_count = 0
+            for childlink in kids
+              if all_link != blank and childlink.handle == all_link.handle
+                continue
+              endif
+              assign ckey = tkey | append: '/' | append: childlink.handle
+              assign cst = cfg_links[ckey]
+              if cst.hide or cst.stack
+                continue
+              endif
+              assign mega_col_count = mega_col_count | plus: 1
+            endfor
+            if promo.url != blank
+              assign mega_col_count = mega_col_count | plus: 1
+            endif
+            if mega_col_count < 1
+              assign mega_col_count = 1
+            endif
+          -%}
+          <header-menu>
+            <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu h-full">
+              <summary
+                id="HeaderMenu-{{ tkey | handleize }}"
+                class="header__menu-item list-menu__item link focus-inset group h-full p-3 text-[0.9375rem] whitespace-nowrap transition-colors"
+              >
+                <a
+                  href="{{ t_href | default: '#' }}"
+                  class="{% if link.child_active %} header__active-menu-item{% endif %} {{ top_cls }} group-hover:text-accent inline-block h-full w-full leading-7 font-semibold uppercase"
+                  data-menu-level="1"
+                  data-menu-path="{{ tkey }}"
+                  data-menu-position="{{ forloop.index }}"
+                >
+                  {{- t_title -}}
+                </a>
+              </summary>
+              <div
+                id="MegaMenu-Content-{{ forloop.index }}"
+                class="mega-menu__content color-{{ color_scheme }} gradient global-settings-popup overflow-hidden border-0 shadow-[0_20px_40px_#e2e2e2]"
+                tabindex="-1"
+              >
+                <div class="mega-menu__inner page-width">
+                  {%- if mega_layout == 'activities' -%}
+                    {% render 'mega-menu-panel-activities', panel: panel, key: tkey, layout: 'desktop' %}
+                  {%- elsif mega_layout == 'image' -%}
+                    <ul
+                      class="mega-menu__list mega-menu__list--image"
+                      role="list"
+                      style="--mega-menu-cols: {{ mega_col_count }};"
+                    >
+                      {%- for childlink in kids -%}
+                        {%- if childlink.url == t_url -%}{%- continue -%}{%- endif -%}
+                        {%- liquid
+                          assign ckey = tkey | append: '/' | append: childlink.handle
+                          assign cst = cfg_links[ckey]
+                          if cst.hide
+                            continue
+                          endif
+                          assign c_typed = false
+                          if childlink.type == 'http_link'
+                            assign c_typed = true
+                          endif
+                        -%}
+                        {%- capture c_href -%}{% render 'mega-menu-url', url: childlink.url, localize: c_typed %}{%- endcapture -%}
+                        <li class="mega-menu__col">
+                          <a
+                            id="HeaderMenu-{{ ckey | handleize }}"
+                            href="{{ c_href | strip | default: '#' }}"
+                            class="mega-menu__card{% if childlink.current %} mega-menu__card--active{% endif %}"
+                            data-menu-level="2"
+                            data-menu-path="{{ ckey }}"
+                            data-menu-position="{{ forloop.index }}"
+                            {% if childlink.current %}
+                              aria-current="page"
+                            {% endif %}
+                          >
+                            <span class="mega-menu__card-title">{{ childlink.title | escape }}</span>
+                            {% render 'menu-link-image',
+                              link: childlink,
+                              size: 512,
+                              image_class: 'mega-menu__card-img',
+                              widths: '256,512',
+                              sizes: '200px'
+                            %}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- else -%}
+                    <ul
+                      class="mega-menu__list mega-menu__list--text mega-menu__list--v2"
+                      role="list"
+                      style="--mega-menu-cols: {{ mega_col_count }};"
+                    >
+                      {%- assign col_position = 0 -%}
+                      {%- for childlink in kids -%}
+                        {%- liquid
+                          if all_link != blank and childlink.handle == all_link.handle
+                            continue
+                          endif
+                          assign ckey = tkey | append: '/' | append: childlink.handle
+                          assign cst = cfg_links[ckey]
+                          if cst.hide or cst.stack
+                            continue
+                          endif
+                          assign col_position = col_position | plus: 1
+                          assign is_promo = false
+                          if childlink.links == blank and childlink.object.metafields.menu.subtitle.value != blank
+                            assign is_promo = true
+                          endif
+                        -%}
+                        <li class="mega-menu__col{% if cst.highlight %} mega-menu__col--highlight{% endif %}">
+                          {%- if is_promo -%}
+                            {%- comment -%} A promo always has a resource (its subtitle metafield), so its URL is already localized. {%- endcomment -%}
+                            <a
+                              href="{{ childlink.url }}"
+                              class="mega-menu__promo"
+                              data-menu-level="2"
+                              data-menu-path="{{ ckey }}"
+                              data-menu-position="{{ col_position }}"
+                            >
+                              <span class="mega-menu__promo-title">{{ childlink.title | escape }}</span>
+                              <span class="mega-menu__promo-subtitle">
+                                {{- childlink.object.metafields.menu.subtitle.value | escape -}}
+                              </span>
+                            </a>
+                          {%- else -%}
+                            {% render 'mega-menu-group',
+                              group: childlink,
+                              key: ckey,
+                              cfg_links: cfg_links,
+                              position: col_position
+                            %}
+                            {%- comment -%} Following siblings marked "stack" share this column. {%- endcomment -%}
+                            {%- for nextlink in kids offset: forloop.index -%}
+                              {%- assign nkey = tkey | append: '/' | append: nextlink.handle -%}
+                              {%- assign nst = cfg_links[nkey] -%}
+                              {%- if nst.stack != true -%}{%- break -%}{%- endif -%}
+                              {%- unless nst.hide -%}
+                                {% render 'mega-menu-group',
+                                  group: nextlink,
+                                  key: nkey,
+                                  cfg_links: cfg_links,
+                                  position: col_position
+                                %}
+                              {%- endunless -%}
+                            {%- endfor -%}
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                      {%- if promo.url != blank -%}
+                        {%- capture p_href -%}{% render 'mega-menu-url', url: promo.url %}{%- endcapture -%}
+                        <li class="mega-menu__col mega-menu__col--promo">
+                          <a
+                            href="{{ p_href | strip }}"
+                            class="mm-promo"
+                            data-menu-level="2"
+                            data-menu-path="{{ tkey }}/promo"
+                            data-menu-position="{{ col_position | plus: 1 }}"
+                          >
+                            {% render 'mega-menu-image',
+                              src: promo.image,
+                              width: 340,
+                              ratio: 0.65,
+                              class: 'mm-promo__img',
+                              sizes: '340px'
+                            %}
+                            <span class="mm-promo__body">
+                              <span class="mm-promo__title">{% render 'mega-menu-text', text: promo.title %}</span>
+                              {%- if promo.cta != blank -%}
+                                <span class="mm-promo__cta">{% render 'mega-menu-text', text: promo.cta %} →</span>
+                              {%- endif -%}
+                            </span>
+                          </a>
+                        </li>
+                      {%- endif -%}
+                    </ul>
+                  {%- endif -%}
+
+                  {%- if mega_layout != 'activities' -%}
+                    {%- if all_link != blank -%}
+                      {%- liquid
+                        assign a_typed = false
+                        if all_link.type == 'http_link'
+                          assign a_typed = true
+                        endif
+                      -%}
+                      {%- capture a_href -%}{% render 'mega-menu-url', url: all_link.url, localize: a_typed %}{%- endcapture -%}
+                      <a
+                        href="{{ a_href | strip | default: '#' }}"
+                        class="mega-menu__cta-all"
+                        data-menu-level="2"
+                        data-menu-path="{{ tkey }}/{{ all_link.handle }}"
+                        data-menu-position="all"
+                      >
+                        {%- render 'mega-menu-text', text: all_label, fallback: all_link.title %} →</a
+                      >
+                    {%- elsif t_href != blank -%}
+                      {%- capture all_fallback -%}{{ 'mobile_menu.all_in' | t: title: t_title_raw }}{%- endcapture -%}
+                      <a
+                        href="{{ t_href }}"
+                        class="mega-menu__cta-all"
+                        data-menu-level="2"
+                        data-menu-path="{{ tkey }}"
+                        data-menu-position="all"
+                      >
+                        {%- render 'mega-menu-text', text: all_label, fallback: all_fallback %} →</a
+                      >
+                    {%- endif -%}
+                  {%- endif -%}
+                </div>
+              </div>
+            </details>
+          </header-menu>
+        {%- else -%}
+          <a
+            id="HeaderMenu-{{ tkey | handleize }}"
+            href="{{ t_href | default: '#' }}"
+            class="header__menu-item list-menu__item link link--text focus-inset hover:text-accent h-full p-3 text-sm whitespace-nowrap transition-colors"
+            data-menu-level="1"
+            data-menu-path="{{ tkey }}"
+            data-menu-position="{{ forloop.index }}"
+            {% if link.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            <span
+              class="{% if link.current %} header__active-menu-item{% endif %} {{ top_cls }} hover:text-accent font-semibold uppercase transition-colors"
+            >
+              {{- t_title -}}
+            </span>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>
