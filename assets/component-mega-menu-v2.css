@@ -1,6 +1,63 @@
 /* Mega menu Phase 2 (desktop + mobile). Loaded only when the mega menu JSON exists (sections/header.liquid). */
 /* ---------- Desktop ---------- */
 
+/* Top bar fit. Six top-level items are longer than the Phase 1 five, and
+   the SL, HR, BG and DE labels are longer still ("Aktivnosti i kombinacije").
+   At 12px padding and 15px type the bar overflowed the page by up to 120px.
+   SK and EN keep the Figma sizes down to 1200px; below that every language
+   tightens. The long languages tighten from 1599px, wrap a long label onto
+   two lines, and let the search field give up width from 1400px, where it
+   switches to a 300px field.
+   The utilities overridden here (p-3, text-[…], leading-7, min-w-[300px]) are
+   !important inside @layer utilities, and a layered !important beats an
+   unlayered one, so these rules sit in the same layer with stronger
+   selectors. Single-condition media queries only: Shopify's minifier turns
+   ") and (" into ")and (", which browsers reject. Below 990px this nav is
+   hidden anyway. */
+@layer utilities {
+  /* Grid and flex items default to min-width: auto; let the bar shrink. */
+  [data-mega-menu-v2],
+  [data-mega-menu-v2] > ul,
+  [data-mega-menu-v2] > ul > li {
+    min-width: 0;
+  }
+  @media (max-width: 1599px) {
+    :is(:lang(sl), :lang(hr), :lang(bg), :lang(de)) [data-mega-menu-v2] {
+      padding-inline-start: 1rem !important;
+    }
+    :is(:lang(sl), :lang(hr), :lang(bg), :lang(de)) [data-mega-menu-v2] .header__menu-item {
+      padding-inline: 0.5rem !important;
+      font-size: 0.875rem !important;
+      white-space: normal !important;
+    }
+    :is(:lang(sl), :lang(hr), :lang(bg), :lang(de)) [data-mega-menu-v2] .header__menu-item > a {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      max-width: 9.5em;
+      min-height: 1.75rem;
+      text-align: center;
+      text-wrap: balance;
+      line-height: 1.15 !important;
+    }
+  }
+  @media (min-width: 1400px) {
+    :is(:lang(sl), :lang(hr), :lang(bg), :lang(de))
+      .header:has([data-mega-menu-v2])
+      .search-modal__content
+      form.search
+      > .relative {
+      min-width: 13.75rem !important;
+    }
+  }
+  @media (max-width: 1199px) {
+    [data-mega-menu-v2] .header__menu-item {
+      padding-inline: 0.3125rem !important;
+      font-size: 0.8125rem !important;
+    }
+  }
+}
+
 /* Columns size to their content and spread across the panel (Figma P2:
    highlight card + 5 text columns, left to right). */
 .mega-menu__list--v2 {
