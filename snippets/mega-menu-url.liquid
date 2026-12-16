@@ -1,0 +1,111 @@
+{% doc %}
+  Outputs a menu href that works on every market and language.
+
+  Typed links (menu "web address" items and links in the mega menu JSON) are
+  stored without a market prefix, often with an old host or a handle in
+  another language. This snippet:
+    1. drops scheme + host of a Northfinder domain (https://northfinder.sk/... -> /...);
+       links to other sites stay unchanged
+    2. drops a market prefix that is already there (/sl/... -> /...)
+    3. /collections/<handle>[/<tags>][?query][#hash] -> collections[handle].url
+       (Shopify resolves a handle from any language and returns the localized
+       URL with the market prefix), then re-appends tags, query and hash
+    4. any other path -> routes.root_url prefix (/sl, /de, ...)
+  '#' or blank outputs nothing. A URL that does not start with '/' once the
+  host is dropped (mailto:, tel:, relative paths) is output unchanged.
+
+  @param {string} url - link URL
+  @param {boolean} [localize] - false outputs the URL unchanged (resource links are already localized)
+
+  @example
+  {%- capture href -%}{% render 'mega-menu-url', url: link.url, localize: true %}{%- endcapture -%}
+{% enddoc %}
+{%- liquid
+  assign u = url | strip
+  assign out = ''
+
+  # Shopify prefixes a typed "#" with the market root ("/sl/#"): still "no link".
+  assign no_hash = u | split: '#' | first | remove: routes.root_url | remove: '/'
+  assign last_char = u | slice: -1
+  if last_char == '#' and no_hash == blank
+    assign u = '#'
+  endif
+
+  if u == blank or u == '#'
+    assign out = ''
+  elsif localize == false
+    assign out = u
+  else
+    if u contains '://'
+      assign parts = u | split: '/'
+      assign host = parts[2] | downcase
+      if host contains 'northfinder' or host == shop.permanent_domain or host == request.host
+        assign u = ''
+        for p in parts offset: 3
+          assign u = u | append: '/' | append: p
+        endfor
+        if u == blank
+          assign u = '/'
+        endif
+      endif
+    endif
+
+    assign first = u | slice: 0
+    if first != '/'
+      assign out = u
+    else
+      assign hash = ''
+      if u contains '#'
+        assign hash_parts = u | split: '#'
+        if hash_parts.size > 1
+          assign hash = hash_parts | last | prepend: '#'
+        endif
+        assign u = hash_parts | first | default: '/'
+      endif
+      assign query = ''
+      if u contains '?'
+        assign query_parts = u | split: '?'
+        if query_parts.size > 1
+          assign query = query_parts | last | prepend: '?'
+        endif
+        assign u = query_parts | first | default: '/'
+      endif
+
+      assign root = routes.root_url
+      if root == '/'
+        assign root = ''
+      endif
+
+      assign path = u
+      if root != blank
+        if u == root
+          assign path = '/'
+        else
+          assign root_slash = root | append: '/'
+          assign root_len = root_slash | size
+          assign head = u | slice: 0, root_len
+          if head == root_slash
+            assign path = u | remove_first: root
+          endif
+        endif
+      endif
+
+      assign out = root | append: path
+      assign coll_prefix = path | slice: 0, 13
+      if coll_prefix == '/collections/'
+        assign rest = path | remove_first: '/collections/'
+        assign handle = rest | split: '/' | first
+        if handle != blank
+          assign c = collections[handle]
+          if c != blank and c.url != blank
+            assign tags = rest | remove_first: handle
+            assign out = c.url | append: tags
+          endif
+        endif
+      endif
+      assign out = out | append: query | append: hash
+    endif
+  endif
+
+  echo out | escape_once
+-%}

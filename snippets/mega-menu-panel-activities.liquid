@@ -1,0 +1,164 @@
+{% doc %}
+  Image-led "Aktivity a outfity" panel, content from the mega menu JSON
+  (panels[<top key>]). Every block is optional; empty blocks are skipped.
+
+  panels[key] = {
+    "type": "activities",
+    "activities": { "title": T, "items": [ { "label": T, "icon": "hiking", "image": IMG, "url": "/collections/..." } ] },
+    "series":     { "title": T, "items": [ { "title": T, "text": T, "image": IMG, "url": "...", "cta": T } ] },
+    "brand":      { "title": T, "items": [ { "label": T, "icon": "layers", "url": "..." } ] },
+    "looks":      { "title": T, "items": [ { "image": IMG, "meta": T, "title": T, "cta": T, "url": "..." } ] }
+  }
+  T = text (string or { "sk": …, "en": … }), IMG = see mega-menu-image.
+  An item with "hide": true or without url is skipped.
+
+  @param {object} panel - panels[key]
+  @param {string} key - top-level handle path (tracking)
+  @param {string} layout - 'desktop' or 'mobile'
+
+  @example
+  {% render 'mega-menu-panel-activities', panel: panel, key: 'activities-outfits', layout: 'desktop' %}
+{% enddoc %}
+{%- liquid
+  assign acts = panel.activities.items
+  assign series = panel.series.items
+  assign brand = panel.brand.items
+  assign looks = panel.looks.items
+  assign level = 2
+-%}
+<div class="mm-akt mm-akt--{{ layout }}">
+  {%- if acts.size > 0 -%}
+    <section class="mm-akt__block mm-akt__block--activities">
+      <h3 class="mm-akt__title">{% render 'mega-menu-text', text: panel.activities.title %}</h3>
+      <ul class="mm-akt__activities" role="list">
+        {%- for it in acts -%}
+          {%- if it.hide or it.url == blank -%}{%- continue -%}{%- endif -%}
+          {%- capture href -%}{% render 'mega-menu-url', url: it.url %}{%- endcapture -%}
+          <li>
+            <a
+              href="{{ href | strip | default: '#' }}"
+              class="mm-akt__activity"
+              data-menu-level="{{ level }}"
+              data-menu-path="{{ key }}/activities/{{ forloop.index }}"
+              data-menu-position="{{ forloop.index }}"
+            >
+              {% render 'mega-menu-image',
+                src: it.image,
+                width: 300,
+                ratio: 0.6,
+                class: 'mm-akt__activity-img',
+                sizes: '(min-width: 990px) 260px, 45vw'
+              %}
+              <span class="mm-akt__chip">
+                {%- if it.icon != blank -%}{% render 'mega-menu-icon', name: it.icon %}{%- endif -%}
+                <span>{% render 'mega-menu-text', text: it.label %}</span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
+  {%- capture looks_html -%}
+    {%- if looks.size > 0 -%}
+      <section class="mm-akt__block mm-akt__block--looks">
+        <h3 class="mm-akt__title">{% render 'mega-menu-text', text: panel.looks.title %}</h3>
+        <ul class="mm-akt__looks" role="list">
+          {%- for it in looks -%}
+          {%- if it.hide or it.url == blank -%}{%- continue -%}{%- endif -%}
+            {%- capture href -%}{% render 'mega-menu-url', url: it.url %}{%- endcapture -%}
+            <li>
+              <a
+                href="{{ href | strip | default: '#' }}"
+                class="mm-akt__look"
+                data-menu-level="{{ level }}"
+                data-menu-path="{{ key }}/looks/{{ forloop.index }}"
+                data-menu-position="{{ forloop.index }}"
+              >
+                {% render 'mega-menu-image',
+                  src: it.image,
+                  width: 180,
+                  ratio: 1.25,
+                  class: 'mm-akt__look-img',
+                  sizes: '(min-width: 990px) 150px, 35vw'
+                %}
+                <span class="mm-akt__look-meta">{% render 'mega-menu-text', text: it.meta %}</span>
+                <span class="mm-akt__look-title">{% render 'mega-menu-text', text: it.title %}</span>
+                {%- if it.cta != blank -%}
+                  <span class="mm-akt__look-cta">{% render 'mega-menu-text', text: it.cta %} →</span>
+                {%- endif -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </section>
+    {%- endif -%}
+  {%- endcapture -%}
+
+  {%- if layout == 'mobile' -%}{{ looks_html }}{%- endif -%}
+
+  {%- if series.size > 0 -%}
+    <section class="mm-akt__block mm-akt__block--series">
+      <h3 class="mm-akt__title">{% render 'mega-menu-text', text: panel.series.title %}</h3>
+      <ul class="mm-akt__series" role="list">
+        {%- for it in series -%}
+          {%- if it.hide or it.url == blank -%}{%- continue -%}{%- endif -%}
+          {%- capture href -%}{% render 'mega-menu-url', url: it.url %}{%- endcapture -%}
+          <li>
+            <a
+              href="{{ href | strip | default: '#' }}"
+              class="mm-akt__serie"
+              data-menu-level="{{ level }}"
+              data-menu-path="{{ key }}/series/{{ forloop.index }}"
+              data-menu-position="{{ forloop.index }}"
+            >
+              {% render 'mega-menu-image',
+                src: it.image,
+                width: 220,
+                ratio: 1,
+                class: 'mm-akt__serie-img',
+                sizes: '(min-width: 990px) 110px, 72px'
+              %}
+              <span class="mm-akt__serie-body">
+                <span class="mm-akt__serie-title">{% render 'mega-menu-text', text: it.title %}</span>
+                <span class="mm-akt__serie-text">{% render 'mega-menu-text', text: it.text %}</span>
+                {%- if it.cta != blank -%}
+                  <span class="mm-akt__serie-cta">{% render 'mega-menu-text', text: it.cta %} →</span>
+                {%- endif -%}
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
+  {%- if brand.size > 0 -%}
+    <section class="mm-akt__block mm-akt__block--brand">
+      <h3 class="mm-akt__title">{% render 'mega-menu-text', text: panel.brand.title %}</h3>
+      <ul class="mm-akt__brand" role="list">
+        {%- for it in brand -%}
+          {%- if it.hide or it.url == blank -%}{%- continue -%}{%- endif -%}
+          {%- capture href -%}{% render 'mega-menu-url', url: it.url %}{%- endcapture -%}
+          <li>
+            <a
+              href="{{ href | strip | default: '#' }}"
+              class="mm-akt__brand-link"
+              data-menu-level="{{ level }}"
+              data-menu-path="{{ key }}/brand/{{ forloop.index }}"
+              data-menu-position="{{ forloop.index }}"
+            >
+              {%- if it.icon != blank -%}
+                <span class="mm-row__media mm-row__media--icon">{% render 'mega-menu-icon', name: it.icon %}</span>
+              {%- endif -%}
+              <span>{% render 'mega-menu-text', text: it.label %}</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
+  {%- if layout != 'mobile' -%}{{ looks_html }}{%- endif -%}
+</div>

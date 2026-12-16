@@ -1,0 +1,85 @@
+{% doc %}
+  One group of the desktop mega panel: a heading (2nd-level menu item) and its
+  links (3rd-level items). Styles come from the mega menu JSON
+  (links[<key>], key = handle path, e.g. "men/mens-jackets/ski-jackets"): icon, red, hide. A heading with a URL links to "all" and gets an arrow; its "All …"
+  child (same URL as the heading) is then skipped.
+
+  @param {object} group - 2nd-level link
+  @param {string} key - handle path of the group, e.g. "men/mens-jackets"
+  @param {object} cfg_links - mega menu JSON "links" map (may be blank)
+  @param {number} position - column position (1-based), for tracking
+
+  @example
+  {% render 'mega-menu-group', group: childlink, key: 'men/mens-jackets', cfg_links: cfg_links, position: 1 %}
+{% enddoc %}
+{%- liquid
+  assign gst = cfg_links[key]
+  assign g_typed = false
+  if group.type == 'http_link'
+    assign g_typed = true
+  endif
+-%}
+{%- capture g_href -%}{% render 'mega-menu-url', url: group.url, localize: g_typed %}{%- endcapture -%}
+{%- assign g_href = g_href | strip -%}
+<div class="mega-menu__group">
+  {%- if g_href != blank -%}
+    <a
+      href="{{ g_href }}"
+      class="mega-menu__heading mega-menu__heading--link{% if gst.red %} mega-menu__link--red{% endif %}"
+      data-menu-level="2"
+      data-menu-path="{{ key }}"
+      data-menu-position="{{ position }}"
+      {% if group.current %}
+        aria-current="page"
+      {% endif %}
+    >
+      {%- if gst.icon != blank -%}{% render 'mega-menu-icon', name: gst.icon %}{%- endif -%}
+      <span>
+        {{- group.title | escape -}}
+        <span class="mega-menu__heading-arrow" aria-hidden="true">&nbsp;→</span></span
+      >
+    </a>
+  {%- else -%}
+    <span class="mega-menu__heading" data-menu-path="{{ key }}">
+      {%- if gst.icon != blank -%}{% render 'mega-menu-icon', name: gst.icon %}{%- endif -%}
+      <span>{{ group.title | escape }}</span>
+    </span>
+  {%- endif -%}
+
+  {%- if group.links != blank -%}
+    <ul class="mega-menu__sublist" role="list">
+      {%- for item in group.links -%}
+        {%- liquid
+          if g_href != blank and item.url == group.url
+            continue
+          endif
+          assign ikey = key | append: '/' | append: item.handle
+          assign ist = cfg_links[ikey]
+          if ist.hide
+            continue
+          endif
+          assign i_typed = false
+          if item.type == 'http_link'
+            assign i_typed = true
+          endif
+        -%}
+        {%- capture i_href -%}{% render 'mega-menu-url', url: item.url, localize: i_typed %}{%- endcapture -%}
+        <li>
+          <a
+            href="{{ i_href | strip | default: '#' }}"
+            class="mega-menu__link{% if item.current %} mega-menu__link--active{% endif %}{% if ist.red %} mega-menu__link--red{% endif %}{% if ist.icon != blank %} mega-menu__link--icon{% endif %}"
+            data-menu-level="3"
+            data-menu-path="{{ ikey }}"
+            data-menu-position="{{ forloop.index }}"
+            {% if item.current %}
+              aria-current="page"
+            {% endif %}
+          >
+            {%- if ist.icon != blank -%}{% render 'mega-menu-icon', name: ist.icon %}{%- endif -%}
+            <span>{{ item.title | escape }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>

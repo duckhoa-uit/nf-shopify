@@ -1,0 +1,29 @@
+{% doc %}
+  Outputs a text from the mega menu JSON in the shopper's language.
+
+  A text is either a plain string or an object per language:
+  { "sk": "Výber", "en": "Highlights", "de": "Auswahl" }.
+  Fallback: current language -> en -> sk -> fallback param.
+
+  @param {object} text - string or { <iso>: string }
+  @param {string} [fallback] - used when the text is empty
+
+  @example
+  {% render 'mega-menu-text', text: panel.title, fallback: link.title %}
+{% enddoc %}
+{%- liquid
+  assign loc = request.locale.iso_code
+  assign out = blank
+  if text != blank
+    assign kind = text | json | slice: 0
+    if kind == '"'
+      assign out = text
+    else
+      assign out = text[loc] | default: text.en | default: text.sk
+    endif
+  endif
+  if out == blank
+    assign out = fallback
+  endif
+  echo out | escape
+-%}

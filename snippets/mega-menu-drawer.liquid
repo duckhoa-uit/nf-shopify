@@ -1,0 +1,98 @@
+{% doc %}
+  Mobile drawer level 1, Phase 2 (rendered inside header-drawer when the mega
+  menu JSON exists).
+
+    - Tiles: the first two menu items (Muži, Ženy: photo tiles at ~60% of the
+      Phase 1 height) + every item with links[<key>].tile = true, or the
+      campaign item, as a red tile.
+    - Rows: items of the "quick links" menu (mobile.quick_links = menu handle,
+      e.g. Novinky, Bestsellery), then the remaining main menu items. Icon from
+      links[<key>].icon (quick links: links["quick/<handle>"]).
+  Levels 2 and 3: mega-menu-drawer-panel.
+
+  @param {object} menu - linklist
+  @param {object} mm - mega menu JSON
+
+  @example
+  {% render 'mega-menu-drawer', menu: section.settings.menu, mm: mm %}
+{% enddoc %}
+{%- liquid
+  assign cfg_links = mm.links
+  assign camp = mm.campaign
+  assign camp_on = false
+  if camp.on == true and camp.for != blank and camp.menu != blank and linklists[camp.menu].links.size > 0
+    assign camp_on = true
+  endif
+  assign quick = blank
+  if mm.mobile.quick_links != blank
+    assign quick = linklists[mm.mobile.quick_links].links
+  endif
+-%}
+{%- capture tiles -%}
+  {%- for link in menu.links -%}
+    {%- liquid
+      assign tkey = link.handle
+      assign tst = cfg_links[tkey]
+      if tst.hide
+        continue
+      endif
+      assign is_photo = false
+      if forloop.index <= 2
+        assign is_photo = true
+      endif
+      assign is_red = false
+      if tst.tile or camp_on and camp.for == tkey
+        assign is_red = true
+      endif
+      unless is_photo or is_red
+        continue
+      endunless
+      render 'mega-menu-drawer-item', link: link, tkey: tkey, mm: mm, camp_on: camp_on, variant: 'tile', red: is_red, position: forloop.index
+    -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="mm-tiles">{{ tiles }}</div>
+
+<ul class="mm-list mm-list--root" role="list">
+  {%- for link in quick -%}
+    {%- liquid
+      assign tkey = 'quick/' | append: link.handle
+      if cfg_links[tkey].hide
+        continue
+      endif
+    -%}
+    <li>
+      {%- render 'mega-menu-drawer-item',
+        link: link,
+        tkey: tkey,
+        mm: mm,
+        camp_on: camp_on,
+        variant: 'row',
+        position: forloop.index
+      -%}
+    </li>
+  {%- endfor -%}
+  {%- for link in menu.links -%}
+    {%- liquid
+      assign tkey = link.handle
+      assign tst = cfg_links[tkey]
+      if tst.hide or forloop.index <= 2 or tst.tile
+        continue
+      endif
+      if camp_on and camp.for == tkey
+        continue
+      endif
+    -%}
+    <li>
+      {%- render 'mega-menu-drawer-item',
+        link: link,
+        tkey: tkey,
+        mm: mm,
+        camp_on: camp_on,
+        variant: 'row',
+        position: forloop.index
+      -%}
+    </li>
+  {%- endfor -%}
+</ul>

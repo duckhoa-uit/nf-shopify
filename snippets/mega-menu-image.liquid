@@ -1,0 +1,62 @@
+{% doc %}
+  Renders an image referenced from the mega menu JSON. Accepted values:
+    - "collection:<handle>" -> the collection's image (or first product image)
+    - "product:<handle>"    -> the product's featured image
+    - "<file>.jpg|png|webp" -> a file in Shopify admin > Content > Files
+                               (images[<file>], responsive like the others)
+    - "https://…"           -> an absolute URL (e.g. cdn.shopify.com)
+  Always lazy-loaded with width/height to avoid layout shift. A missing image
+  renders a grey placeholder of the same size.
+
+  @param {string} src - image reference
+  @param {number} [width] - rendered width hint in px (default 400)
+  @param {number} [ratio] - height / width (default 1)
+  @param {string} [class] - CSS class
+  @param {string} [sizes] - sizes attribute
+
+  @example
+  {% render 'mega-menu-image', src: 'collection:aktivita-turistika', width: 600, ratio: 0.6, class: 'mm-akt__img' %}
+{% enddoc %}
+{%- liquid
+  assign w = width | default: 400
+  assign r = ratio | default: 1
+  assign h = w | times: r | round
+  assign img = blank
+  assign url = blank
+  assign s = src | strip
+
+  if s != blank
+    assign prefix = s | split: ':' | first
+    if prefix == 'collection'
+      assign hnd = s | remove_first: 'collection:'
+      assign c = collections[hnd]
+      assign img = c.image | default: c.featured_image
+    elsif prefix == 'product'
+      # all_products allows 20 unique handles per page; the header uses it only
+      # for the 8 outfit images. Prefer Files images for new content.
+      assign hnd = s | remove_first: 'product:'
+      assign img = all_products[hnd].featured_image
+    elsif s contains '://'
+      assign url = s
+    else
+      assign img = images[s]
+      if img == blank
+        assign url = s | file_url
+      endif
+    endif
+  endif
+
+  assign w2 = w | times: 2
+-%}
+{%- if img != blank -%}
+  {%- capture widths -%}{{ w }},{{ w2 }}{%- endcapture -%}
+  {{
+    img
+    | image_url: width: w2
+    | image_tag: class: class, loading: 'lazy', width: w, height: h, widths: widths, sizes: sizes, alt: ''
+  }}
+{%- elsif url != blank -%}
+  <img src="{{ url | escape_once }}" class="{{ class }}" loading="lazy" width="{{ w }}" height="{{ h }}" alt="">
+{%- else -%}
+  <span class="{{ class }} mm-img--placeholder" aria-hidden="true"></span>
+{%- endif -%}
