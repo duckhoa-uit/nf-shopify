@@ -75,3 +75,7 @@
 }
 
 /* No caret icon in the design */
+
+/* UX audit 16.12.2026 item 3: chat bubble + cookie badge covered the filter confirm buttons. Previous: .mobile-facets z-index 10000 in component-facets.css:659 */
+details.mobile-facets__disclosure[open] .mobile-facets { z-index: 2147483646; }
+#cookiescript_injected_wrapper { z-index: 2147483647; }
