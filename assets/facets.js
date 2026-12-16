@@ -557,8 +557,24 @@ class FacetFiltersForm extends HTMLElement {
           }
         }
       });
-      this.onSubmitForm(forms.join("&"), event);
+      this.onSubmitForm(FacetFiltersForm.mergeSearchParams(forms), event);
     }
+  }
+
+  // The sort and filter forms both carry the search scope inputs (q, type, options[...]) on the
+  // search page, so drop exact key=value repeats. Repeated keys with different values stay.
+  static mergeSearchParams(paramStrings) {
+    const merged = new URLSearchParams();
+    const seen = new Set();
+    paramStrings.forEach((paramString) => {
+      new URLSearchParams(paramString).forEach((value, key) => {
+        const pair = `${key}=${value}`;
+        if (seen.has(pair)) return;
+        seen.add(pair);
+        merged.append(key, value);
+      });
+    });
+    return merged.toString();
   }
 
   onActiveFilterClick(event) {

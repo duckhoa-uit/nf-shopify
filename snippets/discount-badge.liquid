@@ -5,19 +5,17 @@
   - product: {Object} Product Liquid object (required)
   - variant: {Object} Variant Liquid object (optional, if provided will use variant prices instead of product prices)
   - badge_class: {String} Additional CSS classes for the badge (optional)
-  - show_sale_text: {Boolean} Show "SALE" text for discounts under 15%. Default: true (optional)
-  - minimum_discount: {Number} Minimum discount percentage to show percentage. Default: 15 (optional)
+  - minimum_discount: {Number} Smallest discount percentage that gets a badge. Smaller discounts get none. Default: 15 (optional)
 
   Usage:
   {% render 'discount-badge', product: product %}
   {% render 'discount-badge', product: product, variant: current_variant %}
   {% render 'discount-badge', product: product, badge_class: 'custom-badge-class' %}
-  {% render 'discount-badge', product: product, show_sale_text: false, minimum_discount: 10 %}
+  {% render 'discount-badge', product: product, minimum_discount: 10 %}
 {% endcomment %}
 
 {%- liquid
   # Set default values
-  assign show_sale_text = show_sale_text | default: true
   assign minimum_discount = minimum_discount | default: 15
 
   # Determine which prices to use (variant or product)
@@ -29,10 +27,13 @@
     assign current_price = product.price
   endif
 
-  # Only show discount badge if there's a discount
+  # Show the badge only for discounts of at least minimum_discount percent
+  assign show_badge = false
   if compare_price > current_price
-    # Calculate discount percentage using floating-point arithmetic
     assign savings = compare_price | minus: current_price | times: 100.0 | divided_by: compare_price | round
+    if savings >= minimum_discount
+      assign show_badge = true
+    endif
   endif
 
   # Set badge classes - use custom class if provided, otherwise use default Tailwind classes
@@ -64,16 +65,8 @@
     badge_class: final_classes
   %}
 
-  {%- if compare_price > current_price -%}
-    <div class="{{ final_classes }}">
-      {%- if savings >= minimum_discount -%}
-        -{{ savings }}%
-      {%- elsif show_sale_text -%}
-        {{ 'products.product.sale_badge' | t | default: 'SALE' }}
-      {%- else -%}
-        -{{ savings }}%
-      {%- endif -%}
-    </div>
+  {%- if show_badge -%}
+    <div class="{{ final_classes }}">-{{ savings }}%</div>
   {%- endif -%}
 </automatic-discount-badge>
 

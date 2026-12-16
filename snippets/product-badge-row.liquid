@@ -26,68 +26,19 @@
   {%- if badge_context == 'pdp' -%}
     {%- comment -%}
       W-9 (2026-11-27, PDP redesign item 1): cap PDP at 3 total badges
-      (discount + extra + promotion combined), and drop a generic "SALE"
-      discount label when a more specific extra/campaign badge already
-      shows the same campaign on the same product. Card behavior (the
-      else branch here, and everything after this if/else) is unchanged.
+      (discount + extra + promotion combined). Card behavior (the else
+      branch here, and everything after this if/else) is unchanged.
     {%- endcomment -%}
 
     {%- assign badge_total_cap = 3 -%}
     {%- assign badge_total_count = 0 -%}
 
-    {%- assign has_extra_value = false -%}
-    {%- for extra in product.metafields.custom_features.extra_storefront.value -%}
-      {%- capture extra_name_peek -%}{{ extra.name }}{%- endcapture -%}
-      {%- assign extra_name_peek = extra_name_peek | strip -%}
-      {%- if extra_name_peek != blank -%}
-        {%- assign has_extra_value = true -%}
-      {%- endif -%}
-    {%- endfor -%}
-
-    {%- comment -%}
-      Only count a campaign promotion inside the promotion limit, so SALE is not
-      dropped for a campaign badge that never renders. The 3-badge cap needs no
-      check here: with no Extra, at most 2 promotions render.
-    {%- endcomment -%}
-    {%- assign has_campaign_promotion = false -%}
-    {%- assign promo_slot = 0 -%}
-    {%- if product.metafields.custom_features.promotion_storefront.value != blank -%}
-      {%- for promotion in product.metafields.custom_features.promotion_storefront.value -%}
-        {%- capture promo_name_peek -%}{{ promotion.name }}{%- endcapture -%}
-        {%- assign promo_name_peek = promo_name_peek | strip -%}
-        {%- if promo_name_peek != blank -%}
-          {%- if promotion.type == 'campaign' and promo_slot < maximum_promotions -%}
-            {%- assign has_campaign_promotion = true -%}
-          {%- endif -%}
-          {%- assign promo_slot = promo_slot | plus: 1 -%}
-        {%- endif -%}
-      {%- endfor -%}
-    {%- endif -%}
-
     {%- capture discount_badge_html -%}
-    {%- render 'discount-badge', product: product, variant: variant, badge_class: discount_badge_class -%}
-  {%- endcapture -%}
-    {%- assign discount_is_active = false -%}
+      {%- render 'discount-badge', product: product, variant: variant, badge_class: discount_badge_class -%}
+    {%- endcapture -%}
+    {{ discount_badge_html }}
     {%- if discount_badge_html contains 'product-badge-row__badge--discount' -%}
-      {%- assign discount_is_active = true -%}
-    {%- endif -%}
-    {%- assign discount_is_generic = true -%}
-    {%- if discount_badge_html contains '%' -%}
-      {%- assign discount_is_generic = false -%}
-    {%- endif -%}
-
-    {%- assign show_discount = true -%}
-    {%- if discount_is_active and discount_is_generic -%}
-      {%- if has_extra_value or has_campaign_promotion -%}
-        {%- assign show_discount = false -%}
-      {%- endif -%}
-    {%- endif -%}
-
-    {%- if show_discount -%}
-      {{ discount_badge_html }}
-      {%- if discount_is_active -%}
-        {%- assign badge_total_count = badge_total_count | plus: 1 -%}
-      {%- endif -%}
+      {%- assign badge_total_count = badge_total_count | plus: 1 -%}
     {%- endif -%}
   {%- else -%}
     {% render 'discount-badge', product: product, variant: variant, badge_class: discount_badge_class %}

@@ -26,8 +26,11 @@
   if results.url
     assign results_url = results.url
   else
-    assign terms = results.terms | escape
-    assign results_url = '?q=' | append: terms | append: '&options%5Bprefix%5D=last&sort_by=' | append: sort_by
+    comment
+      results.terms comes back HTML-escaped; undo it, then URL-encode for the query string.
+    endcomment
+    assign terms = results.terms | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | url_encode
+    assign results_url = '?q=' | append: terms | append: '&type=product&options%5Bprefix%5D=last&options%5Bunavailable_products%5D=last&sort_by=' | append: sort_by
   endif
 -%}
 
@@ -39,8 +42,7 @@
         class="{% if filter_type == 'horizontal' %}facets__form{% else %}facets__form-vertical{% endif %}"
       >
         {%- if results.terms -%}
-          <input type="hidden" name="q" value="{{ results.terms | escape }}">
-          <input name="options[prefix]" type="hidden" value="last">
+          {% render 'search-scope-inputs', terms: results.terms %}
         {%- endif -%}
 
         {% if enable_filtering %}
@@ -94,7 +96,7 @@
 
                 <div class="active-filters">
                   <div id="active-filters" class="active-filters-list">
-                    {%- if collection.filters.size > 0 -%}
+                    {%- if results.filters.size > 0 -%}
                       {%- for filter in results.filters -%}
                         {%- unless filter.param_name == sale_off_filter_param -%}
                           {%- for active_value in filter.active_values -%}
@@ -102,7 +104,10 @@
                               <div class="active-filter-tag">
                                 <span class="inline-flex items-center gap-2">
                                   {%- if filter.param_name contains 'color_marketplace' -%}
-                                    {% render 'color-marketplace-badge', label: active_value.label, swatch: active_value.swatch %}
+                                    {% render 'color-marketplace-badge',
+                                      label: active_value.label,
+                                      swatch: active_value.swatch
+                                    %}
                                   {%- endif -%}
                                   {{ active_value.label }}
                                 </span>
@@ -142,9 +147,12 @@
                           {%- endif -%}
                         {% endif %}
                       {%- endfor -%}
-                      <a href="{{ collection.url }}?sort_by={{ collection.sort_by }}" class="clear-all-filters">
+                      <a
+                        href="{% if results.url %}{{ results.url }}?sort_by={{ results.sort_by }}{% else %}{{ results_url }}{% endif %}"
+                        class="clear-all-filters"
+                      >
                         {{- 'products.facets.clear_all' | t -}}
-                        <span class="svg-wrapper size-3 ml-2">
+                        <span class="svg-wrapper ml-2 size-3">
                           {{- 'icon-close.svg' | inline_asset_content -}}
                         </span>
                       </a>
@@ -227,7 +235,9 @@
                           </div>
                         {%- endif -%}
                         <fieldset class="facets-wrap parent-wrap mb-5 {% if filter_type == 'vertical' %} facets-wrap-vertical{% endif %}">
-                          <legend class="visually-hidden">{%- render 'filter-label-translation', filter: filter -%}</legend>
+                          <legend class="visually-hidden">
+                            {%- render 'filter-label-translation', filter: filter -%}
+                          </legend>
                           {%- liquid
                             assign sorted_values = filter.values
                             # Keep the selected values grouped together when operator is AND
@@ -254,14 +264,14 @@
                             {%- endcapture -%}
 
                               {%- capture text_value -%}
-                              <span class="facet-checkbox__text w-full flex items-center justify-between" aria-hidden="true">
-                                <div class="facet-checkbox__text-label flex items-center gap-2 text-[0.9375rem] text-foreground leading-[1.125rem] capitalize {% if value.active %} font-semibold{% endif %}">
+                              <span class="facet-checkbox__text flex w-full items-center justify-between" aria-hidden="true">
+                                <div class="facet-checkbox__text-label text-foreground flex items-center gap-2 text-[0.9375rem] leading-[1.125rem] capitalize {% if value.active %} font-semibold{% endif %}">
                                   {%- if is_color_marketplace -%}
                                     {% render 'color-marketplace-badge', label: value.label, swatch: value.swatch %}
                                   {%- endif -%}
                                   {{- value.label | escape }}
                                 </div>
-                                <div class="text-[#656666] text-[0.9375rem] font-normal text-right leading-[1.125rem]">
+                                <div class="text-right text-[0.9375rem] leading-[1.125rem] font-normal text-[#656666]">
                                 ({{- value.count -}})</div>
                               </span>
                               <span class="visually-hidden">
@@ -294,8 +304,7 @@
                                     {{ text_value }}
                                   </div>
                                 {%- else -%}
-                                  {%
-                                    render 'checkbox-field',
+                                  {% render 'checkbox-field',
                                     id: input_id,
                                     name: value.param_name,
                                     value: value.value,
@@ -311,10 +320,10 @@
                           </ul>
                         </fieldset>
                         {%- if filter.values.size > show_more_number and filter_type == 'vertical' -%}
-                          <div class="w-full flex justify-end">
+                          <div class="flex w-full justify-end">
                             <show-more-button class="-mt-3 ml-auto">
                               <button
-                                class="button-show-more mt-0 ml-auto hover:underline cursor-pointer underline-offset-2"
+                                class="button-show-more mt-0 ml-auto cursor-pointer underline-offset-2 hover:underline"
                                 id="Show-More-{{ forloop.index }}-{{ section.id }}"
                                 type="button"
                               >
@@ -341,7 +350,9 @@
                     >
                       <summary class="py-4">
                         <div class="summary__title">
-                          <h2 class="h4 accordion__title inline-richtext uppercase">{%- render 'filter-label-translation', filter: filter -%}</h2>
+                          <h2 class="h4 accordion__title inline-richtext uppercase">
+                            {%- render 'filter-label-translation', filter: filter -%}
+                          </h2>
                         </div>
                         {{- 'icon-caret.svg' | inline_asset_content -}}
                       </summary>
@@ -359,7 +370,12 @@
                           {%- endif -%}
                         </div>
                         <price-range class="facets__price">
-                          {% render 'price-facet', filter: filter, id_prefix: 'Filter-', filter_type: filter_type, price_filter_range_max: price_filter_range_max %}
+                          {% render 'price-facet',
+                            filter: filter,
+                            id_prefix: 'Filter-',
+                            filter_type: filter_type,
+                            price_filter_range_max: price_filter_range_max
+                          %}
                         </price-range>
                       </div>
                     </details>
@@ -376,7 +392,8 @@
                     <facet-remove>
                       <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
                         <span class="active-facets__button-inner button button--tertiary">
-                          {%- render 'filter-label-translation', filter: filter -%}: {{ value.label | escape }}
+                          {%- render 'filter-label-translation', filter: filter -%}
+                          : {{ value.label | escape }}
                           <span class="svg-wrapper">
                             {{- 'icon-close-small.svg' | inline_asset_content -}}
                           </span>
@@ -569,7 +586,9 @@
                         >
                           <summary class="mobile-facets__summary focus-inset">
                             <div class="w-full">
-                              <span class="mobile-facets__label">{%- render 'filter-label-translation', filter: filter -%}</span>
+                              <span class="mobile-facets__label">
+                                {%- render 'filter-label-translation', filter: filter -%}
+                              </span>
                               {%- if filter.active_values.size > 0 -%}
                                 <span class="mobile-facets__count">
                                   {{ filter.active_values.size }}
@@ -656,8 +675,7 @@
                                       {{ text_value }}
                                     </div>
                                   {% else %}
-                                    {%
-                                      render 'checkbox-field',
+                                    {% render 'checkbox-field',
                                       id: input_id,
                                       name: value.param_name,
                                       value: value.value,
@@ -696,7 +714,9 @@
                         >
                           <summary class="mobile-facets__summary focus-inset">
                             <div>
-                              <span class="mobile-facets__label">{%- render 'filter-label-translation', filter: filter -%}</span>
+                              <span class="mobile-facets__label">
+                                {%- render 'filter-label-translation', filter: filter -%}
+                              </span>
                               {%- if filter.active_values.size > 0 -%}
                                 <span class="mobile-facets__count">
                                   {{ filter.active_values.size }}
@@ -767,8 +787,7 @@
             {% endif %}
 
             {%- if results.terms -%}
-              <input type="hidden" name="q" value="{{ results.terms | escape }}">
-              <input name="options[prefix]" type="hidden" value="last">
+              {% render 'search-scope-inputs', terms: results.terms %}
             {%- endif -%}
           </div>
         </form>
@@ -838,8 +857,7 @@
         {% endif %}
 
         {%- if results.terms -%}
-          <input type="hidden" name="q" value="{{ results.terms | escape }}">
-          <input name="options[prefix]" type="hidden" value="last">
+          {% render 'search-scope-inputs', terms: results.terms %}
         {%- endif -%}
       </form>
     </facet-filters-form>
@@ -854,7 +872,8 @@
                 <facet-remove>
                   <a href="{{ value.url_to_remove }}" class="active-facets__button active-facets__button--light">
                     <span class="active-facets__button-inner button button--tertiary">
-                      {%- render 'filter-label-translation', filter: filter -%}: {{ value.label | escape }}
+                      {%- render 'filter-label-translation', filter: filter -%}
+                      : {{ value.label | escape }}
                       <span class="svg-wrapper">
                         {{- 'icon-close-small.svg' | inline_asset_content -}}
                       </span>
