@@ -108,13 +108,13 @@ html,body{margin:0;padding:0}
 <script>
 (function(){
  var PC='https://cdn.shopify.com/videos/c/o/v/105916ce5a7c434486a5129488288ed8.mp4';
- var MOB='https://cdn.shopify.com/videos/c/o/v/37bcf881b7b24f63a41ee47fe422b2f1.mp4';var MOBPOSTER='https://cdn.shopify.com/s/files/1/1009/2838/9452/files/northfinder-hero-mobile-poster.jpg?v=1797452388';/* UX audit 16.12.2026 p.6: old MOB was 1c8b46d0b6f747a6a1934bd4785088dc.mp4 = 19.89MB, kept in Files */
+ var MOB='https://cdn.shopify.com/videos/c/o/v/1c8b46d0b6f747a6a1934bd4785088dc.mp4';
  var v=document.getElementById('_s1-vid');
  if(!v)return;
  v.setAttribute('playsinline','');
  v.setAttribute('muted','');
  v.muted=true;
- var isMob=window.innerWidth<768;if(isMob)v.poster=MOBPOSTER;v.src=isMob?MOB:PC;
+ v.src=window.innerWidth>=768?PC:MOB;
  function tryPlay(){v.muted=true;v.play().catch(function(){});}
  v.addEventListener('canplay',tryPlay,{once:true});
  v.load();
