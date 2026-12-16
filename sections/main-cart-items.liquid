@@ -502,9 +502,23 @@
         <div class="nf-cart-sidebar">
           <h2 class="nf-cart-summary__title my-0 lg:hidden">{{ 'sections.cart.summary' | t | default: 'Summary' }}</h2>
           <div class="nf-cart-summary">
+            {%- assign nf_cart_savings = cart.original_total_price | minus: cart.total_price -%}
+            {%- if nf_cart_savings > 0 -%}
+              <div class="nf-cart-summary__item">
+                <span class="nf-cart-summary__label">{{ 'sections.cart.savings' | t }}</span>
+                <span class="nf-cart-summary__value">-{{ nf_cart_savings | money }}</span>
+              </div>
+            {%- endif -%}
             <div class="nf-cart-summary__total">
               <span class="nf-cart-summary__total-label">{{ 'cart.summary.total' | t | default: 'Total' }}</span>
-              <span class="nf-cart-summary__total-value">{{ cart.original_total_price | money }}</span>
+              <span class="nf-cart-summary__total-value">
+                {%- if nf_cart_savings > 0 -%}
+                  <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+                  <s>{{ cart.original_total_price | money }}</s>
+                  <span class="visually-hidden">{{ 'products.product.price.sale_price' | t }}</span>
+                {%- endif -%}
+                {{ cart.total_price | money }}
+              </span>
             </div>
             <p class="text-sm">
               {{
