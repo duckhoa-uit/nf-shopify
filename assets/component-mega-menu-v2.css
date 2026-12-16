@@ -34,11 +34,24 @@
       display: flex !important;
       align-items: center;
       justify-content: center;
-      max-width: 9.5em;
       min-height: 1.75rem;
       text-align: center;
       text-wrap: balance;
       line-height: 1.15 !important;
+    }
+  }
+  /* Below 1400px the bar has no spare width, so a long label is capped and
+     wraps onto two balanced lines. From 1400px SL, HR and DE fit on one
+     line; BG still needs two lines up to 1599px, and the cap keeps them
+     balanced. */
+  @media (max-width: 1399px) {
+    :is(:lang(sl), :lang(hr), :lang(de)) [data-mega-menu-v2] .header__menu-item > a {
+      max-width: 9.5em;
+    }
+  }
+  @media (max-width: 1599px) {
+    :lang(bg) [data-mega-menu-v2] .header__menu-item > a {
+      max-width: 9.5em;
     }
   }
   @media (min-width: 1400px) {

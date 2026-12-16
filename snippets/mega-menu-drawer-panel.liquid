@@ -55,7 +55,16 @@
       {% render 'mega-menu-panel-activities', panel: panel, key: tkey, layout: 'mobile' %}
     {%- else -%}
       {%- if href != blank -%}
-        {%- capture all_fallback -%}{{ 'mobile_menu.view_all' | t: title: title }}{%- endcapture -%}
+        {%- comment -%}
+          "View all {title}" breaks grammar in the Slavic languages, so prefer
+          the menu's own "All …" link title (translated in Shopify), as the
+          desktop panel does.
+        {%- endcomment -%}
+        {%- if all_link != blank -%}
+          {%- assign all_fallback = all_link.title -%}
+        {%- else -%}
+          {%- capture all_fallback -%}{{ 'mobile_menu.view_all' | t: title: title }}{%- endcapture -%}
+        {%- endif -%}
         <a
           href="{{ href }}"
           class="mm-drawer__all"
@@ -207,7 +216,9 @@
                             data-menu-position="all"
                           >
                             <span class="mm-row__label">
-                              {%- if g_all != blank -%}
+                              {%- if gst.all_label != blank -%}
+                                {%- render 'mega-menu-text', text: gst.all_label, fallback: group.title -%}
+                              {%- elsif g_all != blank -%}
                                 {{- g_all.title | escape -}}
                               {%- else -%}
                                 {{- 'mobile_menu.view_all' | t: title: group.title -}}
