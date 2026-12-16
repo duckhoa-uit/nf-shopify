@@ -293,9 +293,13 @@ summary::-webkit-details-marker {
   display: none;
 }
 
-/* UX audit 16.12.2026 item 13: on phones CookieScript's centred modal covered 361 of 364 screen points and left 0 reachable. Below 768px it becomes a bottom bar: full text kept and scrollable, Accept/Decline stay pinned and equal. Nothing here pre-enables a cookie category. Delete these 5 lines to restore CookieScript's own layout. */
+/* UX audit 16.12.2026 item 13: on phones CookieScript's centred modal covered 361 of 364 screen points and left 0 reachable. Below 768px it becomes a bottom bar. Checked live in SK, EN, DE, HR, SL, BG at 375 and 390px. Delete these 9 rules to restore CookieScript's own layout. */
 @media (max-width: 767px) { html.cookiescript_overlay { overflow: visible !important; } }
 @media (max-width: 767px) { #cookiescript_injected_wrapper { background: transparent !important; pointer-events: none !important; z-index: 2147483500 !important; } }
-@media (max-width: 767px) { #cookiescript_injected { pointer-events: auto !important; z-index: 2147483500 !important; top: auto !important; bottom: 0 !important; left: 0 !important; right: 0 !important; transform: none !important; width: 100% !important; max-width: 100% !important; max-height: 40vh !important; border-radius: 0 !important; display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; overflow: hidden !important; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.18) !important; } }
-@media (max-width: 767px) { #cookiescript_description { flex: 1 1 auto !important; overflow-y: auto !important; min-height: 0 !important; } }
-@media (max-width: 767px) { #cookiescript_header, #cookiescript_buttons, #cookiescript_manage_wrap { flex: 0 0 auto !important; position: static !important; } }
+@media (max-width: 767px) { #cookiescript_injected { pointer-events: auto !important; z-index: 2147483500 !important; top: auto !important; bottom: 0 !important; left: 0 !important; right: 0 !important; transform: none !important; width: 100% !important; max-width: 100% !important; max-height: 60vh !important; border-radius: 0 !important; display: block !important; overflow-y: auto !important; overflow-x: hidden !important; padding: 14px 16px 12px !important; box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.18) !important; } }
+@media (max-width: 767px) { #cookiescript_injected .cookiescript_pre_header { display: none !important; } }
+@media (max-width: 767px) { #cookiescript_header { text-wrap: balance !important; margin-bottom: 8px !important; } }
+@media (max-width: 767px) { #cookiescript_description { max-height: 4.6em !important; overflow-y: auto !important; overflow-wrap: break-word !important; text-wrap: pretty !important; margin-bottom: 10px !important; } }
+@media (max-width: 767px) { #cookiescript_checkboxs { flex-wrap: nowrap !important; max-height: 116px !important; overflow-y: auto !important; overflow-x: hidden !important; margin-bottom: 10px !important; } }
+@media (max-width: 767px) { #cookiescript_buttons { flex-wrap: nowrap !important; gap: 10px !important; margin-bottom: 10px !important; } }
+@media (max-width: 767px) { #cookiescript_accept, #cookiescript_reject { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; margin: 0 !important; font-size: 12px !important; padding-left: 6px !important; padding-right: 6px !important; min-height: 44px !important; display: flex !important; align-items: center !important; justify-content: center !important; } }
