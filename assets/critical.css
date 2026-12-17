@@ -303,3 +303,9 @@ summary::-webkit-details-marker {
 @media (max-width: 767px) { #cookiescript_checkboxs { flex-wrap: nowrap !important; max-height: 116px !important; overflow-y: auto !important; overflow-x: hidden !important; margin-bottom: 10px !important; } }
 @media (max-width: 767px) { #cookiescript_buttons { flex-wrap: nowrap !important; gap: 10px !important; margin-bottom: 10px !important; } }
 @media (max-width: 767px) { #cookiescript_accept, #cookiescript_reject { flex: 1 1 0 !important; width: auto !important; min-width: 0 !important; margin: 0 !important; font-size: 12px !important; padding-left: 6px !important; padding-right: 6px !important; min-height: 44px !important; display: flex !important; align-items: center !important; justify-content: center !important; } }
+
+/* UX audit 17.12.2026 items 8, 12, 17. Design system: RULES.md section 6 — minimum touch target 44x44; on a touch layout use control-height.l = 48. Measured before: breadcrumb 43-86px (2-3 lines), price in the first screen on 4 of 8 products, size buttons 56x40, drawer text links 24px. Delete these 4 rules to revert. */
+@media (max-width: 767px) { .breadcrumb__list { flex-wrap: nowrap !important; overflow-x: auto !important; } }
+@media (max-width: 767px) { .breadcrumb__list > li { flex: 0 0 auto !important; } }
+@media (max-width: 767px) { .menu-drawer a.text-base { min-height: 44px !important; display: flex !important; align-items: center !important; } }
+@media (max-width: 767px) { .attribute_radio label { min-height: 48px !important; } }
