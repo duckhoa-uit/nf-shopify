@@ -532,7 +532,7 @@
               {{ 'products.facets.sort_button' | t }}
             {%- endif -%}
           </span>
-          <span class="mobile-facets__open-label small-hide">
+          {%- if total_active_values > 0 -%}<span class="mobile-facets__count">{{ total_active_values }}</span><span class="mobile-facets__result-count">{{ 'products.facets.product_count_simple' | t: count: results.products_count }}</span>{%- endif -%}<span class="mobile-facets__open-label small-hide">
             {%- if enable_filtering -%}
               {{ 'products.facets.filter_button' | t }}
             {%- endif -%}
