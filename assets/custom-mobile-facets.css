@@ -80,5 +80,7 @@
 details.mobile-facets__disclosure[open] .mobile-facets { z-index: 2147483646; }
 
 /* UX audit 17.12.2026 item 11: with a filter on, nothing on the first screen said so (active-facets row was 0px high and lives in the desktop-only branch). The filter button now carries the active-filter count and the result total, rendered in snippets/facets.liquid. Tokens: font-size.xs = 12, space.s = 8, text.muted #666666. */
-@media (max-width: 767px) { .mobile-facets__result-count { margin-left: 8px; font-size: 12px; line-height: 16px; color: #666666; white-space: nowrap; } }
-@media (max-width: 767px) { .mobile-facets__open { flex-wrap: nowrap !important; align-items: center !important; } }
+@media (max-width: 767px) { .mobile-facets__open { display: flex !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; } }
+@media (max-width: 767px) { .mobile-facets__open-label { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; min-width: 0 !important; flex: 0 1 auto !important; } }
+@media (max-width: 767px) { .mobile-facets__count, .mobile-facets__result-count { flex: 0 0 auto !important; margin-left: 0 !important; } }
+@media (max-width: 767px) { .mobile-facets__result-count { font-size: 12px; line-height: 16px; color: #666666; white-space: nowrap; } }
