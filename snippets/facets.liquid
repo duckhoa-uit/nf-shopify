@@ -79,7 +79,7 @@
             {%- endfor -%}
             {%- if filter_type == 'vertical' -%}
               <div class="active-facets active-facets-desktop">
-                <div class="active-facets-vertical-filter mb-4">
+                {%- assign nf_active_count = total_active_values -%}<div class="active-facets-vertical-filter mb-4">
                   {%- unless results.filters == empty -%}
                     <h2
                       class="facets__heading facets__heading--vertical "
@@ -532,7 +532,7 @@
               {{ 'products.facets.sort_button' | t }}
             {%- endif -%}
           </span>
-          {%- if total_active_values > 0 -%}<span class="mobile-facets__count">{{ total_active_values }}</span><span class="mobile-facets__result-count">{{ 'products.facets.product_count_simple' | t: count: results.products_count }}</span>{%- endif -%}<span class="mobile-facets__open-label small-hide">
+          {%- if nf_active_count > 0 -%}<span class="mobile-facets__count">{{ nf_active_count }}</span><span class="mobile-facets__result-count">{{ 'products.facets.product_count_simple' | t: count: results.products_count }}</span>{%- endif -%}<span class="mobile-facets__open-label small-hide">
             {%- if enable_filtering -%}
               {{ 'products.facets.filter_button' | t }}
             {%- endif -%}
