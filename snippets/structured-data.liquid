@@ -115,7 +115,7 @@
             "@type": "Offer",
             "url": "{{ request.origin }}{{ product.url }}",
             "priceCurrency": {{ cart.currency.iso_code | json }},
-            "price": "{{ current_variant.price | money_without_currency | remove: ',' }}",
+            "price": "{{ current_variant.price | divided_by: 100.0 }}",
             {%- if current_variant.compare_at_price > current_variant.price -%}
               "priceValidUntil": "{{ 'now' | date: '%Y' | plus: 1 }}-12-31",
             {%- endif -%}
@@ -201,7 +201,7 @@
                   "offers": {
                     "@type": "Offer",
                     "priceCurrency": {{ cart.currency.iso_code | json }},
-                    "price": "{{ product.price | money_without_currency | remove: ',' }}",
+                    "price": "{{ product.price | divided_by: 100.0 }}",
                     "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
                   }
                 }
