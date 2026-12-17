@@ -78,3 +78,7 @@
 
 /* UX audit 16.12.2026 item 3: chat bubble + cookie badge covered the filter confirm buttons. Previous: .mobile-facets z-index 10000 in component-facets.css:659 */
 details.mobile-facets__disclosure[open] .mobile-facets { z-index: 2147483646; }
+
+/* UX audit 17.12.2026 item 11: with a filter on, nothing on the first screen said so (active-facets row was 0px high and lives in the desktop-only branch). The filter button now carries the active-filter count and the result total, rendered in snippets/facets.liquid. Tokens: font-size.xs = 12, space.s = 8, text.muted #666666. */
+@media (max-width: 767px) { .mobile-facets__result-count { margin-left: 8px; font-size: 12px; line-height: 16px; color: #666666; white-space: nowrap; } }
+@media (max-width: 767px) { .mobile-facets__open { flex-wrap: nowrap !important; align-items: center !important; } }
