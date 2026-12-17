@@ -17,7 +17,11 @@
       "login_form_error": "Väärä salasana!",
       "login_form_submit": "Lähetä",
       "admin_link_html": "Oletko kaupan omistaja? <a href=\"/admin\" class=\"link underlined-link\">Kirjaudu sisään tästä</a>",
-      "powered_by_shopify_html": "Tämän kaupan alustana on {{ shopify }}"
+      "powered_by_shopify_html": "Tämän kaupan alustana on {{ shopify }}",
+      "opening_soon": "Avautuu pian",
+      "password_link": "Siirry sisään käyttämällä salasanaa",
+      "signup_form_email_label": "Sähköposti",
+      "signup_form_success": "Lähetämme sinulle sähköpostia juuri ennen avaamista!"
     },
     "social": {
       "alt_text": {
@@ -35,19 +39,32 @@
         "youtube": "YouTube",
         "vimeo": "Vimeo",
         "tiktok": "TikTok"
-      }
+      },
+      "share_on_facebook": "Jaa",
+      "share_on_pinterest": "Pinnaa",
+      "share_on_twitter": "Twiittaa"
     },
     "continue_shopping": "Jatka ostoksia",
     "pagination": {
       "label": "Sivunumerointi",
       "page": "Sivu {{ number }}",
       "next": "Seuraava sivu",
-      "previous": "Edellinen sivu"
+      "previous": "Edellinen sivu",
+      "current_page": "Sivu {{ current }}/{{ total }}"
     },
     "search": {
       "search": "Hae",
       "reset": "Tyhjennä hakutermi",
-      "cancel": "Peruuta"
+      "cancel": "Peruuta",
+      "close": "Sulje haku",
+      "no_results_html": "Haku \"{{ terms }}\" ei tuottanut tuloksia.",
+      "placeholder": "Hae",
+      "results_with_count": {
+        "one": "{{ count }} tulos hakuehdolla \"{{ terms }}\"",
+        "other": "{{ count }} tulosta hakuehdolla \"{{ terms }}\""
+      },
+      "submit": "Hae",
+      "title": "Hae sivustolta"
     },
     "cart": {
       "view": "Näytä ostoskori ({{ count }})",
@@ -58,7 +75,8 @@
       "copy_to_clipboard": "Kopioi linkki",
       "share_url": "Linkki",
       "success_message": "Linkki kopioitu leikepöydälle",
-      "close": "Sulje jako"
+      "close": "Sulje jako",
+      "button": "Jaa"
     },
     "slider": {
       "of": "/",
@@ -68,12 +86,57 @@
       "first_slide": "Tämä on ensimmäinen dia",
       "last_slide": "Tämä on viimeinen dia",
       "go_to_slide": "Siirry diaan {{ index }}"
+    },
+    "404": {
+      "link": "Jatka ostoksia",
+      "subtext": "Hakemaasi sivua ei ole olemassa.",
+      "title": "404 – Sivua ei löytynyt"
+    },
+    "accessibility": {
+      "close_modal": "Sulje (esc)",
+      "skip_to_content": "Siirry sisältöön"
+    },
+    "breadcrumbs": {
+      "back": "Takaisin",
+      "collections": "Kokoelmat",
+      "home": "Etusivu",
+      "products": "Tuotteet"
+    },
+    "discover_northfinder": {
+      "for_men": "Miehille",
+      "for_women": "Naisille"
+    },
+    "filters": {
+      "show_less": "Näytä vähemmän",
+      "show_more": "Näytä enemmän"
+    },
+    "meta": {
+      "page": "Sivu {{ page }}",
+      "tags": "Tunniste: \"{{ tags }}\""
+    },
+    "navigation": {
+      "blog": "Blogi",
+      "contact": "Yhteystiedot",
+      "faq": "UKK"
+    },
+    "newsletter_form": {
+      "confirmation": "Kiitos tilauksesta",
+      "email_placeholder": "Sähköpostiosoite",
+      "newsletter_email": "Liity postituslistallemme",
+      "submit": "Tilaa"
+    },
+    "text_truncation": {
+      "read_less": "Näytä vähemmän",
+      "read_more": "Lue lisää"
     }
   },
   "newsletter": {
     "label": "Sähköposti",
     "success": "Kiitos tilauksesta",
-    "button_label": "Tilaa"
+    "button_label": "Tilaa",
+    "discount_label": "Alennuskoodi tilaajille",
+    "placeholder": "Anna sähköpostiosoitteesi",
+    "policy_agreement": "Lähettämällä sähköpostiosoitteesi hyväksyt henkilötietojesi käsittelyn."
   },
   "accessibility": {
     "skip_to_text": "Ohita ja siirry sisältöön",
@@ -110,12 +173,45 @@
       "back_to_blog": "Takaisin blogiin",
       "share": "Jaa tämä artikkeli",
       "success": "Kommenttisi julkaiseminen onnistui! Kiitos!",
-      "success_moderated": "Kommenttisi julkaiseminen onnistui. Julkaisemme sen jonkin ajan kuluttua, kun blogimme on tarkastettu."
+      "success_moderated": "Kommenttisi julkaiseminen onnistui. Julkaisemme sen jonkin ajan kuluttua, kun blogimme on tarkastettu.",
+      "all_topics": "Kaikki aiheet",
+      "by_author": "Kirjoittaja: {{ author }}",
+      "posted_in": "Julkaistu kategoriassa",
+      "read_more": "Lue lisää",
+      "related_articles": "Aiheeseen liittyvät artikkelit",
+      "view_all": "Näytä kaikki"
+    },
+    "comments": {
+      "comments_with_count": {
+        "one": "{{ count }} kommentti",
+        "other": "{{ count }} kommenttia"
+      },
+      "email": "Sähköposti",
+      "message": "Kommentti",
+      "moderated": "Huomaa, että kommenttien täytyy olla hyväksytty ennen niiden julkaisemista.",
+      "name": "Nimi",
+      "post": "Julkaise kommentti",
+      "success": "Kommenttisi julkaiseminen onnistui! Kiitos!",
+      "success_moderated": "Kommenttisi lähetettiin onnistuneesti. Julkaisemme sen pian, sillä blogimme kommentit tarkastetaan.",
+      "title": "Kirjoita kommentti"
+    },
+    "main_blog": {
+      "all_articles": "Kaikki artikkelit",
+      "categories": {
+        "adventure": "Seikkailu",
+        "gear": "Varusteet",
+        "skialp": "Randonnée",
+        "tips": "Vinkit"
+      },
+      "no_results": "Hakuehtojasi vastaavia artikkeleita ei löytynyt.",
+      "search_placeholder": "Hae artikkeleita",
+      "view_more": "Näytä lisää"
     }
   },
   "onboarding": {
     "product_title": "Tuotteen esimerkkinimi",
-    "collection_title": "Kokoelmasi nimi"
+    "collection_title": "Kokoelmasi nimi",
+    "product_tag": "Esimerkkitunniste"
   },
   "products": {
     "product": {
@@ -165,7 +261,12 @@
         "load_image": "Lataa kuva {{ index }} gallerianäkymään",
         "load_model": "Lataa 3D-malli {{ index }} gallerianäkymään",
         "load_video": "Toista video {{ index }} gallerianäkymässä",
-        "image_available": "Kuva {{ index }} on nyt saatavilla gallerianäkymässä"
+        "image_available": "Kuva {{ index }} on nyt saatavilla gallerianäkymässä",
+        "open_featured_media": "Avaa esittelymedia gallerianäkymässä",
+        "pause_video": "Keskeytä video",
+        "mute_video": "Mykistä video",
+        "unmute_video": "Poista videon mykistys",
+        "view_in_space": "Näytä omassa tilassasi"
       },
       "view_full_details": "Näytä kaikki tiedot",
       "shipping_policy_html": "<a href=\"{{ link }}\">Toimituskulut</a> lasketaan kassalla.",
@@ -191,7 +292,53 @@
       "taxes_included": "Sisältää verot.",
       "duties_included": "Sisältää tullit.",
       "duties_and_taxes_included": "Sisältää tullit ja verot.",
-      "select_variant_aria": "Valitse variaatio {{ variant }}"
+      "select_variant_aria": "Valitse variaatio {{ variant }}",
+      "about_fragrance": {
+        "title": "Miksi rakastat sitä?"
+      },
+      "about_perfumes": {
+        "title": "Mitä pyykkiparfyymit ovat?",
+        "body": "NORTHFINDER-pyykkiparfyymit ovat tiivistettyjä tuoksunvahvistimia, jotka on kehitetty urheilu- ja arkivaatteille. Toisin kuin huuhteluaineet, ne säilyttävät kankaan hengittävyyden ja ominaisuudet ja antavat pitkäkestoisen raikkauden."
+      },
+      "add_to_wishlist": "Lisää suosikkeihin",
+      "certificates": {
+        "title": "Sertifikaatit"
+      },
+      "composition": {
+        "characteristics": "Tuoksun ominaisuudet"
+      },
+      "delivery_info": {
+        "in_stock_html": "Varastossa – tavallinen toimitusaika: <b>3–5 arkipäivää</b>",
+        "out_of_stock": "Loppunut varastosta"
+      },
+      "load_video": "Lataa video gallerianäkymään",
+      "navigation_aria_label": "Tuoteosioiden navigointi",
+      "new": "Uutuus",
+      "original_recommended_price": "– alkuperäinen suositushinta",
+      "price_includes_vat": "Hinta sisältää ALV:n.",
+      "product_codes_label": "Tuotekoodit:",
+      "regular_price": "Normaalihinta",
+      "related_products": "Saatat pitää myös näistä",
+      "sale_badge": "ALE",
+      "scroll_to_section": "Siirry osioon: {{ section }}",
+      "sections": {
+        "about_fragrance": "Tietoa tuoksusta",
+        "about_perfumes": "Tietoa parfyymeista",
+        "certificates": "Sertifikaatit",
+        "composition": "Koostumus",
+        "reviews": "Arvostelut",
+        "usage": "Käyttö",
+        "warnings": "Varoitukset"
+      },
+      "size_guide_fit_recommender": "Kokotaulukko ja kokosuositus",
+      "size_label": "Koko",
+      "usage": {
+        "title": "Näin käytät tuoksua"
+      },
+      "warnings": {
+        "title": "Varoitus"
+      },
+      "wishlist": "Suosikit"
     },
     "modal": {
       "label": "Mediagalleria"
@@ -225,7 +372,25 @@
       "filter_selected_accessibility": "{{ type }} ({{ count }} suodatinta valittu)",
       "show_more": "Näytä enemmän",
       "show_less": "Näytä vähemmän",
-      "filter_and_operator_subtitle": "Sovella kaikkia"
+      "filter_and_operator_subtitle": "Sovella kaikkia",
+      "hide_filters": "Piilota suodattimet",
+      "loading": "LADATAAN...",
+      "product_count_status": "Näytetty {{ viewed_count }}/{{ total_count }} tuotetta",
+      "products_per_page": "Näytä:",
+      "remove_filter": "Poista suodatin: {{ value }}",
+      "show_only_discounted": "Näytä vain alennetut tuotteet",
+      "show_products": "NÄYTÄ TUOTTEET",
+      "sort_by": {
+        "created_descending": "Uusimmat",
+        "manual": "Suosikit",
+        "price_ascending": "Halvin ensin",
+        "price_descending": "Kallein ensin"
+      },
+      "view_more": "NÄYTÄ LISÄÄ"
+    },
+    "general": {
+      "view_all": "Kaikki tuotteet",
+      "view_more": "Näytä lisää"
     }
   },
   "templates": {
@@ -261,7 +426,10 @@
         "one": "{{ count }} ehdotus",
         "other": "{{ count }} ehdotusta"
       },
-      "view_all_results": "Näytä kaikki tulokset"
+      "view_all_results": "Näytä kaikki tulokset",
+      "articles": "Artikkelit",
+      "categories": "Kategoriat",
+      "no_results_suggestion": "Tarkista oikeinkirjoitus tai kokeile toisia hakusanoja."
     },
     "cart": {
       "cart": "Ostoskori"
@@ -282,7 +450,15 @@
         "send": "Lähetä",
         "post_success": "Kiitos, että otit yhteyttä. Palaamme asiaan mahdollisimman pian.",
         "error_heading": "Mukauta seuraavat:",
-        "title": "Yhteydenottolomake"
+        "title": "Yhteydenottolomake",
+        "write_to_us": "Kirjoita meille"
+      },
+      "partnership": {
+        "contact_email": "partners@northfinder.sk",
+        "contact_name": "Yhteyshenkilö",
+        "contact_phone": "+421 944 111 222",
+        "description": "Teemme yhteistyötä brändien ja kumppaneiden kanssa, jotka jakavat intohimomme luontoon ja laadukkaisiin ulkoiluvarusteisiin. Jos olet kiinnostunut kumppanuudesta, ota rohkeasti yhteyttä, niin kartoitetaan yhteistyön mahdollisuudet yhdessä.",
+        "heading": "Haluatko myydä Northfinderia?"
       }
     }
   },
@@ -326,19 +502,46 @@
       "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Sisältää tullit. Verot, alennukset ja toimituskulut lasketaan kassalla.",
       "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Verot, alennukset ja <a href=\"{{ link }}\">toimituskulut</a> lasketaan kassalla.",
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Verot, alennukset ja toimituskulut lasketaan kassalla.",
-      "view_cart": "Katso ostoskori"
+      "view_cart": "Katso ostoskori",
+      "cancel_checkout": "Peruuta kassalle siirtyminen",
+      "cart_updated": "Ostoskori päivitetty",
+      "cart_updated_other_tab": "Ostoskori päivitettiin toisessa välilehdessä",
+      "cart_updated_review": "Ostoskoriasi on päivitetty toisessa välilehdessä. Tarkista muutokset ennen kassalle siirtymistä.",
+      "continue_anyway": "Jatka silti",
+      "continue_to_checkout": "Siirry kassalle",
+      "failed_adjust_quantity": "Määrän muuttaminen epäonnistui. Yritä uudelleen.",
+      "failed_remove_item": "Tuotteen poistaminen epäonnistui. Yritä uudelleen.",
+      "item_added": "Tuote lisätty ostoskoriisi",
+      "remove": "Poista",
+      "review_cart": "Tarkista ostoskori",
+      "savings": "Säästät",
+      "stock_validation_continue": "Tilauksesi toteutuminen voi riippua varastotilanteesta. Haluatko jatkaa?",
+      "stock_validation_error": "Varastosaatavuutta ei voitu tarkistaa",
+      "stock_validation_warning": "Varastotarkistuksen varoitus",
+      "stock_unavailable": "Ei varastossa",
+      "stock_issues_message": "Osa ostoskorisi tuotteista ei ole saatavilla pyydettyinä määrinä:",
+      "stock_requested_available": "Pyydetty: {{ requested }}, saatavilla: {{ available }}",
+      "stock_adjust_to": "Muuta määräksi {{ quantity }}",
+      "stock_removing": "Poistetaan...",
+      "stock_adjusting": "Muutetaan...",
+      "stock_validation_timeout": "Varastotarkistus aikakatkaistiin",
+      "summary": "Yhteenveto",
+      "validating_stock": "Tarkistetaan varastoa..."
     },
     "footer": {
-      "payment": "Maksutavat"
+      "payment": "Maksutavat",
+      "contact_us": "Ota yhteyttä"
     },
     "featured_blog": {
       "view_all": "Näytä kaikki",
       "onboarding_title": "Blogipostaus",
-      "onboarding_content": "Anna asiakkaillesi yhteenveto blogipostauksestasi"
+      "onboarding_content": "Anna asiakkaillesi yhteenveto blogipostauksestasi",
+      "heading": "Northfinder-blogi"
     },
     "featured_collection": {
       "view_all": "Näytä kaikki",
-      "view_all_label": "Näytä kaikki tuotteet kokoelmassa {{ collection_name }}"
+      "view_all_label": "Näytä kaikki tuotteet kokoelmassa {{ collection_name }}",
+      "title": "Kokoelmat"
     },
     "collection_list": {
       "view_all": "Näytä kaikki"
@@ -394,6 +597,413 @@
       "min_error": "Tämän tuotteen vähimmäisarvo on {{ min }}",
       "max_error": "Tämän tuotteen enimmäisarvo on {{ max }}",
       "step_error": "Voit lisätä tätä tuotetta vain {{ step }}:n lisäyksinä"
+    },
+    "activities": {
+      "name": "Aktiviteetit",
+      "title": "Aktiviteetit"
+    },
+    "blog_posts_slider": {
+      "add_posts": "Lisää blogipostauksia napsauttamalla Mukauta-painiketta"
+    },
+    "contact_form": {
+      "heading": "Yhteystiedot"
+    },
+    "discover-northfinder": {
+      "name": "Tutustu Northfinderiin",
+      "title": "Tutustu Northfinderiin"
+    },
+    "faq": {
+      "contact_button": "Kirjoita meille",
+      "contact_button_aria": "Ota meihin yhteyttä, niin autamme kysymyksissäsi",
+      "contact_heading": "Etkö löytänyt vastausta?",
+      "contact_subtext": "Autamme sinua mielellämme",
+      "no_questions": "Tässä kategoriassa ei ole kysymyksiä.",
+      "view_all_questions": "näytä kaikki kysymykset"
+    },
+    "info_box": {
+      "title": "Ei enää kompromisseja sateessa ja kylmässä",
+      "subtitle": "Tutustu laadukkaisiin vaatteisiin joka säähän",
+      "button_text": "OSTA NYT"
+    },
+    "main_product": {
+      "customer_reviews": "Asiakasarvostelut",
+      "description_and_parameters": "Kuvaus ja ominaisuudet",
+      "detailed_product_description": "Yksityiskohtainen tuotekuvaus",
+      "features_details": {
+        "title": "Ominaisuudet ja yksityiskohdat",
+        "adjustability": "Säädettävyys",
+        "construction": "Rakenteen yksityiskohdat",
+        "pockets_with_count": {
+          "one": "{{ count }} tasku",
+          "other": "{{ count }} taskua"
+        },
+        "pockets_with_zipper": "{{ pockets }} ({{ zipper }})",
+        "storage": "Säilytystilat"
+      },
+      "inspiration": "Inspiraatio",
+      "less_images": "VÄHEMMÄN KUVIA",
+      "main_elements": "Pääominaisuudet",
+      "more_images": "LISÄÄ KUVIA",
+      "parameters": "Tekniset tiedot",
+      "you_will_like_it": "Tulet pitämään tästä"
+    },
+    "main-blog": {
+      "name": "Pääblogi",
+      "settings": {
+        "enable_filtering": {
+          "label": "Ota kategoriasuodatus käyttöön"
+        },
+        "enable_load_more": {
+          "label": "Ota Lataa lisää -painike käyttöön"
+        },
+        "enable_search": {
+          "label": "Ota hakukenttä käyttöön"
+        },
+        "header": {
+          "content": "Blogipostauksen asetukset"
+        },
+        "image_height": {
+          "info": "Määritä esittelykuvan kuvasuhde. Asetus ei ole käytössä, kun valittuna on Mukauta kuvaan -vaihtoehto.",
+          "label": "Esittelykuvan korkeus",
+          "options__1": {
+            "label": "Mukauta kuvaan"
+          },
+          "options__2": {
+            "label": "Pieni"
+          },
+          "options__3": {
+            "label": "Keskikokoinen"
+          },
+          "options__4": {
+            "label": "Suuri"
+          }
+        },
+        "paragraph": {
+          "content": "Voit muuttaa blogipostausten asettelua muokkaamalla blogimallia."
+        },
+        "posts_per_page": {
+          "label": "Postauksia sivulla"
+        },
+        "show_author": {
+          "label": "Näytä kirjoittaja"
+        },
+        "show_date": {
+          "label": "Näytä päivämäärä"
+        },
+        "show_image": {
+          "label": "Näytä esittelykuva"
+        }
+      }
+    },
+    "main-cart-items": {
+      "name": "Ostoskorin tuotteet"
+    },
+    "parfum_benefits": {
+      "certified_materials": "Sertifioidut\nulkoilumateriaalit",
+      "free_returns": "Ilmainen palautus\n14 päivän sisällä",
+      "member_benefits": "Edut\nrekisteröityneille jäsenille",
+      "name": "Parfyymin edut",
+      "presets": {
+        "name": "Parfyymin edut"
+      },
+      "settings": {
+        "heading": {
+          "label": "Otsikko"
+        }
+      },
+      "tested_athletes": "Urheilijoiden ja\nvuoristopelastajien testaama"
+    },
+    "parfum_care_guide": {
+      "badge": "UKK",
+      "blocks": {
+        "faq_category": {
+          "name": "UKK-kategoria",
+          "settings": {
+            "category_id": {
+              "info": "Kategorian yksilöllinen tunniste (käytä pieniä kirjaimia, ei välilyöntejä)",
+              "label": "Kategorian tunniste"
+            },
+            "category_name": {
+              "label": "Kategorian nimi"
+            }
+          }
+        },
+        "faq_item": {
+          "name": "UKK-kohta",
+          "settings": {
+            "answer": {
+              "label": "Vastaus"
+            },
+            "category": {
+              "info": "Täytyy vastata jonkin UKK-kategorialohkon kategorian tunnistetta",
+              "label": "Kategorian tunniste"
+            },
+            "question": {
+              "label": "Kysymys"
+            }
+          }
+        }
+      },
+      "heading": "Kysyttävää? Meillä on vastaukset.",
+      "name": "Parfyymin hoito-opas",
+      "no_questions": "Tässä kategoriassa ei ole kysymyksiä.",
+      "presets": {
+        "name": "Parfyymin hoito-opas"
+      },
+      "settings": {
+        "default_category": {
+          "info": "Kategorian tunniste, joka on oletuksena aktiivinen",
+          "label": "Oletuksena aktiivisen kategorian tunniste"
+        },
+        "description": {
+          "label": "Kuvaus"
+        },
+        "heading": {
+          "label": "Otsikko"
+        }
+      }
+    },
+    "parfum_features": {
+      "cards": {
+        "activity_support": {
+          "alt": "Kehitetty tukemaan aktiivisuuttasi",
+          "text": "Kehitetty tukemaan aktiivisuuttasi"
+        },
+        "nature_fragrances": {
+          "alt": "Luonnon inspiroimat pitkäkestoiset tuoksut",
+          "text": "Luonnon inspiroimat pitkäkestoiset tuoksut"
+        },
+        "no_residue": {
+          "alt": "Ei jäämiä tai kertymiä tekstiileihin",
+          "text": "Ei jäämiä tai kertymiä tekstiileihin"
+        },
+        "vegan": {
+          "alt": "Vegaaninen",
+          "text": "Vegaaninen"
+        }
+      }
+    },
+    "parfum_instructions": {
+      "badge": "Ohjeet",
+      "heading": "Näin käytät pyykkiparfyymia",
+      "important_title": "TÄRKEÄÄ:",
+      "name": "Parfyymin käyttöohjeet",
+      "presets": {
+        "name": "Parfyymin käyttöohjeet"
+      },
+      "settings": {
+        "description": {
+          "label": "Kuvaus"
+        },
+        "heading": {
+          "label": "Otsikko"
+        }
+      },
+      "steps": {
+        "step_1": "Ravista pulloa hyvin ennen käyttöä.",
+        "step_2": "Annostele 5 ml (1 annos) pesukoneen huuhteluainelokeroon jokaista 4 kg pyykkiä kohden.",
+        "step_3": "Älä kaada suoraan rumpuun tai kuivausrumpuun.",
+        "step_4": "Käynnistä pesuohjelma tavalliseen tapaan.",
+        "step_5": "Jos tuotetta läikkyy jollekin pinnalle, pyyhi se heti kostealla liinalla tai huuhtele vedellä."
+      },
+      "warnings": {
+        "children": "Pidä poissa lasten ulottuvilta. ÄLÄ käytä pyykkiparfyymia lasten vaatteiden pesuun, sillä heidän ihonsa on liian herkkä parfyymin vahvoille öljyille.",
+        "contact": "Vältä suoraa kosketusta ihon tai silmien kanssa.",
+        "disposal": "Hävitä pakkaus paikallisten määräysten mukaisesti.",
+        "irritation": "Jos iho ärtyy tai ilmenee ihottumaa, pese runsaalla vedellä ja saippualla. Hakeudu lääkäriin, jos oireet jatkuvat.",
+        "washing_machine": "Vain pesukonekäyttöön."
+      }
+    },
+    "parfum_recommendations": {
+      "avoid": {
+        "item_1": "Suora annostelu vaatteille",
+        "item_2": "Kosketus silmiin ja ihoon (huuhtele, jos kosketus tapahtuu)",
+        "item_3": "Käyttö herkälle silkille tai käsittelemättömälle villalle",
+        "title": "Vältä"
+      },
+      "badge": "UKK",
+      "do": {
+        "item_1": "Käytä synteettisille, puuvillaisille tai teknisille kankaille",
+        "item_2": "Säilytä huoneenlämmössä",
+        "item_3": "Testaa ensin, jos ihosi on herkkä",
+        "title": "Tee näin:"
+      },
+      "dont": {
+        "item_1": "Älä annostele suoraan vaatteille",
+        "item_2": "Vältä kosketusta silmiin ja limakalvoihin",
+        "item_3": "Säilytä poissa lasten ulottuvilta",
+        "title": "Älä tee näin:"
+      },
+      "heading": "Suositukset ja varoitukset",
+      "name": "Parfyymisuositukset",
+      "presets": {
+        "name": "Parfyymisuositukset"
+      },
+      "recommended": {
+        "item_1": "Urheiluvaatteet ja ulkoiluvarusteet",
+        "item_2": "Vapaa-ajan vaatteet ja arkipyykki",
+        "item_3": "Pitkäkestoista tuoksua ilman huuhteluainejäämiä kaipaaville",
+        "title": "Suositellaan:"
+      },
+      "settings": {
+        "description": {
+          "label": "Kuvaus"
+        },
+        "heading": {
+          "label": "Otsikko"
+        }
+      }
+    },
+    "parfum_scents": {
+      "best_for": "Sopii parhaiten",
+      "cards": {
+        "active_fresh": {
+          "best_for": "Tehokkaat treenit ja urheiluvaatteet",
+          "fragrance": "Raikas sitrus, virkistävä minttu ja eukalyptus",
+          "name": "Active Fresh"
+        },
+        "adventure_mist": {
+          "best_for": "Retkeilyvarusteet ja ulkoiluvälineet",
+          "fragrance": "Villiyrtit, maanläheinen sammal ja metsän tuulahdus",
+          "name": "Adventure Mist"
+        },
+        "classic_fresh": {
+          "best_for": "Arkivaatteet ja vapaa-ajan asut",
+          "fragrance": "Puhdas puuvilla, hienovarainen laventeli ja vanilja",
+          "name": "Classic Fresh"
+        },
+        "outdoor_flow": {
+          "best_for": "Ulkoiluseikkailut ja tekniset varusteet",
+          "fragrance": "Vuorimänty, raikas alppi-ilma ja setri",
+          "name": "Outdoor Flow"
+        },
+        "pure_essence": {
+          "best_for": "Herkät kankaat ja alusvaatteet",
+          "fragrance": "Hienovaraiset kukkaistuoksut, pehmeä myski ja puhdas pellava",
+          "name": "Pure Essence"
+        }
+      },
+      "explore_scent": "Tutustu tuoksuun",
+      "fragrance_profile": "Tuoksuprofiili",
+      "name": "Parfyymituoksut"
+    },
+    "recent_products": {
+      "heading": "Viimeksi katsotut"
+    },
+    "unique-selling-point": {
+      "materials": {
+        "alt": "Sertifioidut materiaalit",
+        "text": "Käytämme sertifioituja ulkoilumateriaaleja"
+      },
+      "members": {
+        "alt": "Jäsenet",
+        "text": "Lisäetuja rekisteröityneille jäsenille"
+      },
+      "name": "Myyntivaltit",
+      "returns": {
+        "alt": "Palautukset",
+        "text": "Vaivattomat palautukset ja vaihdot"
+      },
+      "tested": {
+        "alt": "Testattu",
+        "text": "Urheilijoiden ja vuoristopelastajien testaama"
+      }
+    },
+    "ecom-69fca16d9321c331d20eea71-context": {
+      "headingtext_4iy4dr4n5yk_html": "<b>KEVÄÄN&nbsp;</b><div><b>MEGA-ALE</b></div>",
+      "textcontent_1l5nxxac56q_html": "<b>Jopa 50 % alennusta</b>",
+      "buttoncontent_t2depqtncq9_html": "Osta kokoelmasta",
+      "headingtext_1wg5amtkxd3_html": "Kevät–kesä-mallisto",
+      "textcontent_h7kbcq9hcjl_html": "Tutustu vuoden 2023 uusimpiin trendeihin",
+      "buttoncontent_z0dbt4ahy_html": "Osta nyt",
+      "headingtext_88ydej3n3ro_html": "Etsitkö parasta hintaa?",
+      "textcontent_5ooutbhc4c_html": "Uutuusmallisto",
+      "buttoncontent_ei28mair6g_html": "Osta nyt",
+      "masonryheading0_6qp9q24twgh_html": "<div><br></div>",
+      "masonry_button_title_0_6qp9q24twgh_html": "Miehet",
+      "masonry_button_title_1_6qp9q24twgh_html": "Naiset",
+      "headingtext_oznj0lc27n_html": "<b>Myydyimmät</b>",
+      "badge_tags_08wjs9u73fgd_html": "Kuuma,Myydyin,Trendituote",
+      "product_option_swatch_08wjs9u73fgd_html": "Väri",
+      "view_more_text_08wjs9u73fgd_html": "Näytä lisää",
+      "add_to_cart_08wjs9u73fgd_html": "Lisää ostoskoriin",
+      "product_unavailable_08wjs9u73fgd_html": "Ei saatavilla",
+      "product_soldout_08wjs9u73fgd_html": "Loppuunmyyty",
+      "added_cart_text_08wjs9u73fgd_html": "Lisätty ostoskoriin",
+      "added_cart_message_08wjs9u73fgd_html": "Lisätty ostoskoriin",
+      "pre_order_08wjs9u73fgd_html": "Ennakkotilaa",
+      "sold_out_text_08wjs9u73fgd_html": "Loppuunmyyty",
+      "quick_shop_text_08wjs9u73fgd_html": "Pikaosto",
+      "no_product_item_08wjs9u73fgd_html": "Tuotteita ei ole vielä!",
+      "text_week_08wjs9u73fgd_html": "[%-W] vk",
+      "text_day_08wjs9u73fgd_html": "[%-d] pv",
+      "text_hour_08wjs9u73fgd_html": "[%-H] :",
+      "text_minute_08wjs9u73fgd_html": "[%-M] :",
+      "text_second_08wjs9u73fgd_html": "[%-S]",
+      "sale_08wjs9u73fgd_html": "-{{sale}}%",
+      "headingtext_pgp9yyxva5r_html": "<b>Kevään varusteet puoleen hintaan</b>",
+      "textcontent_idmfm4a9cw_html": "Takit, housut, shortsit ja jalkineet. Osta kevään varusteet ennen kuin alennukset katoavat vuorille.",
+      "buttoncontent_xlb9nwuhzv_html": "Osta kokoelmasta",
+      "headingtext_fa99i9vxy5f_html": "<b>Arvostelut</b>",
+      "text0_rn38sv8po39_html": "Valitsin laajasta valikoimasta retkeilyhousut. Olin huolissani pituudesta, koska olen pitkä, mutta housut istuvat täydellisesti. Juuri sitä, mitä tarvitsin. Tilaus toimitettiin Z-boxiin todella nopeasti, joten olen erittäin tyytyväinen.",
+      "name0_rn38sv8po39_html": "Ontrej",
+      "title0_rn38sv8po39_html": "Ostettu tuote: <span> GERON </span>",
+      "text1_rn38sv8po39_html": "Olen tyytyväinen tähän merkkiin. Olen tilannut heiltä jo useita kertoja. Arvostan suuresti mutkatonta palautusmahdollisuutta. Vaikka tilaisin tavallisen kokoni, vaatteet eivät aina istu täydellisesti, ja minulla on vaatteita kokoja S–L.",
+      "name1_rn38sv8po39_html": "Marian",
+      "title1_rn38sv8po39_html": "Ostettu tuote: <span>Pertex® DRACI</span>",
+      "text2_rn38sv8po39_html": "Olen erittäin tyytyväinen tähän kauppaan. Erinomaista asiakaspalvelua ja nopea toimitus. Voin vain suositella.",
+      "name2_rn38sv8po39_html": "Ludmila",
+      "title2_rn38sv8po39_html": "Ostettu tuote: <span> NORTHKIT </span>"
+    },
+    "ecom-ajax-cart": {
+      "quantity": {
+        "label": "Määrä",
+        "input_label": "Tuotteen {{ product }} määrä",
+        "increase": "Lisää tuotteen {{ product }} määrää",
+        "decrease": "Vähennä tuotteen {{ product }} määrää"
+      },
+      "title": "Ostoskorisi",
+      "caption": "Ostoskorin tuotteet",
+      "remove_title": "Poista {{ title }}",
+      "subtotal": "Välisumma",
+      "new_subtotal": "Uusi välisumma",
+      "note": "Tilauksen huomautus",
+      "checkout": "Kassa",
+      "empty": "Ostoskorisi on tyhjä",
+      "term": "Hyväksyn käyttöehdot",
+      "cart_error": "Ostoskorisi päivityksessä tapahtui virhe. Yritä uudelleen.",
+      "cart_quantity_error_html": "Voit lisätä ostoskoriisi vain [quantity] kappaletta tätä tuotetta.",
+      "taxes_and_shipping_policy_at_checkout_html": "Verot ja <a href=\"        {{ link }} \">toimituskulut</a> lasketaan kassalla",
+      "taxes_included_but_shipping_at_checkout": "Sisältää verot. Toimituskulut lasketaan kassalla",
+      "taxes_included_and_shipping_policy_html": "Sisältää verot. <a href=\"        {{ link }} \">Toimituskulut</a> lasketaan kassalla.",
+      "taxes_and_shipping_at_checkout": "Verot ja toimituskulut lasketaan kassalla",
+      "unit_price_separator": "kohti",
+      "view_cart": "Katso ostoskori",
+      "headings": {
+        "product": "Tuote",
+        "price": "Hinta",
+        "total": "Yhteensä",
+        "quantity": "Määrä"
+      },
+      "update": "Päivitä",
+      "price": {
+        "from_price_html": "Alkaen {{ price }}",
+        "regular_price": "Normaalihinta",
+        "sale_price": "Alennushinta",
+        "unit_price": "Yksikköhinta"
+      },
+      "continue_shopping": "Jatka ostoksia",
+      "message": {
+        "one": "{{ count }} tuote ostoskorissasi",
+        "other": "{{ count }} tuotetta ostoskorissasi"
+      },
+      "viewcart_shopping": "Katso ostoskori",
+      "successfully_added_to_your_cart": "Lisätty ostoskoriisi.",
+      "i_agree_with": "Hyväksyn",
+      "terms_conditions": "Käyttöehdot",
+      "please_accept_terms_and_conditions": "Hyväksy käyttöehdot",
+      "guarantee_safe_checkout": "Taattu turvallinen maksu",
+      "there_are_item": "Tuotteita: {{ cart_count }}"
     }
   },
   "localization": {
@@ -410,7 +1020,35 @@
       "title": "Tili",
       "details": "Tilin tiedot",
       "view_addresses": "Näytä osoitteet",
-      "return": "Palaa tilin tietoihin"
+      "return": "Palaa tilin tietoihin",
+      "account_settings": "Tilin asetukset",
+      "addresses": "Osoitteet",
+      "available_bonus": "Käytettävissä oleva bonus",
+      "back_to_shopping": "Takaisin ostoksille",
+      "basic_info": "Perustiedot",
+      "birthdate": "Syntymäaika",
+      "bonus_amount": "48,64 €",
+      "bonus_detail_1": "Voit käyttää bonuksesi seuraavaan ostokseesi.",
+      "bonus_detail_2": "Bonuksella voi maksaa enintään 25 % ostoksen kokonaisarvosta.",
+      "bonus_detail_3": "Suosittelemme käyttämään bonuksen 150 päivän kuluessa sen saamisesta.",
+      "bonus_details": "Näin käytät bonuksesi",
+      "customer_zone": "ASIAKASALUE",
+      "delete_account": "Poista tili",
+      "delete_confirm": "Haluatko varmasti poistaa tilisi? Toimintoa ei voi kumota.",
+      "delete_success": "Tilin poistopyyntö lähetetty.",
+      "email": "Sähköposti",
+      "first_name": "Etunimi",
+      "info_update_success": "Perustiedot päivitetty!",
+      "last_name": "Sukunimi",
+      "loyalty_bonus": "Kanta-asiakasbonus",
+      "menu": "Valikko",
+      "orders": "Tilaukset",
+      "phone": "Puhelinnumero",
+      "save": "Tallenna",
+      "settings": "Asetukset",
+      "settings_description": "Voit poistaa tilisi ja kaikki siihen liittyvät tiedot. Toimintoa ei voi kumota.",
+      "wishlist": "Suosikkituotteet",
+      "wishlist_empty": "Suosikkilistallasi ei ole vielä tuotteita."
     },
     "account_fallback": "Tili",
     "activate_account": {
@@ -442,7 +1080,22 @@
       "cancel": "Peruuta",
       "edit": "Muokkaa",
       "delete": "Poista",
-      "delete_confirm": "Haluatko varmasti poistaa tämän osoitteen?"
+      "delete_confirm": "Haluatko varmasti poistaa tämän osoitteen?",
+      "add_success": "Osoite lisätty",
+      "address_min_length": "Osoitteen on oltava vähintään 5 merkkiä pitkä",
+      "billing_address": "Laskutusosoite",
+      "city_min_length": "Paikkakunnan nimessä on oltava vähintään 2 merkkiä",
+      "company_id": "Y-tunnus",
+      "delivery_address": "Toimitusosoite",
+      "email": "Sähköposti",
+      "error": "Pyynnön käsittelyssä tapahtui virhe. Yritä uudelleen.",
+      "first_name_min_length": "Etunimessä on oltava vähintään 2 merkkiä",
+      "last_name_min_length": "Sukunimessä on oltava vähintään 2 merkkiä",
+      "name": "Nimi",
+      "phone_min_length": "Anna kelvollinen puhelinnumero",
+      "tax_id": "ALV-tunnus",
+      "update_success": "Osoite päivitetty",
+      "zip_min_length": "Postinumeron on oltava 3–10 merkkiä pitkä"
     },
     "log_in": "Kirjaudu sisään",
     "log_out": "Kirjaudu ulos",
@@ -457,7 +1110,13 @@
       "title": "Kirjautuminen",
       "sign_in": "Kirjaudu sisään",
       "submit": "Lähetä",
-      "alternate_provider_separator": "tai"
+      "alternate_provider_separator": "tai",
+      "facebook_login": "Kirjaudu Facebookilla",
+      "forgot_password_message": "Jos olet unohtanut salasanasi, siirry sivulle",
+      "google_login": "Kirjaudu Googlella",
+      "migration_notice_title": "Verkkokauppamme on uudistunut!",
+      "migration_notice_body": "Jos sinulla oli tili edellisessä verkkokaupassamme, tilisi ja kanta-asiakaspisteesi on siirretty. Nollaa salasanasi päästäksesi tilillesi.",
+      "migration_notice_cta": "Nollaa salasanasi"
     },
     "orders": {
       "title": "Tilaushistoria",
@@ -467,12 +1126,44 @@
       "payment_status": "Maksun tila",
       "fulfillment_status": "Jakelun tila",
       "total": "Yhteensä",
-      "none": "Et ole vielä tehnyt tilauksia."
+      "none": "Et ole vielä tehnyt tilauksia.",
+      "billing_address": "Laskutusosoite",
+      "cancelled": "Peruutettu",
+      "color": "Väri",
+      "delivered": "Toimitettu",
+      "detail": "Tiedot",
+      "discount": "Alennus",
+      "download_invoice": "Lataa lasku",
+      "final_price": "Lopullinen hinta",
+      "including_vat": "Sis. ALV",
+      "no_billing_address": "Laskutusosoitetta ei ole saatavilla",
+      "no_shipping_address": "Toimitusosoitetta ei ole saatavilla",
+      "original_price": "Alkuperäinen hinta",
+      "partially_refunded": "Osittain hyvitetty",
+      "pending_payment": "Odottaa maksua",
+      "price_details": "Hinta",
+      "processing": "Käsittelyssä",
+      "product_discount": "Tuotealennus",
+      "purchase_price": "Ostohinta",
+      "quantity": "Määrä",
+      "refunded": "Hyvitetty",
+      "reorder": "Tilaa uudelleen",
+      "reorder_error": "Tuotteiden tilaaminen uudelleen epäonnistui. Yritä uudelleen.",
+      "shipped": "Lähetetty",
+      "shipping": "Toimitus",
+      "shipping_address": "Toimitusosoite",
+      "shipping_discount": "Toimitusalennus",
+      "size": "Koko",
+      "status": "Tila",
+      "tax": "Vero"
     },
     "recover_password": {
       "title": "Nollaa salasanasi",
       "subtext": "Lähetämme sinulle sähköpostiviestin salasanan nollaamiseksi",
-      "success": "Olemme lähettäneet sinulle sähköpostiviestin, jossa on salasanan päivityslinkki."
+      "success": "Olemme lähettäneet sinulle sähköpostiviestin, jossa on salasanan päivityslinkki.",
+      "cancel": "Peruuta",
+      "email": "Sähköposti",
+      "submit": "Lähetä"
     },
     "register": {
       "title": "Luo tili",
@@ -480,7 +1171,21 @@
       "last_name": "Sukunimi",
       "email": "Sähköposti",
       "password": "Salasana",
-      "submit": "Luo"
+      "submit": "Luo",
+      "accepts_marketing": "Haluan jatkossa saada sähköpostitse tietoa ajankohtaisista trendeistä, tarjouksista ja NORTHFINDER-alennuksista. Tilauksen voi peruuttaa maksutta milloin tahansa.",
+      "and": "ja",
+      "apply": "ovat voimassa.",
+      "password_requirement_length": "Vähintään 8 merkkiä",
+      "password_requirement_lowercase": "Vähintään yksi pieni kirjain",
+      "password_requirement_number": "Vähintään yksi numero",
+      "password_requirement_special": "Vähintään yksi erikoismerkki",
+      "password_requirement_uppercase": "Vähintään yksi iso kirjain",
+      "password_requirements": "Salasanan on täytettävä seuraavat vaatimukset:",
+      "phone": "Puhelinnumero",
+      "privacy_policy": "Tietosuojakäytäntö",
+      "privacy_policy_message": "Kuten missä tahansa verkkokaupassa, saat meiltä kaikki tärkeät tiedot sähköpostitse (tilausvahvistus, toimitusvahvistus, palautustiedot, suositukset). Lue huolellisesti",
+      "recaptcha_message": "Tämä sivusto on suojattu reCAPTCHA-palvelulla, ja Googlen",
+      "terms_of_service": "Käyttöehdot"
     },
     "reset_password": {
       "title": "Nollaa tilin salasana",
@@ -514,6 +1219,26 @@
       "subtotal": "Välisumma",
       "total_duties": "Tullit",
       "total_refunded": "Maksu palautettu"
+    },
+    "form_errors": {
+      "email_invalid": "Anna kelvollinen sähköpostiosoite",
+      "email_required": "Sähköposti on pakollinen",
+      "error": "Pyynnön käsittelyssä tapahtui virhe. Yritä uudelleen.",
+      "first_name": "Etunimi on pakollinen",
+      "last_name": "Sukunimi on pakollinen",
+      "password_requirements": "Salasanan on täytettävä kaikki vaatimukset"
+    },
+    "login": {
+      "alternate_provider_separator": "tai",
+      "email": "Sähköposti",
+      "forgot_password": "Unohditko salasanasi?",
+      "guest_continue": "Jatka",
+      "guest_title": "Jatka vieraana",
+      "password": "Salasana",
+      "please_login": "Kirjaudu sisään tilillesi",
+      "sign_in": "Kirjaudu sisään",
+      "submit": "Lähetä",
+      "title": "Kirjautuminen"
     }
   },
   "gift_cards": {
@@ -528,7 +1253,12 @@
       "expired": "Vanhentunut",
       "copy_code_success": "Koodin kopioiminen onnistui",
       "how_to_use_gift_card": "Käytä lahjakortin koodia verkossa tai QR-koodia kaupassa",
-      "expiration_date": "Voimassa {{ expires_on }} asti"
+      "expiration_date": "Voimassa {{ expires_on }} asti",
+      "active": "Voimassa {{ expiry }} asti",
+      "disabled": "Poistettu käytöstä",
+      "print": "Tulosta tämä lahjakortti",
+      "redeem_html": "Lunasta lahjakorttisi (arvo {{ value }}) käyttämällä tätä koodia kassalla",
+      "remaining_html": "Jäljellä {{ balance }}"
     }
   },
   "recipient": {
@@ -596,7 +1326,337 @@
   "footer": {
     "contact": {
       "phone": "+421 233 418 364",
-      "email": "eshop@northfinder.sk"
+      "email": "eshop@northfinder.sk",
+      "contact_us": "Ota yhteyttä"
+    },
+    "change": "Vaihda",
+    "contact_us": "Ota yhteyttä",
+    "copyright": "© Copyright Northfinder {{ year }} / Kaikki oikeudet pidätetään",
+    "language": "Suomi (Finnish)",
+    "shopping_from": "Ostosmaa"
+  },
+  "cart": {
+    "benefits": {
+      "loyalty": "Kanta-asiakasbonus",
+      "loyalty_text_1": "Rekisteröidy ja ansaitse kanta-asiakasbonusta jokaisesta ostoksesta.",
+      "loyalty_text_2": "Bonus hyvitetään tilillesi 15. päivänä toimituksen jälkeen.",
+      "loyalty_text_3": "Voit vähentää sen seuraavasta ostoksestasi, enintään 25 % sen arvosta.",
+      "loyalty_text_4": "Suosittelemme käyttämään bonuksen seuraavien 150 päivän aikana.",
+      "title": "Edut rekisteröityneille asiakkaille"
+    },
+    "coupon": {
+      "apply": "Käytä",
+      "placeholder": "Koodi",
+      "title": "Alennuskoodi / Lahjakortti"
+    },
+    "general": {
+      "cancel": "Peruuta",
+      "checkout": "Siirry kassalle",
+      "continue_shopping": "Jatka ostoksia",
+      "cookies_required": "Ota evästeet käyttöön, jotta voit käyttää ostoskoria",
+      "edit": "Muokkaa",
+      "empty": "Ostoskorisi on tyhjä.",
+      "note": "Lisää tilaukseen huomautus",
+      "remove": "Poista",
+      "savings": "Säästät",
+      "shipping_at_checkout": "Toimituskulut ja verot lasketaan kassalla",
+      "subtotal": "Välisumma",
+      "title": "Ostoskorisi",
+      "update": "Päivitä"
+    },
+    "label": {
+      "price": "Hinta",
+      "product": "Tuote",
+      "quantity": "Määrä",
+      "total": "Yhteensä"
+    },
+    "save_for_later": "Tallenna myöhemmäksi",
+    "summary": {
+      "calculated_at_checkout": "Lasketaan kassalla",
+      "shipping": "Toimitus",
+      "subtotal": "Välisumma (sis. ALV)",
+      "subtotal_excluding_tax": "Välisumma (ilman ALV:tä)",
+      "tax": "Vero",
+      "title": "Yhteenveto",
+      "total": "Arvioitu kokonaishinta"
+    }
+  },
+  "collections": {
+    "general": {
+      "all": "Kaikki"
+    }
+  },
+  "date_formats": {
+    "month_day_year": "%-d.%-m.%Y"
+  },
+  "mobile_menu": {
+    "back": "Takaisin",
+    "all_in": "Kaikki: {{ title }}",
+    "view_all": "Näytä kaikki: {{ title }}"
+  },
+  "pages": {
+    "contact": "/pages/contact"
+  },
+  "phone_validation": {
+    "invalid": "Virheellinen puhelinnumero",
+    "invalid_country_code": "Virheellinen maatunnus",
+    "local_only": "Anna numero kansainvälisessä muodossa",
+    "required": "Anna puhelinnumero",
+    "too_long": "Puhelinnumero on liian pitkä",
+    "too_short": "Puhelinnumero on liian lyhyt"
+  },
+  "size_guide": {
+    "descriptions": {
+      "hiking_shoes": "*Retkeilykenkien koot perustuvat jalkaterän mittoihin"
+    },
+    "gender": {
+      "mens": "Miehet",
+      "womens": "Naiset"
+    },
+    "headings": {
+      "footwear_measurement_guide": "Miten tuotteen koko mitataan?",
+      "measurement_guide": "Miten mittaat kehosi?",
+      "men_clothing": "Kokotaulukko – Miehet",
+      "men_footwear": "Retkeilykenkien koot – Miehet",
+      "women_clothing": "Kokotaulukko – Naiset",
+      "women_footwear": "Retkeilykenkien koot – Naiset"
+    },
+    "instructions": {
+      "body_measurements": "<ol><li>RINNANYMPÄRYS</li><li>VYÖTÄRÖNYMPÄRYS</li><li>LANTIONYMPÄRYS</li><li>PITUUS</li><li>JALAN SISÄPITUUS</li></ol>",
+      "foot_measurements": "<ol><li>JALKATERÄN PITUUS</li></ol>"
+    },
+    "measurements": {
+      "chest": "RINNANYMPÄRYS",
+      "foot_length": "JALKATERÄN PITUUS",
+      "height": "PITUUS",
+      "hip": "LANTIONYMPÄRYS",
+      "inseam_length": "JALAN SISÄPITUUS",
+      "waist": "VYÖTÄRÖNYMPÄRYS"
+    },
+    "parfum-features": {
+      "blocks": {
+        "feature": {
+          "name": "Ominaisuus",
+          "settings": {
+            "icon": {
+              "info": "Anna SVG-kuvakkeen tiedostonimi (ilman .svg-päätettä)",
+              "label": "Kuvakkeen nimi"
+            },
+            "title": {
+              "default": "Ominaisuuden otsikko",
+              "label": "Otsikko"
+            }
+          }
+        }
+      },
+      "name": "Parfyymin ominaisuudet",
+      "presets": {
+        "name": "Parfyymin ominaisuudet"
+      },
+      "settings": {
+        "description": {
+          "default": "<p>NORTHFINDER-pyykkiparfyymit ovat tiivistettyjä tuoksunvahvistimia, jotka on kehitetty urheilu- ja arkivaatteille.</p><p>Toisin kuin huuhteluaineet, ne säilyttävät kankaan hengittävyyden ja ominaisuudet ja antavat pitkäkestoisen raikkauden.</p>",
+          "label": "Kuvaus"
+        },
+        "heading": {
+          "default": "Mitä pyykkiparfyymit ovat?",
+          "label": "Otsikko"
+        }
+      }
+    },
+    "product_measurements": {
+      "back_rise_end_waist": "Takahaaran pituus vyötärön alareunasta",
+      "back_rise_top_waist": "Takahaaran pituus vyötärön yläreunasta",
+      "bottom_girth_half": "1/2 helman ympärys",
+      "bottom_girth_relaxed": "1/2 helman ympärys – lepotilassa",
+      "bottom_girth_stretched_half": "1/2 helman ympärys – venytettynä",
+      "bottom_legs_half": "1/2 lahkeensuun leveys",
+      "center_back_length": "Selän keskipituus",
+      "chest_girth_half": "1/2 rinnanympärys",
+      "front_rise_end_waist": "Etuhaaran pituus vyötärön alareunasta",
+      "front_rise_top_waist": "Etuhaaran pituus vyötärön yläreunasta",
+      "hip_girth": "Lantionympärys",
+      "inside_length": "Lahkeen sisäpituus",
+      "outside_length_end_waist": "Ulkopituus vyötärön alareunasta",
+      "outside_length_top_waist": "Ulkopituus vyötärön yläreunasta",
+      "shoulder_point_to_point": "Olkaleveys",
+      "shoulder_sleeve_length": "Olka- ja hihapituus",
+      "sleeve_length": "Hihan pituus",
+      "thigh_half_crotch": "1/2 reidenympärys haarasta",
+      "waist_girth": "Vyötärönympärys",
+      "waist_girth_half": "1/2 vyötärönympärys",
+      "waist_girth_relaxed": "Vyötärönympärys – lepotilassa",
+      "waist_girth_stretched": "Vyötärönympärys – venytettynä"
+    },
+    "size_fit": {
+      "button_text": "Kokotaulukko ja kokosuositus",
+      "measurement_guide": {
+        "chest": {
+          "description": "Mittaa rintakehän leveimmästä kohdasta mittanauha vaakasuorassa",
+          "title": "RINNANYMPÄRYS"
+        },
+        "height": {
+          "description": "Mittaa päälaesta lattiaan ilman kenkiä",
+          "title": "PITUUS"
+        },
+        "hip": {
+          "description": "Mittaa lantion leveimmästä kohdasta, noin 20 cm vyötärön alapuolelta",
+          "title": "LANTIONYMPÄRYS"
+        },
+        "inseam": {
+          "description": "Mittaa haarasta nilkan luuhun",
+          "title": "JALAN SISÄPITUUS"
+        },
+        "title": "Miten mittaat kehosi?",
+        "waist": {
+          "description": "Mittaa luonnollisen vyötärölinjan kohdalta, vartalon kapeimmasta kohdasta",
+          "title": "VYÖTÄRÖNYMPÄRYS"
+        }
+      },
+      "modal": {
+        "title": "Kokotaulukko – {{ gender }}"
+      },
+      "no_product_measurements": "Tälle tuotteelle ei ole saatavilla tuotemittoja.",
+      "product_guide": {
+        "back_part": "Takin takaosa",
+        "bottom_girth_half": "1/2 HELMAN YMPÄRYS",
+        "bottom_girth_relaxed": "1/2 HELMAN YMPÄRYS – LEPOTILASSA",
+        "bottom_girth_stretched": "1/2 HELMAN YMPÄRYS – VENYTETTYNÄ",
+        "center_back_length": "SELÄN KESKIPITUUS",
+        "chest_girth_half": "1/2 RINNANYMPÄRYS",
+        "description": "Nämä mitat on otettu suoraan vaatteesta, ja voit verrata niitä omiin vaatteisiisi.",
+        "front_body_length": "ETUKAPPALEEN PITUUS OLKAPÄÄN KORKEIMMASTA KOHDASTA (HSP)",
+        "front_part": "Takin etuosa",
+        "hip_girth": "LANTIONYMPÄRYS",
+        "inside_length": "LAHKEEN SISÄPITUUS",
+        "outside_length": "ULKOPITUUS",
+        "shoulder_point_to_point": "OLKALEVEYS",
+        "shoulder_sleeve_length": "OLKA- JA HIHAPITUUS",
+        "sleeve_length": "HIHAN PITUUS",
+        "title": "Miten tuote mitataan?",
+        "waist_girth": "VYÖTÄRÖNYMPÄRYS"
+      },
+      "product_measurements": {
+        "bottom_girth_half": "1/2 HELMAN YMPÄRYS (CM)",
+        "center_back_length": "SELÄN KESKIPITUUS (CM)",
+        "chest_girth_half": "1/2 RINNANYMPÄRYS (CM)",
+        "description": "Tuotteista mitatut likimääräiset mitat",
+        "hip_girth": "LANTIONYMPÄRYS (CM)",
+        "inside_length": "LAHKEEN SISÄPITUUS (CM)",
+        "shoulder_point_to_point": "OLKALEVEYS (CM)",
+        "shoulder_sleeve_length": "OLKA- JA HIHAPITUUS (CM)",
+        "sleeve_length": "HIHAN PITUUS (CM)",
+        "usage_note": "(vertaa vaatekaappisi vaatteisiin)",
+        "waist_girth": "VYÖTÄRÖNYMPÄRYS (CM)"
+      },
+      "recommender": {
+        "alternative_sizes": "Muita harkittavia kokoja:",
+        "calculating": "Lasketaan sinulle sopivinta kokoa...",
+        "chest": "Rinnanympärys",
+        "description": "Syötä mittasi, niin saat henkilökohtaisen kokosuosituksen",
+        "error_title": "Kokoa ei voitu laskea",
+        "fit_preference": "Millaista istuvuutta suosit?",
+        "get_recommendation": "Hae kokosuositus",
+        "height": "Pituus",
+        "loose_fit": "Väljä",
+        "loose_fit_desc": "Rento, tilava istuvuus",
+        "measurements_required": "Rinnan- ja vyötärönympärys ovat pakollisia",
+        "recommendation_explanation": "Mittojesi ja istuvuustoiveesi (PLACEHOLDER_FIT) perusteella koko PLACEHOLDER_SIZE istuu sinulle parhaiten.",
+        "recommendation_title": "Suositeltu kokosi",
+        "regular_fit": "Normaali",
+        "regular_fit_desc": "Tavallinen, mukava istuvuus",
+        "tight_fit": "Tyköistuva",
+        "tight_fit_desc": "Vartalonmyötäinen, napakka istuvuus",
+        "title": "Löydä sinulle sopiva koko",
+        "waist": "Vyötärönympärys",
+        "weight": "Paino"
+      },
+      "table_headers": {
+        "chest": "RINNANYMPÄRYS",
+        "eu": "EU",
+        "height": "PITUUS",
+        "hip": "LANTIONYMPÄRYS",
+        "inseam_length": "JALAN SISÄPITUUS",
+        "size": "Koko",
+        "waist": "VYÖTÄRÖNYMPÄRYS"
+      },
+      "tabs": {
+        "body_measurements": "Kehon mitat",
+        "product_measurements": "Tuotteen mitat",
+        "size_recommender": "Kokosuositus"
+      },
+      "unit_converter": {
+        "cm": "CM",
+        "inches": "TUUMAA",
+        "label": "Yksikkö:"
+      }
+    },
+    "table_headers": {
+      "chest": "RINNANYMPÄRYS",
+      "eu": "EU",
+      "foot_length": "Jalkaterän pituus (cm)",
+      "height": "PITUUS",
+      "hip": "LANTIONYMPÄRYS",
+      "inseam_length": "JALAN SISÄPITUUS",
+      "measurement": "Mitta",
+      "size": "Koko",
+      "uk": "UK",
+      "us": "US",
+      "waist": "VYÖTÄRÖNYMPÄRYS"
+    }
+  },
+  "snippets": {
+    "product_benefit": {
+      "breathability": {
+        "level_1": "Materiaali hengittää vain vähän, sopii rentoon käyttöön",
+        "level_2": "Materiaali hengittää kohtalaisesti ja päästää ilmaa jonkin verran läpi",
+        "level_3": "Materiaali hengittää hyvin ja takaa miellyttävän ilmankierron liikkuessa",
+        "level_4": "Materiaali hengittää erinomaisesti ja siirtää kosteutta tehokkaasti pois iholta",
+        "level_5": "Materiaalin hengittävyys on huippuluokkaa, ihanteellinen tehokkaaseen liikuntaan",
+        "name": "Hengittävyys",
+        "no_info": "Hengittävyystietoja ei ole saatavilla"
+      },
+      "elasticity": {
+        "level_1": "Materiaali joustaa vain vähän, sopii parhaiten muotoaan pitäviin vaatteisiin",
+        "level_2": "Materiaali joustaa rajallisesti ja antaa liikkumavaraa perustarpeisiin",
+        "level_3": "Materiaali joustaa hyvin ja mahdollistaa mukavan liikkuvuuden",
+        "level_4": "Materiaali joustaa erinomaisesti ja antaa runsaasti liikkumavaraa",
+        "level_5": "Materiaali joustaa neljään suuntaan ja tarjoaa maksimaalisen liikkuvuuden ja mukavuuden",
+        "name": "Joustavuus",
+        "no_info": "Joustavuustietoja ei ole saatavilla"
+      },
+      "show_all": "Näytä kaikki ominaisuudet",
+      "show_less": "Näytä vähemmän ominaisuuksia",
+      "title": "Ominaisuudet",
+      "warmth": {
+        "level_1": "Materiaali eristää vain vähän, sopii parhaiten leudolle säälle tai kovaan liikuntaan",
+        "level_2": "Materiaali eristää kevyesti, sopii viileän sään aktiviteetteihin",
+        "level_3": "Materiaali eristää kohtalaisesti, ihanteellinen kylmän sään arkikäyttöön",
+        "level_4": "Materiaali eristää hyvin ja pitää sinut lämpimänä kylmissä olosuhteissa",
+        "level_5": "Materiaali eristää erinomaisesti ja suojaa äärimmäisen kylmällä säällä",
+        "name": "Lämpöisyys",
+        "no_info": "Lämpöisyystietoja ei ole saatavilla"
+      },
+      "windproofness": {
+        "level_1": "Suojaa vain vähän kevyeltä tuulelta",
+        "level_2": "Suojaa tavalliselta arkituulelta",
+        "level_3": "Suojaa hyvin kohtalaisella tuulella",
+        "level_4": "Erikoismateriaalit suojaavat tehokkaasti tuulisissa olosuhteissa",
+        "level_5": "Kehittynyt tuulensuojatekniikka suojaa erinomaisesti kovalta tuulelta",
+        "name": "Tuulenpitävyys",
+        "no_info": "Tuulenpitävyystietoja ei ole saatavilla"
+      }
+    }
+  },
+  "video": {
+    "no_support": "Selaimesi ei tue videotoistoa."
+  },
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "offsite_gateway_redirect_hint": "Sinut ohjataan suojatulle maksusivulle ostoksen viimeistelemiseksi.",
+        "offsite_gateway_review_page_redirect_hint": "Kun olet tarkistanut tilauksesi, sinut ohjataan suojatulle maksusivulle ostoksen viimeistelemiseksi."
+      }
     }
   }
 }

@@ -17,7 +17,11 @@
       "login_form_error": "Fel lösenord!",
       "login_form_submit": "Ange",
       "admin_link_html": "Är du butiksägare? <a href=\"/admin\" class=\"link underlined-link\">Logga in här</a>",
-      "powered_by_shopify_html": "Denna butik kommer drivas av {{ shopify }}"
+      "powered_by_shopify_html": "Denna butik kommer drivas av {{ shopify }}",
+      "opening_soon": "Öppnar snart",
+      "password_link": "Ange lösenord för att komma in",
+      "signup_form_email_label": "E-post",
+      "signup_form_success": "Vi skickar ett e-postmeddelande till dig precis innan vi öppnar!"
     },
     "social": {
       "alt_text": {
@@ -35,19 +39,32 @@
         "youtube": "YouTube",
         "vimeo": "Vimeo",
         "tiktok": "TikTok"
-      }
+      },
+      "share_on_facebook": "Dela",
+      "share_on_pinterest": "Pinna",
+      "share_on_twitter": "Posta"
     },
     "continue_shopping": "Fortsätt shoppa",
     "pagination": {
       "label": "Paginering",
       "page": "Sida {{ number }}",
       "next": "Nästa sida",
-      "previous": "Föregående sida"
+      "previous": "Föregående sida",
+      "current_page": "Sida {{ current }} av {{ total }}"
     },
     "search": {
       "search": "Sök",
       "reset": "Rensa sökord",
-      "cancel": "Avbryt"
+      "cancel": "Avbryt",
+      "close": "Stäng sökning",
+      "no_results_html": "Din sökning efter \"{{ terms }}\" gav inga resultat.",
+      "placeholder": "Sök",
+      "results_with_count": {
+        "one": "{{ count }} resultat för \"{{ terms }}\"",
+        "other": "{{ count }} resultat för \"{{ terms }}\""
+      },
+      "submit": "Sök",
+      "title": "Sök på webbplatsen"
     },
     "cart": {
       "view": "Visa varukorg ({{ count }})",
@@ -58,7 +75,8 @@
       "copy_to_clipboard": "Kopiera länk",
       "share_url": "Länk",
       "success_message": "Länken kopierades till urklipp",
-      "close": "Stäng dela"
+      "close": "Stäng dela",
+      "button": "Dela"
     },
     "slider": {
       "of": "av",
@@ -68,12 +86,57 @@
       "first_slide": "Detta är den första bilden",
       "last_slide": "Detta är den sista bilden",
       "go_to_slide": "Gå till bild {{ index }}"
+    },
+    "404": {
+      "link": "Fortsätt shoppa",
+      "subtext": "Sidan du söker finns inte.",
+      "title": "404 Sidan hittades inte"
+    },
+    "accessibility": {
+      "close_modal": "Stäng (esc)",
+      "skip_to_content": "Gå vidare till innehåll"
+    },
+    "breadcrumbs": {
+      "back": "Tillbaka",
+      "collections": "Kollektioner",
+      "home": "Hem",
+      "products": "Produkter"
+    },
+    "discover_northfinder": {
+      "for_men": "För herr",
+      "for_women": "För dam"
+    },
+    "filters": {
+      "show_less": "Visa mindre",
+      "show_more": "Visa mer"
+    },
+    "meta": {
+      "page": "Sida {{ page }}",
+      "tags": "Taggat \"{{ tags }}\""
+    },
+    "navigation": {
+      "blog": "Blogg",
+      "contact": "Kontakt",
+      "faq": "Vanliga frågor"
+    },
+    "newsletter_form": {
+      "confirmation": "Tack för att du prenumererar",
+      "email_placeholder": "E-postadress",
+      "newsletter_email": "Gå med i vårt nyhetsbrev",
+      "submit": "Prenumerera"
+    },
+    "text_truncation": {
+      "read_less": "Läs mindre",
+      "read_more": "Läs mer"
     }
   },
   "newsletter": {
     "label": "E-post",
     "success": "Tack för att du prenumererar",
-    "button_label": "Prenumerera"
+    "button_label": "Prenumerera",
+    "discount_label": "Rabattkod för prenumeranter",
+    "placeholder": "Ange din e-postadress",
+    "policy_agreement": "Genom att skicka din e-postadress godkänner du behandlingen av personuppgifter."
   },
   "accessibility": {
     "skip_to_text": "Gå vidare till innehåll",
@@ -110,12 +173,45 @@
       "back_to_blog": "Tillbaka till blogg",
       "share": "Dela denna artikel",
       "success": "Din kommentar har lagts upp! Tack!",
-      "success_moderated": "Din kommentar har lagts upp. Vi kommer publicera den lite senare, eftersom att bloggen är modererad."
+      "success_moderated": "Din kommentar har lagts upp. Vi kommer publicera den lite senare, eftersom att bloggen är modererad.",
+      "all_topics": "Alla ämnen",
+      "by_author": "av {{ author }}",
+      "posted_in": "Publicerad i",
+      "read_more": "Läs mer",
+      "related_articles": "Relaterade artiklar",
+      "view_all": "Visa alla"
+    },
+    "comments": {
+      "comments_with_count": {
+        "one": "{{ count }} kommentar",
+        "other": "{{ count }} kommentarer"
+      },
+      "email": "E-post",
+      "message": "Meddelande",
+      "moderated": "Notera att kommentarer behöver godkännas innan de publiceras",
+      "name": "Namn",
+      "post": "Lägg upp kommentar",
+      "success": "Din kommentar har lagts upp! Tack!",
+      "success_moderated": "Din kommentar har lagts upp. Vi publicerar den inom kort, eftersom bloggen är modererad.",
+      "title": "Lämna en kommentar"
+    },
+    "main_blog": {
+      "all_articles": "Alla artiklar",
+      "categories": {
+        "adventure": "Äventyr",
+        "gear": "Utrustning",
+        "skialp": "Topptur",
+        "tips": "Tips"
+      },
+      "no_results": "Inga artiklar matchar din sökning.",
+      "search_placeholder": "Sök artiklar",
+      "view_more": "Visa fler"
     }
   },
   "onboarding": {
     "product_title": "Exempel på produktnamn",
-    "collection_title": "Namn på produktserien"
+    "collection_title": "Namn på produktserien",
+    "product_tag": "Exempeltagg"
   },
   "products": {
     "product": {
@@ -166,7 +262,12 @@
         "load_image": "Ladda bilden {{ index }} i gallerivisning",
         "load_model": "Ladda 3D-modellen {{ index }} i gallerivisning",
         "load_video": "Spela videon {{ index }} i gallerivisning",
-        "image_available": "Bilden {{ index }} är nu tillgänglig i gallerivisning"
+        "image_available": "Bilden {{ index }} är nu tillgänglig i gallerivisning",
+        "open_featured_media": "Öppna utvalt media i gallerivisning",
+        "pause_video": "Pausa video",
+        "mute_video": "Stäng av ljudet",
+        "unmute_video": "Slå på ljudet",
+        "view_in_space": "Visa i ditt utrymme"
       },
       "view_full_details": "Visa alla uppgifter",
       "shipping_policy_html": "<a href=\"{{ link }}\">Frakt</a> beräknas i kassan.",
@@ -192,7 +293,52 @@
       "taxes_included": "Skatter ingår.",
       "duties_included": "Tullavgifter ingår.",
       "duties_and_taxes_included": "Tullavgifter och skatter ingår.",
-      "select_variant_aria": "Välj variant {{ variant }}"
+      "select_variant_aria": "Välj variant {{ variant }}",
+      "about_fragrance": {
+        "title": "Varför du kommer att älska den"
+      },
+      "about_perfumes": {
+        "title": "Vad är tvättparfym?",
+        "body": "NORTHFINDER tvättparfymer är koncentrerade doftförstärkare utvecklade för funktionskläder och vardagsplagg. Till skillnad från sköljmedel bevarar de andningsförmågan och materialets egenskaper, samtidigt som de ger långvarig fräschhet."
+      },
+      "add_to_wishlist": "Lägg till i favoriter",
+      "certificates": {
+        "title": "Certifikat"
+      },
+      "composition": {
+        "characteristics": "Doftens egenskaper"
+      },
+      "delivery_info": {
+        "in_stock_html": "I lager – normal leveranstid: <b>3–5 arbetsdagar</b>",
+        "out_of_stock": "Slut i lager"
+      },
+      "load_video": "Ladda video i gallerivisning",
+      "navigation_aria_label": "Navigering i produktavsnitt",
+      "new": "Nyhet",
+      "original_recommended_price": "- ursprungligt rekommenderat pris",
+      "price_includes_vat": "Priset inkluderar moms.",
+      "product_codes_label": "Produktkoder:",
+      "regular_price": "Ordinarie pris",
+      "related_products": "Du kanske också gillar",
+      "sale_badge": "REA",
+      "scroll_to_section": "Gå till avsnittet {{ section }}",
+      "sections": {
+        "about_fragrance": "Om doften",
+        "about_perfumes": "Om parfymerna",
+        "certificates": "Certifikat",
+        "composition": "Sammansättning",
+        "reviews": "Recensioner",
+        "usage": "Användning",
+        "warnings": "Varningar"
+      },
+      "size_guide_fit_recommender": "Storleksguide och passformsrådgivare",
+      "usage": {
+        "title": "Så använder du doften"
+      },
+      "warnings": {
+        "title": "Varning"
+      },
+      "wishlist": "Favoriter"
     },
     "modal": {
       "label": "Mediagalleri"
@@ -226,7 +372,25 @@
       "filter_selected_accessibility": "{{ type }} ({{ count }}) filter valda",
       "show_more": "Visa mer",
       "show_less": "Visa mindre",
-      "filter_and_operator_subtitle": "Matcha alla"
+      "filter_and_operator_subtitle": "Matcha alla",
+      "hide_filters": "Dölj filter",
+      "loading": "LADDAR...",
+      "product_count_status": "Visar {{ viewed_count }} av {{ total_count }} produkter",
+      "products_per_page": "Visa:",
+      "remove_filter": "Ta bort filter {{ value }}",
+      "show_only_discounted": "Visa endast rabatterade produkter",
+      "show_products": "VISA PRODUKTER",
+      "sort_by": {
+        "created_descending": "Nyheter",
+        "manual": "Favoriter",
+        "price_ascending": "Lägsta pris",
+        "price_descending": "Högsta pris"
+      },
+      "view_more": "VISA FLER"
+    },
+    "general": {
+      "view_all": "Alla produkter",
+      "view_more": "Visa fler"
     }
   },
   "templates": {
@@ -262,7 +426,10 @@
         "one": "{{ count }} förslag",
         "other": "{{ count }} förslag"
       },
-      "view_all_results": "Visa alla resultat"
+      "view_all_results": "Visa alla resultat",
+      "articles": "Artiklar",
+      "categories": "Kategorier",
+      "no_results_suggestion": "Kontrollera stavningen eller prova andra sökord."
     },
     "cart": {
       "cart": "Varukorg"
@@ -283,7 +450,15 @@
         "send": "Skicka",
         "post_success": "Tack för att du kontaktar oss. Vi återkommer till dig så snart som möjligt.",
         "error_heading": "Justera följande:",
-        "title": "Kontaktformulär"
+        "title": "Kontaktformulär",
+        "write_to_us": "Skriv till oss"
+      },
+      "partnership": {
+        "contact_email": "partners@northfinder.sk",
+        "contact_name": "Kontaktperson",
+        "contact_phone": "+421 944 111 222",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "heading": "Vill du sälja Northfinder?"
       }
     }
   },
@@ -327,19 +502,46 @@
       "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Tullavgifter ingår. Skatter, rabatter och fraktkostnad beräknas i kassan.",
       "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Skatter, rabatter och <a href=\"{{ link }}\">fraktkostnad</a> beräknas i kassan.",
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Skatter, rabatter och fraktkostnad beräknas i kassan.",
-      "view_cart": "Visa varukorg"
+      "view_cart": "Visa varukorg",
+      "cancel_checkout": "Avbryt utcheckning",
+      "cart_updated": "Varukorgen har uppdaterats",
+      "cart_updated_other_tab": "Varukorgen uppdaterades i en annan flik",
+      "cart_updated_review": "Din varukorg har uppdaterats i en annan flik. Kontrollera ändringarna innan du går till kassan.",
+      "continue_anyway": "Fortsätt ändå",
+      "continue_to_checkout": "Fortsätt till kassan",
+      "failed_adjust_quantity": "Det gick inte att ändra kvantiteten. Försök igen.",
+      "failed_remove_item": "Det gick inte att ta bort artikeln. Försök igen.",
+      "item_added": "Artikeln har lagts till i varukorgen",
+      "remove": "Ta bort",
+      "review_cart": "Granska varukorgen",
+      "savings": "Du sparar",
+      "stock_validation_continue": "Din order kan påverkas av lagertillgången. Vill du fortsätta?",
+      "stock_validation_error": "Vi kunde inte kontrollera lagertillgången",
+      "stock_validation_warning": "Varning om lagertillgång",
+      "stock_unavailable": "Inte i lager",
+      "stock_issues_message": "Vissa artiklar i din varukorg finns inte i önskat antal:",
+      "stock_requested_available": "Önskat: {{ requested }}, tillgängligt: {{ available }}",
+      "stock_adjust_to": "Ändra till {{ quantity }}",
+      "stock_removing": "Tar bort...",
+      "stock_adjusting": "Ändrar...",
+      "stock_validation_timeout": "Lagerkontrollen tog för lång tid",
+      "summary": "Sammanfattning",
+      "validating_stock": "Kontrollerar lagertillgång..."
     },
     "footer": {
-      "payment": "Betalningsmetoder"
+      "payment": "Betalningsmetoder",
+      "contact_us": "Kontakta oss"
     },
     "featured_blog": {
       "view_all": "Visa alla",
       "onboarding_title": "Blogginlägg",
-      "onboarding_content": "Ge en sammanfattning av dina bloggposter till dina kunder"
+      "onboarding_content": "Ge en sammanfattning av dina bloggposter till dina kunder",
+      "heading": "Northfinder-bloggen"
     },
     "featured_collection": {
       "view_all": "Visa alla",
-      "view_all_label": "Visa alla produkter i produktserien {{ collection_name }}"
+      "view_all_label": "Visa alla produkter i produktserien {{ collection_name }}",
+      "title": "Kollektioner"
     },
     "collection_list": {
       "view_all": "Visa alla"
@@ -395,6 +597,413 @@
       "min_error": "Den här artikeln har minst {{ min }}",
       "max_error": "Den här artikeln har max {{ max }}",
       "step_error": "Du kan endast lägga till den här artikeln med ökningar om {{ step }}"
+    },
+    "activities": {
+      "name": "Aktiviteter",
+      "title": "Aktiviteter"
+    },
+    "blog_posts_slider": {
+      "add_posts": "Lägg till blogginlägg genom att klicka på knappen Anpassa"
+    },
+    "contact_form": {
+      "heading": "Kontakt"
+    },
+    "discover-northfinder": {
+      "name": "Upptäck Northfinder",
+      "title": "Upptäck på Northfinder"
+    },
+    "faq": {
+      "contact_button": "Skriv till oss",
+      "contact_button_aria": "Kontakta oss för hjälp med dina frågor",
+      "contact_heading": "Hittade du inget svar?",
+      "contact_subtext": "Vi hjälper dig gärna",
+      "no_questions": "Det finns inga frågor i den här kategorin.",
+      "view_all_questions": "visa alla frågor"
+    },
+    "info_box": {
+      "title": "Inga fler kompromisser i regn och kyla",
+      "subtitle": "Upptäck kläder av hög kvalitet för alla väder",
+      "button_text": "HANDLA NU"
+    },
+    "main_product": {
+      "customer_reviews": "Kundrecensioner",
+      "description_and_parameters": "Beskrivning och egenskaper",
+      "detailed_product_description": "Detaljerad produktbeskrivning",
+      "features_details": {
+        "title": "Funktioner och detaljer",
+        "adjustability": "Justerbarhet",
+        "construction": "Konstruktionsdetaljer",
+        "pockets_with_count": {
+          "one": "{{ count }} ficka",
+          "other": "{{ count }} fickor"
+        },
+        "pockets_with_zipper": "{{ pockets }} ({{ zipper }})",
+        "storage": "Förvaring"
+      },
+      "inspiration": "Inspiration",
+      "less_images": "FÄRRE BILDER",
+      "main_elements": "Huvuddelar",
+      "more_images": "FLER BILDER",
+      "parameters": "Egenskaper",
+      "you_will_like_it": "Det här kommer du att gilla"
+    },
+    "main-blog": {
+      "name": "Huvudblogg",
+      "settings": {
+        "enable_filtering": {
+          "label": "Aktivera kategorifiltrering"
+        },
+        "enable_load_more": {
+          "label": "Aktivera knappen Ladda fler"
+        },
+        "enable_search": {
+          "label": "Aktivera sökruta"
+        },
+        "header": {
+          "content": "Inställningar för blogginlägg"
+        },
+        "image_height": {
+          "info": "Ange bildförhållandet för den utvalda bilden. Inställningen gäller inte när alternativet 'Anpassa till bild' används.",
+          "label": "Höjd på utvald bild",
+          "options__1": {
+            "label": "Anpassa till bild"
+          },
+          "options__2": {
+            "label": "Liten"
+          },
+          "options__3": {
+            "label": "Medel"
+          },
+          "options__4": {
+            "label": "Stor"
+          }
+        },
+        "paragraph": {
+          "content": "Redigera din bloggmall för att ändra layouten på dina blogginlägg."
+        },
+        "posts_per_page": {
+          "label": "Inlägg per sida"
+        },
+        "show_author": {
+          "label": "Visa författare"
+        },
+        "show_date": {
+          "label": "Visa datum"
+        },
+        "show_image": {
+          "label": "Visa utvald bild"
+        }
+      }
+    },
+    "main-cart-items": {
+      "name": "Varukorgsartiklar"
+    },
+    "parfum_benefits": {
+      "certified_materials": "Certifierade\noutdoormaterial",
+      "free_returns": "Fri retur\ninom 14 dagar",
+      "member_benefits": "Förmåner för\nregistrerade medlemmar",
+      "name": "Parfymens fördelar",
+      "presets": {
+        "name": "Parfymens fördelar"
+      },
+      "settings": {
+        "heading": {
+          "label": "Rubrik"
+        }
+      },
+      "tested_athletes": "Testad av idrottare\noch bergsräddare"
+    },
+    "parfum_care_guide": {
+      "badge": "Vanliga frågor",
+      "blocks": {
+        "faq_category": {
+          "name": "FAQ-kategori",
+          "settings": {
+            "category_id": {
+              "info": "Unik identifierare för kategorin (använd gemener, inga mellanslag)",
+              "label": "Kategori-ID"
+            },
+            "category_name": {
+              "label": "Kategorinamn"
+            }
+          }
+        },
+        "faq_item": {
+          "name": "FAQ-fråga",
+          "settings": {
+            "answer": {
+              "label": "Svar"
+            },
+            "category": {
+              "info": "Måste matcha ett kategori-ID från blocken FAQ-kategori",
+              "label": "Kategori-ID"
+            },
+            "question": {
+              "label": "Fråga"
+            }
+          }
+        }
+      },
+      "heading": "Frågor? Vi har svaren.",
+      "name": "Skötselguide för parfym",
+      "no_questions": "Det finns inga frågor i den här kategorin.",
+      "presets": {
+        "name": "Skötselguide för parfym"
+      },
+      "settings": {
+        "default_category": {
+          "info": "Kategori-ID som ska vara aktivt som standard",
+          "label": "Standardaktivt kategori-ID"
+        },
+        "description": {
+          "label": "Beskrivning"
+        },
+        "heading": {
+          "label": "Rubrik"
+        }
+      }
+    },
+    "parfum_features": {
+      "cards": {
+        "activity_support": {
+          "alt": "Utvecklad för att stödja din aktivitet",
+          "text": "Utvecklad för att stödja din aktivitet"
+        },
+        "nature_fragrances": {
+          "alt": "Långvariga dofter inspirerade av naturen",
+          "text": "Långvariga dofter inspirerade av naturen"
+        },
+        "no_residue": {
+          "alt": "Inga avlagringar eller rester på textilier",
+          "text": "Inga avlagringar eller rester på textilier"
+        },
+        "vegan": {
+          "alt": "Vegansk",
+          "text": "Vegansk"
+        }
+      }
+    },
+    "parfum_instructions": {
+      "badge": "Instruktioner",
+      "heading": "Så använder du tvättparfym",
+      "important_title": "VIKTIGT:",
+      "name": "Instruktioner för parfym",
+      "presets": {
+        "name": "Instruktioner för parfym"
+      },
+      "settings": {
+        "description": {
+          "label": "Beskrivning"
+        },
+        "heading": {
+          "label": "Rubrik"
+        }
+      },
+      "steps": {
+        "step_1": "Skaka flaskan väl före användning.",
+        "step_2": "Häll 5 ml (1 dos) i tvättmaskinens fack för sköljmedel per 4 kg tvätt.",
+        "step_3": "Häll inte direkt i trumman eller i torktumlaren.",
+        "step_4": "Starta tvättprogrammet som vanligt.",
+        "step_5": "Om produkten spills ut på en yta, torka genast upp med en fuktig trasa eller skölj med vatten."
+      },
+      "warnings": {
+        "children": "Förvaras oåtkomligt för barn. Tvätta INTE barnkläder med tvättparfymen, eftersom barns hud är för känslig för de starka oljorna i parfymen.",
+        "contact": "Undvik direkt kontakt med hud och ögon.",
+        "disposal": "Behållaren ska kasseras enligt lokala föreskrifter.",
+        "irritation": "Vid hudirritation eller utslag, tvätta med mycket tvål och vatten. Sök läkare om besvären kvarstår.",
+        "washing_machine": "Endast för användning i tvättmaskin."
+      }
+    },
+    "parfum_recommendations": {
+      "avoid": {
+        "item_1": "Direkt applicering på kläder",
+        "item_2": "Kontakt med ögon och hud (skölj vid kontakt)",
+        "item_3": "Användning på ömtåligt siden eller obehandlad ull",
+        "title": "Undvik"
+      },
+      "badge": "Vanliga frågor",
+      "do": {
+        "item_1": "Använd till syntet-, bomulls- och funktionsmaterial",
+        "item_2": "Förvara i rumstemperatur",
+        "item_3": "Testa först vid känslig hud",
+        "title": "Gör:"
+      },
+      "dont": {
+        "item_1": "Applicera inte direkt på kläder",
+        "item_2": "Undvik kontakt med ögon och slemhinnor",
+        "item_3": "Förvaras oåtkomligt för barn",
+        "title": "Gör inte:"
+      },
+      "heading": "Rekommendationer och varningar",
+      "name": "Rekommendationer för parfym",
+      "presets": {
+        "name": "Rekommendationer för parfym"
+      },
+      "recommended": {
+        "item_1": "Sportkläder och outdoorutrustning",
+        "item_2": "Vardagskläder och vardagstvätt",
+        "item_3": "Dig som vill ha långvarig doft utan sköljmedelsrester",
+        "title": "Rekommenderas för:"
+      },
+      "settings": {
+        "description": {
+          "label": "Beskrivning"
+        },
+        "heading": {
+          "label": "Rubrik"
+        }
+      }
+    },
+    "parfum_scents": {
+      "best_for": "Passar bäst för",
+      "cards": {
+        "active_fresh": {
+          "best_for": "Intensiv träning och träningskläder",
+          "fragrance": "Fräsch citrus med uppiggande mynta och eukalyptus",
+          "name": "Active Fresh"
+        },
+        "adventure_mist": {
+          "best_for": "Campingutrustning och friluftsutrustning",
+          "fragrance": "Vilda örter med jordig mossa och skogsbris",
+          "name": "Adventure Mist"
+        },
+        "classic_fresh": {
+          "best_for": "Vardagskläder och fritidskläder",
+          "fragrance": "Ren bomull med mild lavendel och vanilj",
+          "name": "Classic Fresh"
+        },
+        "outdoor_flow": {
+          "best_for": "Utomhusäventyr och teknisk utrustning",
+          "fragrance": "Bergstall med frisk alpluft och ceder",
+          "name": "Outdoor Flow"
+        },
+        "pure_essence": {
+          "best_for": "Ömtåliga material och underkläder",
+          "fragrance": "Lätta blomtoner med mjuk mysk och rent linne",
+          "name": "Pure Essence"
+        }
+      },
+      "explore_scent": "Utforska doften",
+      "fragrance_profile": "Doftprofil",
+      "name": "Parfymdofter"
+    },
+    "recent_products": {
+      "heading": "Senast visade"
+    },
+    "unique-selling-point": {
+      "materials": {
+        "alt": "Certifierade material",
+        "text": "Vi använder certifierade outdoormaterial"
+      },
+      "members": {
+        "alt": "Medlemmar",
+        "text": "Extra förmåner för registrerade medlemmar"
+      },
+      "name": "Unika säljargument",
+      "returns": {
+        "alt": "Returer",
+        "text": "Enkla returer och byten"
+      },
+      "tested": {
+        "alt": "Testad",
+        "text": "Testad av idrottare och bergsräddare"
+      }
+    },
+    "ecom-69fca16d9321c331d20eea71-context": {
+      "headingtext_4iy4dr4n5yk_html": "<b>VÅR&nbsp;</b><div><b>MEGAREA</b></div>",
+      "textcontent_1l5nxxac56q_html": "<b>Upp till 50 % rabatt</b>",
+      "buttoncontent_t2depqtncq9_html": "Handla kollektionen",
+      "headingtext_1wg5amtkxd3_html": "Vår- och sommarkollektion",
+      "textcontent_h7kbcq9hcjl_html": "Upptäck de senaste trenderna från 2023",
+      "buttoncontent_z0dbt4ahy_html": "Handla nu",
+      "headingtext_88ydej3n3ro_html": "Letar du efter bästa pris?",
+      "textcontent_5ooutbhc4c_html": "Nyheter i kollektionen",
+      "buttoncontent_ei28mair6g_html": "Handla nu",
+      "masonryheading0_6qp9q24twgh_html": "<div><br></div>",
+      "masonry_button_title_0_6qp9q24twgh_html": "Herr",
+      "masonry_button_title_1_6qp9q24twgh_html": "Dam",
+      "headingtext_oznj0lc27n_html": "<b>Bästsäljare</b>",
+      "badge_tags_08wjs9u73fgd_html": "Het,Bästsäljare,Trendigt",
+      "product_option_swatch_08wjs9u73fgd_html": "Färg",
+      "view_more_text_08wjs9u73fgd_html": "Visa fler",
+      "add_to_cart_08wjs9u73fgd_html": "Lägg i varukorgen",
+      "product_unavailable_08wjs9u73fgd_html": "Inte tillgänglig",
+      "product_soldout_08wjs9u73fgd_html": "Slutsåld",
+      "added_cart_text_08wjs9u73fgd_html": "Tillagd i varukorgen",
+      "added_cart_message_08wjs9u73fgd_html": "Tillagd i varukorgen",
+      "pre_order_08wjs9u73fgd_html": "Förbeställ",
+      "sold_out_text_08wjs9u73fgd_html": "Slutsåld",
+      "quick_shop_text_08wjs9u73fgd_html": "Snabbköp",
+      "no_product_item_08wjs9u73fgd_html": "Det finns inga produkter ännu!",
+      "text_week_08wjs9u73fgd_html": "[%-W] v.",
+      "text_day_08wjs9u73fgd_html": "[%-d] d",
+      "text_hour_08wjs9u73fgd_html": "[%-H] :",
+      "text_minute_08wjs9u73fgd_html": "[%-M] :",
+      "text_second_08wjs9u73fgd_html": "[%-S]",
+      "sale_08wjs9u73fgd_html": "-{{sale}}%",
+      "headingtext_pgp9yyxva5r_html": "<b>Vårutrustning till halva priset</b>",
+      "textcontent_idmfm4a9cw_html": "Jackor, byxor, shorts och skor. Handla vårutrustning innan rabatterna försvinner upp i bergen.",
+      "buttoncontent_xlb9nwuhzv_html": "Handla kollektionen",
+      "headingtext_fa99i9vxy5f_html": "<b>Recensioner</b>",
+      "text0_rn38sv8po39_html": "Ur det rika utbudet valde jag vandringsbyxor. Jag var orolig för längden eftersom jag är lång, men byxorna passar mig perfekt. Precis vad jag behövde. Varorna levererades mycket snabbt till paketboxen, så jag är supernöjd.",
+      "name0_rn38sv8po39_html": "Ontrej",
+      "title0_rn38sv8po39_html": "Köpt produkt: <span> GERON </span>",
+      "text1_rn38sv8po39_html": "Jag är nöjd med det här märket. Jag har beställt från dem flera gånger tidigare. Jag uppskattar verkligen de smidiga returerna. Även när jag beställer min vanliga storlek passar kläderna inte alltid perfekt, och jag har plagg i storlekar från S till L.",
+      "name1_rn38sv8po39_html": "Marian",
+      "title1_rn38sv8po39_html": "Köpt produkt: <span>Pertex® DRACI</span>",
+      "text2_rn38sv8po39_html": "Jag är mycket nöjd med den här butiken. Mycket kundvänlig och snabb leverans. Kan varmt rekommendera.",
+      "name2_rn38sv8po39_html": "Ludmila",
+      "title2_rn38sv8po39_html": "Köpt produkt: <span> NORTHKIT </span>"
+    },
+    "ecom-ajax-cart": {
+      "quantity": {
+        "label": "Kvantitet",
+        "input_label": "Kvantitet för         {{ product }}",
+        "increase": "Öka kvantitet för         {{ product }}",
+        "decrease": "Minska kvantitet för         {{ product }}"
+      },
+      "title": "Din varukorg",
+      "caption": "Varukorgsartiklar",
+      "remove_title": "Ta bort         {{ title }}",
+      "subtotal": "Delsumma",
+      "new_subtotal": "Ny delsumma",
+      "note": "Kommentar till order",
+      "checkout": "Gå till kassan",
+      "empty": "Din varukorg är tom",
+      "term": "Jag godkänner villkoren",
+      "cart_error": "Ett fel uppstod när du uppdaterade din varukorg. Försök igen.",
+      "cart_quantity_error_html": "Du kan endast lägga till [quantity] av denna artikel i din varukorg.",
+      "taxes_and_shipping_policy_at_checkout_html": "Skatter och <a href=\"        {{ link }} \">frakt</a> beräknas i kassan",
+      "taxes_included_but_shipping_at_checkout": "Skatter ingår och frakt beräknas i kassan",
+      "taxes_included_and_shipping_policy_html": "Skatter ingår. <a href=\"        {{ link }} \">Frakt</a> beräknas i kassan.",
+      "taxes_and_shipping_at_checkout": "Skatter och frakt beräknas i kassan",
+      "unit_price_separator": "per",
+      "view_cart": "Visa varukorg",
+      "headings": {
+        "product": "Produkt",
+        "price": "Pris",
+        "total": "Totalt",
+        "quantity": "Kvantitet"
+      },
+      "update": "Uppdatera",
+      "price": {
+        "from_price_html": "Från         {{ price }}",
+        "regular_price": "Ordinarie pris",
+        "sale_price": "Försäljningspris",
+        "unit_price": "Enhetspris"
+      },
+      "continue_shopping": "Fortsätt shoppa",
+      "message": {
+        "one": "{{ count }} artikel i din varukorg",
+        "other": "{{ count }} artiklar i din varukorg"
+      },
+      "viewcart_shopping": "Visa varukorg",
+      "successfully_added_to_your_cart": "Har lagts till i din varukorg.",
+      "i_agree_with": "Jag godkänner",
+      "terms_conditions": "villkoren",
+      "please_accept_terms_and_conditions": "Godkänn villkoren",
+      "guarantee_safe_checkout": "Garanterat säker betalning",
+      "there_are_item": "Det finns {{ cart_count }} artikel/artiklar"
     }
   },
   "localization": {
@@ -411,7 +1020,35 @@
       "title": "Konto",
       "details": "Kontouppgifter",
       "view_addresses": "Visa adresser",
-      "return": "Återgå till kontouppgifter"
+      "return": "Återgå till kontouppgifter",
+      "account_settings": "Kontoinställningar",
+      "addresses": "Adresser",
+      "available_bonus": "Tillgänglig bonus",
+      "back_to_shopping": "Tillbaka till butiken",
+      "basic_info": "Grundläggande uppgifter",
+      "birthdate": "Födelsedatum",
+      "bonus_amount": "48,64 €",
+      "bonus_detail_1": "Du kan använda din bonus vid ditt nästa köp.",
+      "bonus_detail_2": "Bonusen kan användas för upp till 25 % av köpets totala värde.",
+      "bonus_detail_3": "Vi rekommenderar att du använder bonusen inom 150 dagar från att du fått den.",
+      "bonus_details": "Så använder du din bonus",
+      "customer_zone": "KUNDZON",
+      "delete_account": "Radera konto",
+      "delete_confirm": "Är du säker på att du vill radera ditt konto? Åtgärden kan inte ångras.",
+      "delete_success": "Begäran om att radera kontot har skickats.",
+      "email": "E-post",
+      "first_name": "Förnamn",
+      "info_update_success": "Grundläggande uppgifter har uppdaterats!",
+      "last_name": "Efternamn",
+      "loyalty_bonus": "Lojalitetsbonus",
+      "menu": "Meny",
+      "orders": "Ordrar",
+      "phone": "Telefonnummer",
+      "save": "Spara",
+      "settings": "Inställningar",
+      "settings_description": "Du kan radera ditt konto och all tillhörande data. Åtgärden kan inte ångras.",
+      "wishlist": "Favoritprodukter",
+      "wishlist_empty": "Du har inga produkter i din favoritlista ännu."
     },
     "account_fallback": "Konto",
     "activate_account": {
@@ -443,7 +1080,22 @@
       "cancel": "Avbryt",
       "edit": "Redigera",
       "delete": "Radera",
-      "delete_confirm": "Är du säker på att du vill radera den här adressen?"
+      "delete_confirm": "Är du säker på att du vill radera den här adressen?",
+      "add_success": "Adressen har lagts till",
+      "address_min_length": "Adressen måste innehålla minst 5 tecken",
+      "billing_address": "Faktureringsadress",
+      "city_min_length": "Ortnamnet måste innehålla minst 2 tecken",
+      "company_id": "Organisationsnummer",
+      "delivery_address": "Leveransadress",
+      "email": "E-post",
+      "error": "Ett fel uppstod när din begäran behandlades. Försök igen.",
+      "first_name_min_length": "Förnamnet måste innehålla minst 2 tecken",
+      "last_name_min_length": "Efternamnet måste innehålla minst 2 tecken",
+      "name": "Namn",
+      "phone_min_length": "Ange ett giltigt telefonnummer",
+      "tax_id": "Momsregistreringsnummer",
+      "update_success": "Adressen har uppdaterats",
+      "zip_min_length": "Postnumret måste innehålla 3–10 tecken"
     },
     "log_in": "Logga in",
     "log_out": "Logga ut",
@@ -458,7 +1110,13 @@
       "title": "Inloggning",
       "sign_in": "Logga in",
       "submit": "Skicka",
-      "alternate_provider_separator": "eller"
+      "alternate_provider_separator": "eller",
+      "facebook_login": "Logga in med Facebook",
+      "forgot_password_message": "Om du har glömt ditt lösenord, gå vidare till sidan",
+      "google_login": "Logga in med Google",
+      "migration_notice_title": "Vi har uppgraderat vår butik!",
+      "migration_notice_body": "Om du hade ett konto på vår tidigare webbplats har ditt konto och dina lojalitetspoäng flyttats över. Återställ ditt lösenord för att komma åt ditt konto.",
+      "migration_notice_cta": "Återställ ditt lösenord"
     },
     "orders": {
       "title": "Orderhistorik",
@@ -468,12 +1126,44 @@
       "payment_status": "Betalningsstatus",
       "fulfillment_status": "Distributionsstatus",
       "total": "Totalt",
-      "none": "Du har ännu inte lagt någon order."
+      "none": "Du har ännu inte lagt någon order.",
+      "billing_address": "Faktureringsadress",
+      "cancelled": "Avbruten",
+      "color": "Färg",
+      "delivered": "Levererad",
+      "detail": "Detaljer",
+      "discount": "Rabatt",
+      "download_invoice": "Ladda ner faktura",
+      "final_price": "Slutpris",
+      "including_vat": "Inkl. moms",
+      "no_billing_address": "Ingen faktureringsadress tillgänglig",
+      "no_shipping_address": "Ingen leveransadress tillgänglig",
+      "original_price": "Ursprungligt pris",
+      "partially_refunded": "Delvis återbetald",
+      "pending_payment": "Väntar på betalning",
+      "price_details": "Pris",
+      "processing": "Behandlas",
+      "product_discount": "Produktrabatt",
+      "purchase_price": "Köpesumma",
+      "quantity": "Kvantitet",
+      "refunded": "Återbetald",
+      "reorder": "Beställ igen",
+      "reorder_error": "Det gick inte att beställa artiklarna igen. Försök igen.",
+      "shipped": "Skickad",
+      "shipping": "Frakt",
+      "shipping_address": "Leveransadress",
+      "shipping_discount": "Fraktrabatt",
+      "size": "Storlek",
+      "status": "Status",
+      "tax": "Moms"
     },
     "recover_password": {
       "title": "Återställ ditt lösenord",
       "subtext": "Vi skickar dig ett e-postmeddelande så att du kan återställa ditt lösenord",
-      "success": "Vi har skickat dig ett e-postmeddelande med en länk för att uppdatera ditt lösenord."
+      "success": "Vi har skickat dig ett e-postmeddelande med en länk för att uppdatera ditt lösenord.",
+      "cancel": "Avbryt",
+      "email": "E-post",
+      "submit": "Skicka"
     },
     "register": {
       "title": "Skapa konto",
@@ -481,7 +1171,21 @@
       "last_name": "Efternamn",
       "email": "E-postadress",
       "password": "Lösenord",
-      "submit": "Skapa"
+      "submit": "Skapa",
+      "accepts_marketing": "Jag vill i framtiden få information via e-post om aktuella trender, erbjudanden och rabatter från NORTHFINDER. Prenumerationen kan när som helst avslutas kostnadsfritt.",
+      "and": "och",
+      "apply": "gäller.",
+      "password_requirement_length": "Minst 8 tecken",
+      "password_requirement_lowercase": "Minst en liten bokstav",
+      "password_requirement_number": "Minst en siffra",
+      "password_requirement_special": "Minst ett specialtecken",
+      "password_requirement_uppercase": "Minst en stor bokstav",
+      "password_requirements": "Lösenordet måste uppfylla följande krav:",
+      "phone": "Telefonnummer",
+      "privacy_policy": "integritetspolicy",
+      "privacy_policy_message": "Som i alla webbutiker får du alla viktiga uppdateringar från oss via e-post (orderbekräftelse, leveransbekräftelse, information om returer, rekommendationer). Läs gärna vår",
+      "recaptcha_message": "Den här webbplatsen skyddas av reCAPTCHA och Googles",
+      "terms_of_service": "användarvillkor"
     },
     "reset_password": {
       "title": "Återställ kontolösenord",
@@ -515,6 +1219,26 @@
       "subtotal": "Delsumma",
       "total_duties": "Tullavgifter",
       "total_refunded": "Återbetald"
+    },
+    "form_errors": {
+      "email_invalid": "Ange en giltig e-postadress",
+      "email_required": "E-postadress krävs",
+      "error": "Ett fel uppstod när din begäran behandlades. Försök igen.",
+      "first_name": "Förnamn krävs",
+      "last_name": "Efternamn krävs",
+      "password_requirements": "Lösenordet måste uppfylla alla krav"
+    },
+    "login": {
+      "alternate_provider_separator": "eller",
+      "email": "E-post",
+      "forgot_password": "Har du glömt ditt lösenord?",
+      "guest_continue": "Fortsätt",
+      "guest_title": "Fortsätt som gäst",
+      "password": "Lösenord",
+      "please_login": "Logga in på ditt konto",
+      "sign_in": "Logga in",
+      "submit": "Skicka",
+      "title": "Inloggning"
     }
   },
   "gift_cards": {
@@ -529,7 +1253,12 @@
       "expired": "Har gått ut",
       "copy_code_success": "Koden kopierades",
       "how_to_use_gift_card": "Använd presentkortskoden online eller QR-koden i butik",
-      "expiration_date": "Går ut {{ expires_on }}"
+      "expiration_date": "Går ut {{ expires_on }}",
+      "active": "Går ut {{ expiry }}",
+      "disabled": "Inaktiverat",
+      "print": "Skriv ut presentkortet",
+      "redeem_html": "Använd den här koden i kassan för att lösa in ditt presentkort på {{ value }}",
+      "remaining_html": "{{ balance }} kvar"
     }
   },
   "recipient": {
@@ -597,7 +1326,337 @@
   "footer": {
     "contact": {
       "phone": "+421 233 418 364",
-      "email": "eshop@northfinder.sk"
+      "email": "eshop@northfinder.sk",
+      "contact_us": "Kontakta oss"
+    },
+    "change": "Ändra",
+    "contact_us": "Kontakta oss",
+    "copyright": "© Copyright Northfinder {{ year }} / Alla rättigheter förbehållna",
+    "language": "Svenska (Swedish)",
+    "shopping_from": "Handlar från"
+  },
+  "cart": {
+    "benefits": {
+      "loyalty": "Lojalitetsbonus",
+      "loyalty_text_1": "Registrera dig och tjäna lojalitetsbonus på varje köp.",
+      "loyalty_text_2": "Bonusen krediteras ditt konto 15 dagar efter leverans.",
+      "loyalty_text_3": "Du kan dra av den från ditt nästa köp, upp till 25 % av köpets värde.",
+      "loyalty_text_4": "Vi rekommenderar att du använder bonusen inom 150 dagar.",
+      "title": "Förmåner för registrerade kunder"
+    },
+    "coupon": {
+      "apply": "Använd",
+      "placeholder": "Kod",
+      "title": "Rabattkod / Presentkort"
+    },
+    "general": {
+      "cancel": "Avbryt",
+      "checkout": "Gå till kassan",
+      "continue_shopping": "Fortsätt shoppa",
+      "cookies_required": "Aktivera cookies för att använda varukorgen",
+      "edit": "Redigera",
+      "empty": "Din varukorg är tom.",
+      "note": "Lägg till en kommentar till din order",
+      "remove": "Ta bort",
+      "savings": "Du sparar",
+      "shipping_at_checkout": "Frakt och skatter beräknas i kassan",
+      "subtotal": "Delsumma",
+      "title": "Din varukorg",
+      "update": "Uppdatera"
+    },
+    "label": {
+      "price": "Pris",
+      "product": "Produkt",
+      "quantity": "Kvantitet",
+      "total": "Totalt"
+    },
+    "save_for_later": "Spara till senare",
+    "summary": {
+      "calculated_at_checkout": "Beräknas i kassan",
+      "shipping": "Frakt",
+      "subtotal": "Delsumma inkl. moms",
+      "subtotal_excluding_tax": "Delsumma exkl. moms",
+      "tax": "Moms",
+      "title": "Sammanfattning",
+      "total": "Beräknad totalsumma"
+    }
+  },
+  "collections": {
+    "general": {
+      "all": "Alla"
+    }
+  },
+  "date_formats": {
+    "month_day_year": "%d %B %Y"
+  },
+  "mobile_menu": {
+    "back": "Tillbaka",
+    "all_in": "Alla {{ title }}",
+    "view_all": "Visa alla {{ title }}"
+  },
+  "pages": {
+    "contact": "/pages/contact"
+  },
+  "phone_validation": {
+    "invalid": "Ogiltigt telefonnummer",
+    "invalid_country_code": "Ogiltig landskod",
+    "local_only": "Ange numret i internationellt format",
+    "required": "Ange ett telefonnummer",
+    "too_long": "Telefonnumret är för långt",
+    "too_short": "Telefonnumret är för kort"
+  },
+  "size_guide": {
+    "descriptions": {
+      "hiking_shoes": "*Vandringskängornas storlek anges efter fotens längd"
+    },
+    "gender": {
+      "mens": "Herr",
+      "womens": "Dam"
+    },
+    "headings": {
+      "footwear_measurement_guide": "Hur mäter man produktens storlek?",
+      "measurement_guide": "Hur mäter du dina kroppsmått?",
+      "men_clothing": "Storleksguide – herr",
+      "men_footwear": "Storlekar för vandringskängor – herr",
+      "women_clothing": "Storleksguide – dam",
+      "women_footwear": "Storlekar för vandringskängor – dam"
+    },
+    "instructions": {
+      "body_measurements": "<ol><li>BRÖSTOMFÅNG</li><li>MIDJEMÅTT</li><li>HÖFTMÅTT</li><li>LÄNGD</li><li>INNERBENSLÄNGD</li></ol>",
+      "foot_measurements": "<ol><li>FOTLÄNGD</li></ol>"
+    },
+    "measurements": {
+      "chest": "BRÖSTOMFÅNG",
+      "foot_length": "FOTLÄNGD",
+      "height": "LÄNGD",
+      "hip": "HÖFTMÅTT",
+      "inseam_length": "INNERBENSLÄNGD",
+      "waist": "MIDJEMÅTT"
+    },
+    "parfum-features": {
+      "blocks": {
+        "feature": {
+          "name": "Egenskap",
+          "settings": {
+            "icon": {
+              "info": "Ange filnamnet för SVG-ikonen (utan filändelsen .svg)",
+              "label": "Ikonnamn"
+            },
+            "title": {
+              "default": "Egenskapens rubrik",
+              "label": "Rubrik"
+            }
+          }
+        }
+      },
+      "name": "Parfymens egenskaper",
+      "presets": {
+        "name": "Parfymens egenskaper"
+      },
+      "settings": {
+        "description": {
+          "default": "<p>NORTHFINDER tvättparfymer är koncentrerade doftförstärkare utvecklade för funktionskläder och vardagsplagg.</p><p>Till skillnad från sköljmedel bevarar de andningsförmågan och materialets egenskaper, samtidigt som de ger långvarig fräschhet.</p>",
+          "label": "Beskrivning"
+        },
+        "heading": {
+          "default": "Vad är tvättparfym?",
+          "label": "Rubrik"
+        }
+      }
+    },
+    "product_measurements": {
+      "back_rise_end_waist": "Bakre grenhöjd – från midjans nederkant",
+      "back_rise_top_waist": "Bakre grenhöjd – från midjans överkant",
+      "bottom_girth_half": "1/2 vidd nedtill",
+      "bottom_girth_relaxed": "1/2 vidd nedtill – osträckt",
+      "bottom_girth_stretched_half": "1/2 vidd nedtill – sträckt",
+      "bottom_legs_half": "1/2 benvidd nedtill",
+      "center_back_length": "Längd mitt bak",
+      "chest_girth_half": "1/2 bröstvidd",
+      "front_rise_end_waist": "Främre grenhöjd – från midjans nederkant",
+      "front_rise_top_waist": "Främre grenhöjd – från midjans överkant",
+      "hip_girth": "Höftvidd",
+      "inside_length": "Innerbenslängd",
+      "outside_length_end_waist": "Ytterbenslängd från midjans nederkant",
+      "outside_length_top_waist": "Ytterbenslängd från midjans överkant",
+      "shoulder_point_to_point": "Axelbredd",
+      "shoulder_sleeve_length": "Axel- och ärmlängd",
+      "sleeve_length": "Ärmlängd",
+      "thigh_half_crotch": "1/2 lårvidd – vid grenen",
+      "waist_girth": "Midjevidd",
+      "waist_girth_half": "1/2 midjevidd",
+      "waist_girth_relaxed": "Midjevidd – osträckt",
+      "waist_girth_stretched": "Midjevidd – sträckt"
+    },
+    "size_fit": {
+      "button_text": "Storleksguide och passformsrådgivare",
+      "measurement_guide": {
+        "chest": {
+          "description": "Mät runt den bredaste delen av bröstkorgen och håll måttbandet vågrätt",
+          "title": "BRÖSTOMFÅNG"
+        },
+        "height": {
+          "description": "Mät från hjässan till golvet utan skor",
+          "title": "LÄNGD"
+        },
+        "hip": {
+          "description": "Mät runt den bredaste delen av höfterna, cirka 20 cm under midjan",
+          "title": "HÖFTMÅTT"
+        },
+        "inseam": {
+          "description": "Mät från grenen ner till fotknölen",
+          "title": "INNERBENSLÄNGD"
+        },
+        "title": "Hur mäter du dina kroppsmått?",
+        "waist": {
+          "description": "Mät runt din naturliga midja, den smalaste delen av överkroppen",
+          "title": "MIDJEMÅTT"
+        }
+      },
+      "modal": {
+        "title": "Storleksguide – {{ gender }}"
+      },
+      "no_product_measurements": "Det finns inga produktmått för den här artikeln.",
+      "product_guide": {
+        "back_part": "Jackans baksida",
+        "bottom_girth_half": "1/2 VIDD NEDTILL",
+        "bottom_girth_relaxed": "1/2 VIDD NEDTILL – OSTRÄCKT",
+        "bottom_girth_stretched": "1/2 VIDD NEDTILL – STRÄCKT",
+        "center_back_length": "LÄNGD MITT BAK",
+        "chest_girth_half": "1/2 BRÖSTVIDD",
+        "description": "Dessa mått tas direkt på plagget och kan jämföras med kläder du redan har.",
+        "front_body_length": "LÄNGD FRAMTILL FRÅN HSP",
+        "front_part": "Jackans framsida",
+        "hip_girth": "HÖFTVIDD",
+        "inside_length": "INNERBENSLÄNGD",
+        "outside_length": "YTTERBENSLÄNGD",
+        "shoulder_point_to_point": "AXELBREDD",
+        "shoulder_sleeve_length": "AXEL- OCH ÄRMLÄNGD",
+        "sleeve_length": "ÄRMLÄNGD",
+        "title": "Hur mäter man produkten?",
+        "waist_girth": "MIDJEVIDD"
+      },
+      "product_measurements": {
+        "bottom_girth_half": "1/2 VIDD NEDTILL (CM)",
+        "center_back_length": "LÄNGD MITT BAK (CM)",
+        "chest_girth_half": "1/2 BRÖSTVIDD (CM)",
+        "description": "Ungefärliga mått uppmätta på produkterna",
+        "hip_girth": "HÖFTVIDD (CM)",
+        "inside_length": "INNERBENSLÄNGD (CM)",
+        "shoulder_point_to_point": "AXELBREDD (CM)",
+        "shoulder_sleeve_length": "AXEL- OCH ÄRMLÄNGD (CM)",
+        "sleeve_length": "ÄRMLÄNGD (CM)",
+        "usage_note": "(jämför med kläderna i din garderob)",
+        "waist_girth": "MIDJEVIDD (CM)"
+      },
+      "recommender": {
+        "alternative_sizes": "Andra storlekar att överväga:",
+        "calculating": "Beräknar din perfekta storlek...",
+        "chest": "Bröstomfång",
+        "description": "Ange dina mått för att få en personlig storleksrekommendation",
+        "error_title": "Det gick inte att beräkna storleken",
+        "fit_preference": "Hur vill du att kläderna ska sitta?",
+        "get_recommendation": "Få storleksrekommendation",
+        "height": "Längd",
+        "loose_fit": "Lös passform",
+        "loose_fit_desc": "Avslappnad, rymlig passform",
+        "measurements_required": "Bröstomfång och midjemått krävs",
+        "recommendation_explanation": "Utifrån dina mått och önskad passform PLACEHOLDER_FIT bör storlek PLACEHOLDER_SIZE passa dig bäst.",
+        "recommendation_title": "Din rekommenderade storlek",
+        "regular_fit": "Normal passform",
+        "regular_fit_desc": "Bekväm standardpassform",
+        "tight_fit": "Tight passform",
+        "tight_fit_desc": "Åtsittande, formsydd",
+        "title": "Hitta din perfekta storlek",
+        "waist": "Midjemått",
+        "weight": "Vikt"
+      },
+      "table_headers": {
+        "chest": "BRÖSTOMFÅNG",
+        "eu": "EU",
+        "height": "LÄNGD",
+        "hip": "HÖFTMÅTT",
+        "inseam_length": "INNERBENSLÄNGD",
+        "size": "Storlek",
+        "waist": "MIDJEMÅTT"
+      },
+      "tabs": {
+        "body_measurements": "Kroppsmått",
+        "product_measurements": "Produktmått",
+        "size_recommender": "Storleksrådgivare"
+      },
+      "unit_converter": {
+        "cm": "CM",
+        "inches": "TUM",
+        "label": "Enhet:"
+      }
+    },
+    "table_headers": {
+      "chest": "BRÖSTOMFÅNG",
+      "eu": "EU",
+      "foot_length": "Fotlängd (cm)",
+      "height": "LÄNGD",
+      "hip": "HÖFTMÅTT",
+      "inseam_length": "INNERBENSLÄNGD",
+      "measurement": "Mått",
+      "size": "Storlek",
+      "uk": "UK",
+      "us": "US",
+      "waist": "MIDJEMÅTT"
+    }
+  },
+  "snippets": {
+    "product_benefit": {
+      "breathability": {
+        "level_1": "Materialet har minimal andningsförmåga, lämpligt för vardagsbruk",
+        "level_2": "Materialet har grundläggande andningsförmåga som ger viss luftcirkulation",
+        "level_3": "Materialet har god andningsförmåga som ger bekvämt luftflöde under aktivitet",
+        "level_4": "Materialet har utmärkt andningsförmåga med förbättrad fukttransport",
+        "level_5": "Materialet har överlägsen andningsförmåga, idealiskt för högintensiva aktiviteter",
+        "name": "Andningsförmåga",
+        "no_info": "Ingen information om andningsförmåga tillgänglig"
+      },
+      "elasticity": {
+        "level_1": "Materialet har minimal stretch och passar bäst för strukturerade plagg",
+        "level_2": "Materialet har begränsad stretch som ger grundläggande rörelsefrihet",
+        "level_3": "Materialet har god stretch som ger bekväm rörelsefrihet",
+        "level_4": "Materialet har utmärkt stretch med förbättrad rörelsefrihet",
+        "level_5": "Materialet har överlägsen 4-vägsstretch för maximal rörlighet och komfort",
+        "name": "Elasticitet",
+        "no_info": "Ingen information om elasticitet tillgänglig"
+      },
+      "show_all": "Visa alla fördelar",
+      "show_less": "Visa färre fördelar",
+      "title": "Fördelar",
+      "warmth": {
+        "level_1": "Materialet ger minimal isolering, bäst för milda förhållanden eller hög aktivitet",
+        "level_2": "Materialet ger lätt isolering, lämpligt för aktiviteter i svalt väder",
+        "level_3": "Materialet ger måttlig isolering, idealiskt för vardagsbruk i kallt väder",
+        "level_4": "Materialet ger god isolering och håller dig varm i kyla",
+        "level_5": "Materialet ger överlägsen isolering, utformat för skydd i extrem kyla",
+        "name": "Värme",
+        "no_info": "Ingen information om värme tillgänglig"
+      },
+      "windproofness": {
+        "level_1": "Ger minimalt skydd mot lätt bris",
+        "level_2": "Ger grundläggande skydd mot vardaglig vind",
+        "level_3": "Ger bra skydd vid måttlig vind",
+        "level_4": "Ger starkt skydd i blåsigt väder tack vare specialmaterial",
+        "level_5": "Ger överlägset skydd mot hård vind med avancerad vindtät teknik",
+        "name": "Vindtäthet",
+        "no_info": "Ingen information om vindtäthet tillgänglig"
+      }
+    }
+  },
+  "video": {
+    "no_support": "Din webbläsare stöder inte videotaggen."
+  },
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "offsite_gateway_redirect_hint": "Du kommer att omdirigeras till en säker betalningssida för att slutföra ditt köp.",
+        "offsite_gateway_review_page_redirect_hint": "När du har granskat din order omdirigeras du till en säker betalningssida för att slutföra ditt köp."
+      }
     }
   }
 }

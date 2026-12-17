@@ -17,7 +17,11 @@
       "login_form_error": "Password errata!",
       "login_form_submit": "Accedi",
       "admin_link_html": "Sei il proprietario del negozio? <a href=\"/admin\" class=\"link underlined-link\">Accedi qui</a>",
-      "powered_by_shopify_html": "Questo negozio sarà ospitato su {{ shopify }}"
+      "powered_by_shopify_html": "Questo negozio sarà ospitato su {{ shopify }}",
+      "opening_soon": "Prossima apertura",
+      "password_link": "Accedi con password",
+      "signup_form_email_label": "Indirizzo email",
+      "signup_form_success": "Ti invieremo un'email poco prima dell'apertura!"
     },
     "social": {
       "alt_text": {
@@ -35,19 +39,32 @@
         "youtube": "YouTube",
         "vimeo": "Vimeo",
         "tiktok": "TikTok"
-      }
+      },
+      "share_on_facebook": "Condividi",
+      "share_on_pinterest": "Pinna",
+      "share_on_twitter": "Posta"
     },
     "continue_shopping": "Continua lo shopping",
     "pagination": {
       "label": "Impaginazione",
       "page": "Pagina {{ number }}",
       "next": "Pagina successiva",
-      "previous": "Pagina precedente"
+      "previous": "Pagina precedente",
+      "current_page": "Pagina {{ current }} di {{ total }}"
     },
     "search": {
       "search": "Cerca",
       "reset": "Cancella termine ricerca",
-      "cancel": "Annulla"
+      "cancel": "Annulla",
+      "close": "Chiudi ricerca",
+      "no_results_html": "La ricerca di \"{{ terms }}\" non ha prodotto risultati.",
+      "placeholder": "Cerca",
+      "results_with_count": {
+        "one": "{{ count }} risultato per \"{{ terms }}\"",
+        "other": "{{ count }} risultati per \"{{ terms }}\""
+      },
+      "submit": "Invia",
+      "title": "Cerca nel sito"
     },
     "cart": {
       "view": "Visualizza carrello ({{ count }})",
@@ -58,7 +75,8 @@
       "copy_to_clipboard": "Copia link",
       "share_url": "Link",
       "success_message": "Link copiato negli appunti",
-      "close": "Chiudi condivisione"
+      "close": "Chiudi condivisione",
+      "button": "Condividi"
     },
     "slider": {
       "of": "su",
@@ -68,12 +86,57 @@
       "first_slide": "Questa è la prima diapositiva",
       "last_slide": "Questa è l'ultima diapositiva",
       "go_to_slide": "Vai alla diapositiva {{ index }}"
+    },
+    "404": {
+      "link": "Continua lo shopping",
+      "subtext": "La pagina richiesta non esiste.",
+      "title": "404 Pagina non trovata"
+    },
+    "accessibility": {
+      "close_modal": "Chiudi (esc)",
+      "skip_to_content": "Vai direttamente ai contenuti"
+    },
+    "breadcrumbs": {
+      "back": "Indietro",
+      "collections": "Collezioni",
+      "home": "Home",
+      "products": "Prodotti"
+    },
+    "discover_northfinder": {
+      "for_men": "Per uomo",
+      "for_women": "Per donna"
+    },
+    "filters": {
+      "show_less": "Mostra di meno",
+      "show_more": "Mostra di più"
+    },
+    "meta": {
+      "page": "Pagina {{ page }}",
+      "tags": "Tag \"{{ tags }}\""
+    },
+    "navigation": {
+      "blog": "Blog",
+      "contact": "Contatti",
+      "faq": "FAQ"
+    },
+    "newsletter_form": {
+      "confirmation": "Grazie per l'iscrizione",
+      "email_placeholder": "Indirizzo email",
+      "newsletter_email": "Iscriviti alla nostra newsletter",
+      "submit": "Iscriviti"
+    },
+    "text_truncation": {
+      "read_less": "Leggi meno",
+      "read_more": "Leggi di più"
     }
   },
   "newsletter": {
     "label": "Indirizzo email",
     "success": "Grazie per l'iscrizione",
-    "button_label": "Iscriviti"
+    "button_label": "Iscriviti",
+    "discount_label": "Codice sconto per gli iscritti",
+    "placeholder": "Inserisci il tuo indirizzo email",
+    "policy_agreement": "Inviando il tuo indirizzo email, acconsenti al trattamento dei dati personali."
   },
   "accessibility": {
     "skip_to_text": "Vai direttamente ai contenuti",
@@ -111,12 +174,45 @@
       "back_to_blog": "Torna al blog",
       "share": "Condividi questo articolo",
       "success": "Il tuo commento è stato pubblicato! Grazie!",
-      "success_moderated": "Il tuo commento è stato pubblicato. Lo pubblicheremo fra poco, il nostro blog è soggetto a moderazione."
+      "success_moderated": "Il tuo commento è stato pubblicato. Lo pubblicheremo fra poco, il nostro blog è soggetto a moderazione.",
+      "all_topics": "Tutti gli argomenti",
+      "by_author": "di {{ author }}",
+      "posted_in": "Pubblicato in",
+      "read_more": "Leggi di più",
+      "related_articles": "Articoli correlati",
+      "view_all": "Visualizza tutto"
+    },
+    "comments": {
+      "comments_with_count": {
+        "one": "{{ count }} commento",
+        "other": "{{ count }} commenti"
+      },
+      "email": "Indirizzo email",
+      "message": "Messaggio",
+      "moderated": "Si prega di notare che, prima di essere pubblicati, i commenti devono essere approvati.",
+      "name": "Nome",
+      "post": "Pubblica commento",
+      "success": "Il tuo commento è stato pubblicato! Grazie!",
+      "success_moderated": "Il tuo commento è stato pubblicato. Lo pubblicheremo fra poco, il nostro blog è soggetto a moderazione.",
+      "title": "Lascia un commento"
+    },
+    "main_blog": {
+      "all_articles": "Tutti gli articoli",
+      "categories": {
+        "adventure": "Avventura",
+        "gear": "Attrezzatura",
+        "skialp": "Scialpinismo",
+        "tips": "Consigli"
+      },
+      "no_results": "Nessun articolo corrisponde ai criteri di ricerca.",
+      "search_placeholder": "Cerca articoli",
+      "view_more": "Mostra altro"
     }
   },
   "onboarding": {
     "product_title": "Esempio di titolo del prodotto",
-    "collection_title": "Nome della collezione"
+    "collection_title": "Nome della collezione",
+    "product_tag": "Tag di esempio"
   },
   "products": {
     "product": {
@@ -167,7 +263,12 @@
         "load_image": "Carica immagine {{ index }} in visualizzazione galleria",
         "load_model": "Carica modello 3D {{ index }} in visualizzazione galleria",
         "load_video": "Riproduci video {{ index }} in visualizzazione galleria",
-        "image_available": "L'immagine {{ index }} è ora disponibile in visualizzazione galleria"
+        "image_available": "L'immagine {{ index }} è ora disponibile in visualizzazione galleria",
+        "open_featured_media": "Apri contenuto multimediale in evidenza in visualizzazione galleria",
+        "pause_video": "Metti in pausa il video",
+        "mute_video": "Disattiva audio del video",
+        "unmute_video": "Riattiva audio del video",
+        "view_in_space": "Visualizza nel tuo spazio"
       },
       "view_full_details": "Visualizza dettagli completi",
       "shipping_policy_html": "<a href=\"{{ link }}\">Spese di spedizione</a> calcolate al check-out.",
@@ -220,9 +321,25 @@
         "title": "Certificati"
       },
       "about_perfumes": {
-        "title": "Cosa sono i profumi per bucato?"
+        "title": "Cosa sono i profumi per bucato?",
+        "body": "I profumi per bucato NORTHFINDER sono intensificatori di fragranza concentrati, sviluppati per l'abbigliamento tecnico e per l'uso quotidiano. A differenza degli ammorbidenti, preservano la traspirabilità e le proprietà dei tessuti, garantendo una freschezza duratura."
       },
-      "select_variant_aria": "Seleziona la variante {{ variant }}"
+      "select_variant_aria": "Seleziona la variante {{ variant }}",
+      "add_to_wishlist": "Aggiungi ai preferiti",
+      "delivery_info": {
+        "in_stock_html": "Disponibile - Tempi di consegna abituali: <b>3-5 giorni lavorativi</b>",
+        "out_of_stock": "Esaurito"
+      },
+      "load_video": "Carica il video in visualizzazione galleria",
+      "new": "Novità",
+      "original_recommended_price": "- prezzo consigliato originale",
+      "price_includes_vat": "Prezzo IVA inclusa.",
+      "product_codes_label": "Codici prodotto:",
+      "regular_price": "Prezzo di listino",
+      "related_products": "Potrebbe piacerti anche",
+      "sale_badge": "SALDI",
+      "size_guide_fit_recommender": "Guida alle taglie e consigli sulla vestibilità",
+      "wishlist": "Preferiti"
     },
     "modal": {
       "label": "Galleria contenuti multimediali"
@@ -259,7 +376,25 @@
       "filter_selected_accessibility": "{{ type }} ({{ count }} filtri selezionati)",
       "show_more": "Mostra di più",
       "show_less": "Mostra di meno",
-      "filter_and_operator_subtitle": "Seleziona tutte"
+      "filter_and_operator_subtitle": "Seleziona tutte",
+      "hide_filters": "Nascondi filtri",
+      "loading": "CARICAMENTO...",
+      "product_count_status": "Visualizzati {{ viewed_count }} di {{ total_count }} prodotti",
+      "products_per_page": "Mostra:",
+      "remove_filter": "Rimuovi filtro {{ value }}",
+      "show_only_discounted": "Mostra solo prodotti scontati",
+      "show_products": "MOSTRA PRODOTTI",
+      "sort_by": {
+        "created_descending": "Novità",
+        "manual": "Preferiti",
+        "price_ascending": "Prezzo più basso",
+        "price_descending": "Prezzo più alto"
+      },
+      "view_more": "MOSTRA ALTRO"
+    },
+    "general": {
+      "view_all": "Tutti i prodotti",
+      "view_more": "Mostra altro"
     }
   },
   "templates": {
@@ -300,7 +435,10 @@
         "other": "{{ count }} suggerimenti",
         "many": "{{ count }} suggerimenti"
       },
-      "view_all_results": "Visualizza tutti i risultati"
+      "view_all_results": "Visualizza tutti i risultati",
+      "articles": "Articoli",
+      "categories": "Categorie",
+      "no_results_suggestion": "Controlla l'ortografia o prova con parole diverse."
     },
     "cart": {
       "cart": "Carrello"
@@ -321,7 +459,15 @@
         "send": "Invia",
         "post_success": "Grazie per averci contattato. Risponderemo il prima possibile.",
         "error_heading": "Correggi gli errori seguenti:",
-        "title": "Modulo di contatto"
+        "title": "Modulo di contatto",
+        "write_to_us": "Scrivici"
+      },
+      "partnership": {
+        "contact_email": "partners@northfinder.sk",
+        "contact_name": "Referente",
+        "contact_phone": "+421 944 111 222",
+        "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "heading": "Vuoi vendere Northfinder?"
       }
     }
   },
@@ -366,19 +512,46 @@
       "duties_included_taxes_at_checkout_shipping_at_checkout_without_policy": "Dazi inclusi. Imposte, sconti e spedizione calcolati al check-out.",
       "taxes_at_checkout_shipping_at_checkout_with_policy_html": "Imposte, sconti e <a href=\"{{ link }}\">spedizione</a> calcolati al check-out.",
       "taxes_at_checkout_shipping_at_checkout_without_policy": "Imposte, sconti e spedizione calcolati al check-out.",
-      "view_cart": "Visualizza carrello"
+      "view_cart": "Visualizza carrello",
+      "cancel_checkout": "Annulla check-out",
+      "cart_updated": "Carrello aggiornato",
+      "cart_updated_other_tab": "Carrello aggiornato da un'altra scheda",
+      "cart_updated_review": "Il tuo carrello è stato aggiornato da un'altra scheda. Controlla le modifiche prima di procedere al check-out.",
+      "continue_anyway": "Continua comunque",
+      "continue_to_checkout": "Procedi al check-out",
+      "failed_adjust_quantity": "Impossibile modificare la quantità. Riprova.",
+      "failed_remove_item": "Impossibile rimuovere l'articolo. Riprova.",
+      "item_added": "Articolo aggiunto al carrello",
+      "remove": "Rimuovi",
+      "review_cart": "Controlla il carrello",
+      "savings": "Risparmi",
+      "stock_validation_continue": "Il tuo ordine potrebbe dipendere dalla disponibilità a magazzino. Vuoi continuare?",
+      "stock_validation_error": "Non è stato possibile verificare la disponibilità a magazzino",
+      "stock_validation_warning": "Avviso sulla disponibilità",
+      "stock_unavailable": "Non disponibile a magazzino",
+      "stock_issues_message": "Alcuni articoli nel carrello non sono disponibili nelle quantità richieste:",
+      "stock_requested_available": "Richiesti: {{ requested }}, disponibili: {{ available }}",
+      "stock_adjust_to": "Modifica a {{ quantity }}",
+      "stock_removing": "Rimozione in corso...",
+      "stock_adjusting": "Modifica in corso...",
+      "stock_validation_timeout": "Tempo scaduto per la verifica della disponibilità",
+      "summary": "Riepilogo",
+      "validating_stock": "Verifica della disponibilità..."
     },
     "footer": {
-      "payment": "Metodi di pagamento"
+      "payment": "Metodi di pagamento",
+      "contact_us": "Contattaci"
     },
     "featured_blog": {
       "view_all": "Visualizza tutto",
       "onboarding_title": "Articolo del blog",
-      "onboarding_content": "Offri ai clienti un riepilogo dell'articolo del blog"
+      "onboarding_content": "Offri ai clienti un riepilogo dell'articolo del blog",
+      "heading": "Blog Northfinder"
     },
     "featured_collection": {
       "view_all": "Visualizza tutto",
-      "view_all_label": "Visualizza tutti i prodotti della collezione {{ collection_name }}"
+      "view_all_label": "Visualizza tutti i prodotti della collezione {{ collection_name }}",
+      "title": "Collezioni"
     },
     "collection_list": {
       "view_all": "Visualizza tutto"
@@ -539,6 +712,310 @@
       "presets": {
         "name": "Guida alla cura dei profumi"
       }
+    },
+    "activities": {
+      "name": "Attività",
+      "title": "Attività"
+    },
+    "blog_posts_slider": {
+      "add_posts": "Aggiungi articoli del blog facendo clic sul pulsante Personalizza"
+    },
+    "contact_form": {
+      "heading": "Contatti"
+    },
+    "discover-northfinder": {
+      "name": "Scopri Northfinder",
+      "title": "Scopri su Northfinder"
+    },
+    "faq": {
+      "contact_button": "Scrivici",
+      "contact_button_aria": "Contattaci per ricevere aiuto con le tue domande",
+      "contact_heading": "Non hai trovato una risposta?",
+      "contact_subtext": "Saremo felici di aiutarti",
+      "no_questions": "Nessuna domanda disponibile per questa categoria.",
+      "view_all_questions": "visualizza tutte le domande"
+    },
+    "info_box": {
+      "title": "Niente più compromessi con pioggia e freddo",
+      "subtitle": "Scopri abbigliamento di alta qualità per ogni condizione meteo",
+      "button_text": "ACQUISTA ORA"
+    },
+    "main_product": {
+      "customer_reviews": "Recensioni dei clienti",
+      "description_and_parameters": "Descrizione e parametri",
+      "detailed_product_description": "Descrizione dettagliata del prodotto",
+      "features_details": {
+        "title": "Caratteristiche e dettagli",
+        "adjustability": "Regolabilità",
+        "construction": "Dettagli costruttivi",
+        "pockets_with_count": {
+          "one": "{{ count }} tasca",
+          "other": "{{ count }} tasche"
+        },
+        "pockets_with_zipper": "{{ pockets }} ({{ zipper }})",
+        "storage": "Tasche e scomparti"
+      },
+      "inspiration": "Ispirazione",
+      "less_images": "MENO IMMAGINI",
+      "main_elements": "Elementi principali",
+      "more_images": "PIÙ IMMAGINI",
+      "parameters": "Parametri",
+      "you_will_like_it": "Ti piacerà"
+    },
+    "main-blog": {
+      "name": "Blog principale",
+      "settings": {
+        "enable_filtering": {
+          "label": "Abilita filtro per categoria"
+        },
+        "enable_load_more": {
+          "label": "Abilita pulsante Carica altro"
+        },
+        "enable_search": {
+          "label": "Abilita casella di ricerca"
+        },
+        "header": {
+          "content": "Impostazioni articoli del blog"
+        },
+        "image_height": {
+          "info": "Imposta le proporzioni dell'immagine in evidenza. Questa impostazione non si applica quando si usa l'opzione 'Adatta all'immagine'.",
+          "label": "Altezza immagine in evidenza",
+          "options__1": {
+            "label": "Adatta all'immagine"
+          },
+          "options__2": {
+            "label": "Piccola"
+          },
+          "options__3": {
+            "label": "Media"
+          },
+          "options__4": {
+            "label": "Grande"
+          }
+        },
+        "paragraph": {
+          "content": "Per modificare il layout degli articoli del blog, modifica il modello del blog."
+        },
+        "posts_per_page": {
+          "label": "Articoli per pagina"
+        },
+        "show_author": {
+          "label": "Mostra autore"
+        },
+        "show_date": {
+          "label": "Mostra data"
+        },
+        "show_image": {
+          "label": "Mostra immagine in evidenza"
+        }
+      }
+    },
+    "main-cart-items": {
+      "name": "Articoli nel carrello"
+    },
+    "parfum_benefits": {
+      "certified_materials": "Materiali outdoor\ncertificati",
+      "free_returns": "Reso gratuito\nentro 14 giorni",
+      "member_benefits": "Vantaggi per\ni membri registrati",
+      "name": "Vantaggi profumi",
+      "presets": {
+        "name": "Vantaggi profumi"
+      },
+      "settings": {
+        "heading": {
+          "label": "Titolo"
+        }
+      },
+      "tested_athletes": "Testato da atleti\ne soccorritori alpini"
+    },
+    "parfum_instructions": {
+      "badge": "Istruzioni",
+      "heading": "Come usare il profumo per bucato",
+      "important_title": "IMPORTANTE:",
+      "name": "Istruzioni profumi",
+      "presets": {
+        "name": "Istruzioni profumi"
+      },
+      "settings": {
+        "description": {
+          "label": "Descrizione"
+        },
+        "heading": {
+          "label": "Titolo"
+        }
+      },
+      "steps": {
+        "step_1": "Agita bene il flacone prima dell'uso.",
+        "step_2": "Versa 5 ml (1 dose) nella vaschetta dell'ammorbidente della lavatrice ogni 4 kg di bucato.",
+        "step_3": "Non versare direttamente nel cestello o nell'asciugatrice.",
+        "step_4": "Avvia il lavaggio come di consueto.",
+        "step_5": "Se il prodotto si versa su una superficie, puliscila subito con un panno umido o sciacqua con acqua."
+      },
+      "warnings": {
+        "children": "Tenere lontano dai bambini. NON lavare i vestiti dei bambini con il profumo per bucato: la loro pelle è troppo sensibile per gli oli intensi contenuti nel profumo.",
+        "contact": "Evitare il contatto diretto con la pelle o gli occhi.",
+        "disposal": "Smaltire il contenitore secondo le normative locali.",
+        "irritation": "In caso di irritazione o eruzione cutanea, lavare con abbondante acqua e sapone. Se i sintomi persistono, consultare un medico.",
+        "washing_machine": "Solo per uso in lavatrice."
+      }
+    },
+    "parfum_recommendations": {
+      "avoid": {
+        "item_1": "Applicazione diretta sui capi",
+        "item_2": "Contatto con occhi e pelle (sciacquare in caso di contatto)",
+        "item_3": "Uso su seta delicata o lana non trattata",
+        "title": "Da evitare"
+      },
+      "badge": "FAQ",
+      "do": {
+        "item_1": "Usalo con tessuti sintetici, in cotone o tecnici",
+        "item_2": "Conservalo a temperatura ambiente",
+        "item_3": "In caso di pelle sensibile, fai prima una prova",
+        "title": "Cosa fare:"
+      },
+      "dont": {
+        "item_1": "Non applicare direttamente sui capi",
+        "item_2": "Evitare il contatto con occhi e mucose",
+        "item_3": "Tenere fuori dalla portata dei bambini",
+        "title": "Cosa non fare:"
+      },
+      "heading": "Consigli e avvertenze",
+      "name": "Consigli profumi",
+      "presets": {
+        "name": "Consigli profumi"
+      },
+      "recommended": {
+        "item_1": "Abbigliamento sportivo e attrezzatura outdoor",
+        "item_2": "Abbigliamento casual e bucato quotidiano",
+        "item_3": "Chi cerca una fragranza duratura senza residui di ammorbidente",
+        "title": "Consigliato per:"
+      },
+      "settings": {
+        "description": {
+          "label": "Descrizione"
+        },
+        "heading": {
+          "label": "Titolo"
+        }
+      }
+    },
+    "recent_products": {
+      "heading": "Visti di recente"
+    },
+    "unique-selling-point": {
+      "materials": {
+        "alt": "Materiali certificati",
+        "text": "Utilizziamo materiali outdoor certificati"
+      },
+      "members": {
+        "alt": "Membri",
+        "text": "Vantaggi extra per i membri registrati"
+      },
+      "name": "Punti di forza",
+      "returns": {
+        "alt": "Resi",
+        "text": "Resi e cambi senza complicazioni"
+      },
+      "tested": {
+        "alt": "Testato",
+        "text": "Testato da atleti e soccorritori alpini"
+      }
+    },
+    "ecom-69fca16d9321c331d20eea71-context": {
+      "headingtext_4iy4dr4n5yk_html": "<b>MEGA SALDI&nbsp;</b><div><b>DI PRIMAVERA</b></div>",
+      "textcontent_1l5nxxac56q_html": "<b>Fino al 50% di sconto</b>",
+      "buttoncontent_t2depqtncq9_html": "Scopri la collezione",
+      "headingtext_1wg5amtkxd3_html": "Collezione Primavera Estate",
+      "textcontent_h7kbcq9hcjl_html": "Scopri i design più di tendenza del 2023",
+      "buttoncontent_z0dbt4ahy_html": "Acquista ora",
+      "headingtext_88ydej3n3ro_html": "Cerchi il miglior prezzo?",
+      "textcontent_5ooutbhc4c_html": "Nuovi arrivi",
+      "buttoncontent_ei28mair6g_html": "Acquista ora",
+      "masonryheading0_6qp9q24twgh_html": "<div><br></div>",
+      "masonry_button_title_0_6qp9q24twgh_html": "Uomo",
+      "masonry_button_title_1_6qp9q24twgh_html": "Donna",
+      "headingtext_oznj0lc27n_html": "<b>Più venduti</b>",
+      "badge_tags_08wjs9u73fgd_html": "Hot,Più venduto,Di tendenza",
+      "product_option_swatch_08wjs9u73fgd_html": "Colore",
+      "view_more_text_08wjs9u73fgd_html": "Mostra altro",
+      "add_to_cart_08wjs9u73fgd_html": "Aggiungi al carrello ",
+      "product_unavailable_08wjs9u73fgd_html": "Non disponibile",
+      "product_soldout_08wjs9u73fgd_html": "Esaurito",
+      "added_cart_text_08wjs9u73fgd_html": "Aggiunto al carrello",
+      "added_cart_message_08wjs9u73fgd_html": "Aggiunto al carrello",
+      "pre_order_08wjs9u73fgd_html": "Preordina",
+      "sold_out_text_08wjs9u73fgd_html": "Esaurito",
+      "quick_shop_text_08wjs9u73fgd_html": "Acquisto rapido",
+      "no_product_item_08wjs9u73fgd_html": "Non ci sono ancora prodotti!",
+      "text_week_08wjs9u73fgd_html": "[%-W] sett.",
+      "text_day_08wjs9u73fgd_html": "[%-d] G",
+      "text_hour_08wjs9u73fgd_html": "[%-H] :",
+      "text_minute_08wjs9u73fgd_html": "[%-M] :",
+      "text_second_08wjs9u73fgd_html": "[%-S]",
+      "sale_08wjs9u73fgd_html": "-{{sale}}%",
+      "headingtext_pgp9yyxva5r_html": "<b>Attrezzatura primaverile a metà prezzo</b>",
+      "textcontent_idmfm4a9cw_html": "Giacche, pantaloni, shorts e calzature. Acquista l'attrezzatura primaverile prima che gli sconti spariscano tra le montagne.",
+      "buttoncontent_xlb9nwuhzv_html": "Scopri la collezione",
+      "headingtext_fa99i9vxy5f_html": "<b>Recensioni</b>",
+      "text0_rn38sv8po39_html": "Dall'ampia scelta ho preso dei pantaloni da escursionismo. Temevo per la lunghezza, dato che sono alto, ma mi stanno alla perfezione. Era esattamente ciò che cercavo. La merce è arrivata allo Z-box molto velocemente: massima soddisfazione.",
+      "name0_rn38sv8po39_html": "Ontrej",
+      "title0_rn38sv8po39_html": "Articolo acquistato: <span> GERON </span>",
+      "text1_rn38sv8po39_html": "Sono soddisfatto di questo marchio. Ho già effettuato diversi ordini. Apprezzo molto la possibilità di reso senza problemi. Anche quando ordino la mia taglia abituale, i capi non sempre vestono alla perfezione, e ho articoli in taglie dalla S alla L.",
+      "name1_rn38sv8po39_html": "Marian",
+      "title1_rn38sv8po39_html": "Articolo acquistato: <span>Pertex® DRACI</span>",
+      "text2_rn38sv8po39_html": "Sono molto soddisfatta di questo negozio. Massima cortesia verso il cliente e consegna rapida. Non posso che consigliarlo.",
+      "name2_rn38sv8po39_html": "Ludmila",
+      "title2_rn38sv8po39_html": "Articolo acquistato: <span> NORTHKIT </span>"
+    },
+    "ecom-ajax-cart": {
+      "quantity": {
+        "label": "Quantità",
+        "input_label": "Quantità per {{ product }}",
+        "increase": "Aumenta quantità per {{ product }}",
+        "decrease": "Diminuisci quantità per {{ product }}"
+      },
+      "title": "Il tuo carrello",
+      "caption": "Articoli nel carrello",
+      "remove_title": "Rimuovi {{ title }}",
+      "subtotal": "Subtotale",
+      "new_subtotal": "Nuovo subtotale",
+      "note": "Nota sull'ordine",
+      "checkout": "Check-out",
+      "empty": "Il tuo carrello è vuoto",
+      "term": "Accetto i termini e le condizioni",
+      "cart_error": "Si è verificato un errore durante l'aggiornamento del carrello. Riprova.",
+      "cart_quantity_error_html": "Puoi aggiungere soltanto [quantity] di questo articolo al tuo carrello.",
+      "taxes_and_shipping_policy_at_checkout_html": "Imposte e <a href=\"        {{ link }} \">spedizione</a> calcolate al check-out",
+      "taxes_included_but_shipping_at_checkout": "Imposte incluse e spedizione calcolata al check-out",
+      "taxes_included_and_shipping_policy_html": "Imposte incluse. <a href=\"        {{ link }} \">Spedizione</a> calcolata al check-out.",
+      "taxes_and_shipping_at_checkout": "Imposte e spedizione calcolate al check-out",
+      "unit_price_separator": "per",
+      "view_cart": "Visualizza carrello",
+      "headings": {
+        "product": "Prodotto",
+        "price": "Prezzo",
+        "total": "Totale",
+        "quantity": "Quantità"
+      },
+      "update": "Aggiorna",
+      "price": {
+        "from_price_html": "Da {{ price }}",
+        "regular_price": "Prezzo di listino",
+        "sale_price": "Prezzo scontato",
+        "unit_price": "Prezzo unitario"
+      },
+      "continue_shopping": "Continua lo shopping",
+      "message": {
+        "one": "{{ count }} articolo nel carrello",
+        "other": "{{ count }} articoli nel carrello"
+      },
+      "viewcart_shopping": "Visualizza carrello",
+      "successfully_added_to_your_cart": "Aggiunto al carrello.",
+      "i_agree_with": "Accetto",
+      "terms_conditions": "Termini e condizioni",
+      "please_accept_terms_and_conditions": "Accetta i termini e le condizioni",
+      "guarantee_safe_checkout": "Check-out sicuro garantito",
+      "there_are_item": "Articoli nel carrello: {{ cart_count }}"
     }
   },
   "localization": {
@@ -555,7 +1032,35 @@
       "title": "Account",
       "details": "Dettagli account",
       "view_addresses": "Visualizza indirizzi",
-      "return": "Ritorna ai dettagli dell'account"
+      "return": "Ritorna ai dettagli dell'account",
+      "account_settings": "Impostazioni account",
+      "addresses": "Indirizzi",
+      "available_bonus": "Bonus disponibile",
+      "back_to_shopping": "Torna allo shopping",
+      "basic_info": "Informazioni di base",
+      "birthdate": "Data di nascita",
+      "bonus_amount": "48,64 €",
+      "bonus_detail_1": "Puoi utilizzare il bonus sul tuo prossimo acquisto.",
+      "bonus_detail_2": "Il bonus può coprire fino al 25% del valore totale dell'acquisto.",
+      "bonus_detail_3": "Ti consigliamo di utilizzare il bonus entro 150 giorni dal suo accredito.",
+      "bonus_details": "Come utilizzare il bonus",
+      "customer_zone": "AREA CLIENTI",
+      "delete_account": "Elimina account",
+      "delete_confirm": "Vuoi davvero eliminare il tuo account? Questa azione è irreversibile.",
+      "delete_success": "Richiesta di eliminazione dell'account inviata.",
+      "email": "Indirizzo email",
+      "first_name": "Nome",
+      "info_update_success": "Informazioni di base aggiornate correttamente!",
+      "last_name": "Cognome",
+      "loyalty_bonus": "Bonus fedeltà",
+      "menu": "Menu",
+      "orders": "Ordini",
+      "phone": "Numero di telefono",
+      "save": "Salva",
+      "settings": "Impostazioni",
+      "settings_description": "Puoi eliminare il tuo account e tutti i dati associati. Questa azione è irreversibile.",
+      "wishlist": "Prodotti preferiti",
+      "wishlist_empty": "Non hai ancora prodotti nella lista dei preferiti."
     },
     "account_fallback": "Account",
     "activate_account": {
@@ -587,7 +1092,22 @@
       "cancel": "Annulla",
       "edit": "Modifica",
       "delete": "Elimina",
-      "delete_confirm": "Desideri davvero eliminare questo indirizzo?"
+      "delete_confirm": "Desideri davvero eliminare questo indirizzo?",
+      "add_success": "Indirizzo aggiunto correttamente",
+      "address_min_length": "L'indirizzo deve contenere almeno 5 caratteri",
+      "billing_address": "Indirizzo di fatturazione",
+      "city_min_length": "Il nome della città deve contenere almeno 2 caratteri",
+      "company_id": "Codice fiscale azienda",
+      "delivery_address": "Indirizzo di consegna",
+      "email": "Indirizzo email",
+      "error": "Si è verificato un errore durante l'elaborazione della richiesta. Riprova.",
+      "first_name_min_length": "Il nome deve contenere almeno 2 caratteri",
+      "last_name_min_length": "Il cognome deve contenere almeno 2 caratteri",
+      "name": "Nome",
+      "phone_min_length": "Inserisci un numero di telefono valido",
+      "tax_id": "Partita IVA",
+      "update_success": "Indirizzo aggiornato correttamente",
+      "zip_min_length": "Il CAP deve contenere da 3 a 10 caratteri"
     },
     "log_in": "Accedi",
     "log_out": "Esci",
@@ -602,7 +1122,13 @@
       "title": "Accedi",
       "sign_in": "Accedi",
       "submit": "Invia",
-      "alternate_provider_separator": "oppure"
+      "alternate_provider_separator": "oppure",
+      "facebook_login": "Accedi con Facebook",
+      "forgot_password_message": "Se hai dimenticato la password, vai alla pagina",
+      "google_login": "Accedi con Google",
+      "migration_notice_title": "Abbiamo rinnovato il nostro negozio!",
+      "migration_notice_body": "Se avevi un account sul nostro sito precedente, il tuo account e i tuoi punti fedeltà sono stati trasferiti. Reimposta la password per accedere al tuo account.",
+      "migration_notice_cta": "Reimposta la password"
     },
     "order": {
       "title": "Ordine {{ name }}",
@@ -638,12 +1164,44 @@
       "payment_status": "Stato del pagamento",
       "fulfillment_status": "Stato di evasione",
       "total": "Totale",
-      "none": "Non hai ancora effettuato ordini."
+      "none": "Non hai ancora effettuato ordini.",
+      "billing_address": "Indirizzo di fatturazione",
+      "cancelled": "Annullato",
+      "color": "Colore",
+      "delivered": "Consegnato",
+      "detail": "Dettagli",
+      "discount": "Sconto",
+      "download_invoice": "Scarica fattura",
+      "final_price": "Prezzo finale",
+      "including_vat": "IVA inclusa",
+      "no_billing_address": "Nessun indirizzo di fatturazione disponibile",
+      "no_shipping_address": "Nessun indirizzo di spedizione disponibile",
+      "original_price": "Prezzo originale",
+      "partially_refunded": "Parzialmente rimborsato",
+      "pending_payment": "In attesa di pagamento",
+      "price_details": "Prezzo",
+      "processing": "In elaborazione",
+      "product_discount": "Sconto sul prodotto",
+      "purchase_price": "Prezzo di acquisto",
+      "quantity": "Quantità",
+      "refunded": "Rimborsato",
+      "reorder": "Ordina di nuovo",
+      "reorder_error": "Impossibile ordinare di nuovo gli articoli. Riprova.",
+      "shipped": "Spedito",
+      "shipping": "Spedizione",
+      "shipping_address": "Indirizzo di spedizione",
+      "shipping_discount": "Sconto sulla spedizione",
+      "size": "Taglia",
+      "status": "Stato",
+      "tax": "Imposta"
     },
     "recover_password": {
       "title": "Reimposta la password",
       "subtext": "Riceverai un'email per reimpostare la tua password",
-      "success": "Ti abbiamo inviato un'email con un link per aggiornare la password."
+      "success": "Ti abbiamo inviato un'email con un link per aggiornare la password.",
+      "cancel": "Annulla",
+      "email": "Indirizzo email",
+      "submit": "Invia"
     },
     "register": {
       "title": "Crea account",
@@ -651,7 +1209,21 @@
       "last_name": "Cognome",
       "email": "Indirizzo email",
       "password": "Password",
-      "submit": "Crea"
+      "submit": "Crea",
+      "accepts_marketing": "Desidero ricevere via email informazioni su tendenze, offerte e sconti NORTHFINDER. L'iscrizione può essere annullata gratuitamente in qualsiasi momento.",
+      "and": "e",
+      "apply": "di Google.",
+      "password_requirement_length": "Almeno 8 caratteri",
+      "password_requirement_lowercase": "Almeno una lettera minuscola",
+      "password_requirement_number": "Almeno un numero",
+      "password_requirement_special": "Almeno un carattere speciale",
+      "password_requirement_uppercase": "Almeno una lettera maiuscola",
+      "password_requirements": "La password deve soddisfare i seguenti requisiti:",
+      "phone": "Numero di telefono",
+      "privacy_policy": "Informativa sulla privacy",
+      "privacy_policy_message": "Come in ogni negozio online, riceverai da noi via email tutti gli aggiornamenti importanti (conferma dell'ordine, conferma di consegna, informazioni sui resi, consigli). Ti invitiamo a leggere la nostra",
+      "recaptcha_message": "Questo sito è protetto da reCAPTCHA e si applicano",
+      "terms_of_service": "Termini di servizio"
     },
     "reset_password": {
       "title": "Reimposta la password dell'account",
@@ -659,6 +1231,26 @@
       "password": "Password",
       "password_confirm": "Conferma password",
       "submit": "Reimposta password"
+    },
+    "form_errors": {
+      "email_invalid": "Inserisci un indirizzo email valido",
+      "email_required": "L'indirizzo email è obbligatorio",
+      "error": "Si è verificato un errore durante l'elaborazione della richiesta. Riprova.",
+      "first_name": "Il nome è obbligatorio",
+      "last_name": "Il cognome è obbligatorio",
+      "password_requirements": "La password deve soddisfare tutti i requisiti"
+    },
+    "login": {
+      "alternate_provider_separator": "oppure",
+      "email": "Indirizzo email",
+      "forgot_password": "Hai dimenticato la password?",
+      "guest_continue": "Continua",
+      "guest_title": "Continua senza registrarti",
+      "password": "Password",
+      "please_login": "Accedi al tuo account",
+      "sign_in": "Accedi",
+      "submit": "Invia",
+      "title": "Accedi"
     }
   },
   "gift_cards": {
@@ -673,7 +1265,12 @@
       "expired": "Scaduto",
       "copy_code_success": "Codice copiato correttamente",
       "how_to_use_gift_card": "Utilizza il codice del buono regalo online o il codice QR in negozio",
-      "expiration_date": "Scade il giorno {{ expires_on }}"
+      "expiration_date": "Scade il giorno {{ expires_on }}",
+      "active": "Scade il {{ expiry }}",
+      "disabled": "Disattivato",
+      "print": "Stampa questo buono regalo",
+      "redeem_html": "Usa questo codice al check-out per riscattare il tuo buono regalo da {{ value }}",
+      "remaining_html": "{{ balance }} rimanenti"
     }
   },
   "recipient": {
@@ -741,7 +1338,337 @@
   "footer": {
     "contact": {
       "phone": "+421 233 418 364",
-      "email": "eshop@northfinder.sk"
+      "email": "eshop@northfinder.sk",
+      "contact_us": "Contattaci"
+    },
+    "change": "Cambia",
+    "contact_us": "Contattaci",
+    "copyright": "© Copyright Northfinder {{ year }} / Tutti i diritti riservati",
+    "language": "Italiano (Italian)",
+    "shopping_from": "Acquisti da"
+  },
+  "cart": {
+    "benefits": {
+      "loyalty": "Bonus fedeltà",
+      "loyalty_text_1": "Registrati e ricevi un bonus fedeltà per ogni acquisto.",
+      "loyalty_text_2": "Il bonus verrà accreditato sul tuo account il 15° giorno dopo la consegna.",
+      "loyalty_text_3": "Puoi scalarlo dal tuo prossimo acquisto, fino al 25% del suo valore.",
+      "loyalty_text_4": "Ti consigliamo di utilizzare il bonus entro 150 giorni.",
+      "title": "Vantaggi per i clienti registrati"
+    },
+    "coupon": {
+      "apply": "Applica",
+      "placeholder": "Codice",
+      "title": "Codice sconto / Buono regalo"
+    },
+    "general": {
+      "cancel": "Annulla",
+      "checkout": "Check-out",
+      "continue_shopping": "Continua lo shopping",
+      "cookies_required": "Abilita i cookie per utilizzare il carrello",
+      "edit": "Modifica",
+      "empty": "Il tuo carrello è vuoto.",
+      "note": "Aggiungi una nota all'ordine",
+      "remove": "Rimuovi",
+      "savings": "Risparmi",
+      "shipping_at_checkout": "Spedizione e imposte calcolate al check-out",
+      "subtotal": "Subtotale",
+      "title": "Il tuo carrello",
+      "update": "Aggiorna"
+    },
+    "label": {
+      "price": "Prezzo",
+      "product": "Prodotto",
+      "quantity": "Quantità",
+      "total": "Totale"
+    },
+    "save_for_later": "Salva per dopo",
+    "summary": {
+      "calculated_at_checkout": "Calcolato al check-out",
+      "shipping": "Spedizione",
+      "subtotal": "Subtotale IVA inclusa",
+      "subtotal_excluding_tax": "Subtotale IVA esclusa",
+      "tax": "Imposte",
+      "title": "Riepilogo",
+      "total": "Totale stimato"
+    }
+  },
+  "collections": {
+    "general": {
+      "all": "Tutti"
+    }
+  },
+  "date_formats": {
+    "month_day_year": "%d %B %Y"
+  },
+  "mobile_menu": {
+    "back": "Indietro",
+    "all_in": "Tutto {{ title }}",
+    "view_all": "Visualizza tutto {{ title }}"
+  },
+  "pages": {
+    "contact": "/pages/contact"
+  },
+  "phone_validation": {
+    "invalid": "Numero di telefono non valido",
+    "invalid_country_code": "Prefisso internazionale non valido",
+    "local_only": "Inserisci il numero in formato internazionale",
+    "required": "Inserisci un numero di telefono",
+    "too_long": "Il numero di telefono è troppo lungo",
+    "too_short": "Il numero di telefono è troppo corto"
+  },
+  "size_guide": {
+    "descriptions": {
+      "hiking_shoes": "*Le taglie delle scarpe da escursionismo si basano sulla lunghezza del piede"
+    },
+    "gender": {
+      "mens": "Uomo",
+      "womens": "Donna"
+    },
+    "headings": {
+      "footwear_measurement_guide": "Come misurare la taglia del prodotto?",
+      "measurement_guide": "Come prendere le misure del corpo?",
+      "men_clothing": "Guida alle taglie - Uomo",
+      "men_footwear": "Taglie scarpe da escursionismo - Uomo",
+      "women_clothing": "Guida alle taglie - Donna",
+      "women_footwear": "Taglie scarpe da escursionismo - Donna"
+    },
+    "instructions": {
+      "body_measurements": "<ol><li>TORACE</li><li>VITA</li><li>FIANCHI</li><li>ALTEZZA</li><li>LUNGHEZZA INTERNO GAMBA</li></ol>",
+      "foot_measurements": "<ol><li>LUNGHEZZA PIEDE</li></ol>"
+    },
+    "measurements": {
+      "chest": "TORACE",
+      "foot_length": "LUNGHEZZA PIEDE",
+      "height": "ALTEZZA",
+      "hip": "FIANCHI",
+      "inseam_length": "LUNGHEZZA INTERNO GAMBA",
+      "waist": "VITA"
+    },
+    "parfum-features": {
+      "blocks": {
+        "feature": {
+          "name": "Caratteristica",
+          "settings": {
+            "icon": {
+              "info": "Inserisci il nome del file dell'icona SVG (senza estensione .svg)",
+              "label": "Nome icona"
+            },
+            "title": {
+              "default": "Titolo caratteristica",
+              "label": "Titolo"
+            }
+          }
+        }
+      },
+      "name": "Caratteristiche profumi",
+      "presets": {
+        "name": "Caratteristiche profumi"
+      },
+      "settings": {
+        "description": {
+          "default": "<p>I profumi per bucato NORTHFINDER sono intensificatori di fragranza concentrati, sviluppati per l'abbigliamento tecnico e per l'uso quotidiano.</p><p>A differenza degli ammorbidenti, preservano la traspirabilità e le proprietà dei tessuti, garantendo una freschezza duratura.</p>",
+          "label": "Descrizione"
+        },
+        "heading": {
+          "default": "Cosa sono i profumi per bucato?",
+          "label": "Titolo"
+        }
+      }
+    },
+    "product_measurements": {
+      "back_rise_end_waist": "Cavallo posteriore - dal bordo inferiore della vita",
+      "back_rise_top_waist": "Cavallo posteriore - dal bordo superiore della vita",
+      "bottom_girth_half": "1/2 circonferenza fondo",
+      "bottom_girth_relaxed": "1/2 circonferenza fondo - a riposo",
+      "bottom_girth_stretched_half": "1/2 circonferenza fondo - in estensione",
+      "bottom_legs_half": "1/2 fondo gamba",
+      "center_back_length": "Lunghezza centro dietro",
+      "chest_girth_half": "1/2 circonferenza torace",
+      "front_rise_end_waist": "Cavallo anteriore - dal bordo inferiore della vita",
+      "front_rise_top_waist": "Cavallo anteriore - dal bordo superiore della vita",
+      "hip_girth": "Circonferenza fianchi",
+      "inside_length": "Lunghezza interno gamba",
+      "outside_length_end_waist": "Lunghezza esterna dal bordo inferiore della vita",
+      "outside_length_top_waist": "Lunghezza esterna dal bordo superiore della vita",
+      "shoulder_point_to_point": "Larghezza spalle",
+      "shoulder_sleeve_length": "Lunghezza spalla e manica",
+      "sleeve_length": "Lunghezza manica",
+      "thigh_half_crotch": "1/2 coscia - al cavallo",
+      "waist_girth": "Circonferenza vita",
+      "waist_girth_half": "1/2 circonferenza vita",
+      "waist_girth_relaxed": "Circonferenza vita - a riposo",
+      "waist_girth_stretched": "Circonferenza vita - in estensione"
+    },
+    "size_fit": {
+      "button_text": "Guida alle taglie e consigli sulla vestibilità",
+      "measurement_guide": {
+        "chest": {
+          "description": "Misura il punto più ampio del torace, tenendo il metro orizzontale",
+          "title": "TORACE"
+        },
+        "height": {
+          "description": "Misura dalla sommità della testa al pavimento, senza scarpe",
+          "title": "ALTEZZA"
+        },
+        "hip": {
+          "description": "Misura il punto più ampio dei fianchi, circa 20 cm sotto il punto vita",
+          "title": "FIANCHI"
+        },
+        "inseam": {
+          "description": "Misura dal cavallo all'osso della caviglia",
+          "title": "LUNGHEZZA INTERNO GAMBA"
+        },
+        "title": "Come prendere le misure del corpo?",
+        "waist": {
+          "description": "Misura il punto vita naturale, la parte più stretta del busto",
+          "title": "VITA"
+        }
+      },
+      "modal": {
+        "title": "Guida alle taglie - {{ gender }}"
+      },
+      "no_product_measurements": "Nessuna misura del prodotto disponibile per questo articolo.",
+      "product_guide": {
+        "back_part": "Parte posteriore della giacca",
+        "bottom_girth_half": "1/2 CIRCONFERENZA FONDO",
+        "bottom_girth_relaxed": "1/2 CIRCONFERENZA FONDO - A RIPOSO",
+        "bottom_girth_stretched": "1/2 CIRCONFERENZA FONDO - IN ESTENSIONE",
+        "center_back_length": "LUNGHEZZA CENTRO DIETRO",
+        "chest_girth_half": "1/2 CIRCONFERENZA TORACE",
+        "description": "Queste misure sono prese direttamente sul capo e puoi usarle per confrontarle con i capi che già possiedi.",
+        "front_body_length": "LUNGHEZZA DAVANTI DA HSP",
+        "front_part": "Parte anteriore della giacca",
+        "hip_girth": "CIRCONFERENZA FIANCHI",
+        "inside_length": "LUNGHEZZA INTERNO GAMBA",
+        "outside_length": "LUNGHEZZA ESTERNA",
+        "shoulder_point_to_point": "LARGHEZZA SPALLE",
+        "shoulder_sleeve_length": "LUNGHEZZA SPALLA E MANICA",
+        "sleeve_length": "LUNGHEZZA MANICA",
+        "title": "Come misurare il prodotto?",
+        "waist_girth": "CIRCONFERENZA VITA"
+      },
+      "product_measurements": {
+        "bottom_girth_half": "1/2 CIRCONFERENZA FONDO (CM)",
+        "center_back_length": "LUNGHEZZA CENTRO DIETRO (CM)",
+        "chest_girth_half": "1/2 CIRCONFERENZA TORACE (CM)",
+        "description": "Dimensioni approssimative misurate sui prodotti",
+        "hip_girth": "CIRCONFERENZA FIANCHI (CM)",
+        "inside_length": "LUNGHEZZA INTERNO GAMBA (CM)",
+        "shoulder_point_to_point": "LARGHEZZA SPALLE (CM)",
+        "shoulder_sleeve_length": "LUNGHEZZA SPALLA E MANICA (CM)",
+        "sleeve_length": "LUNGHEZZA MANICA (CM)",
+        "usage_note": "(da confrontare con i capi del tuo guardaroba)",
+        "waist_girth": "CIRCONFERENZA VITA (CM)"
+      },
+      "recommender": {
+        "alternative_sizes": "Taglie alternative da considerare:",
+        "calculating": "Stiamo calcolando la tua taglia ideale...",
+        "chest": "Torace",
+        "description": "Inserisci le tue misure per ricevere un consiglio personalizzato sulla taglia",
+        "error_title": "Impossibile calcolare la taglia",
+        "fit_preference": "Che vestibilità preferisci?",
+        "get_recommendation": "Trova la mia taglia",
+        "height": "Altezza",
+        "loose_fit": "Vestibilità ampia",
+        "loose_fit_desc": "Comoda e morbida",
+        "measurements_required": "Le misure di torace e vita sono obbligatorie",
+        "recommendation_explanation": "In base alle tue misure e alla preferenza per PLACEHOLDER_FIT, la taglia PLACEHOLDER_SIZE dovrebbe offrirti la vestibilità migliore.",
+        "recommendation_title": "La tua taglia consigliata",
+        "regular_fit": "Vestibilità regolare",
+        "regular_fit_desc": "Comoda e standard",
+        "tight_fit": "Vestibilità aderente",
+        "tight_fit_desc": "Aderente, segue la forma del corpo",
+        "title": "Trova la tua taglia ideale",
+        "waist": "Vita",
+        "weight": "Peso"
+      },
+      "table_headers": {
+        "chest": "TORACE",
+        "eu": "EU",
+        "height": "ALTEZZA",
+        "hip": "FIANCHI",
+        "inseam_length": "LUNGHEZZA INTERNO GAMBA",
+        "size": "Taglia",
+        "waist": "VITA"
+      },
+      "tabs": {
+        "body_measurements": "Misure del corpo",
+        "product_measurements": "Misure del prodotto",
+        "size_recommender": "Consiglio taglia"
+      },
+      "unit_converter": {
+        "cm": "CM",
+        "inches": "POLLICI",
+        "label": "Unità:"
+      }
+    },
+    "table_headers": {
+      "chest": "TORACE",
+      "eu": "EU",
+      "foot_length": "Lunghezza piede (cm)",
+      "height": "ALTEZZA",
+      "hip": "FIANCHI",
+      "inseam_length": "LUNGHEZZA INTERNO GAMBA",
+      "measurement": "Misura",
+      "size": "Taglia",
+      "uk": "UK",
+      "us": "US",
+      "waist": "VITA"
+    }
+  },
+  "snippets": {
+    "product_benefit": {
+      "breathability": {
+        "level_1": "Il materiale offre una traspirabilità minima, adatta all'uso casual",
+        "level_2": "Il materiale offre una traspirabilità di base, consentendo una certa circolazione dell'aria",
+        "level_3": "Il materiale offre una buona traspirabilità, garantendo un confortevole ricambio d'aria durante l'attività",
+        "level_4": "Il materiale offre un'eccellente traspirabilità con elevata capacità di gestione dell'umidità",
+        "level_5": "Il materiale offre una traspirabilità superiore, ideale per attività ad alta intensità",
+        "name": "Traspirabilità",
+        "no_info": "Nessuna informazione disponibile sulla traspirabilità"
+      },
+      "elasticity": {
+        "level_1": "Il materiale ha un'elasticità minima, ideale per capi strutturati",
+        "level_2": "Il materiale ha un'elasticità limitata, che offre una libertà di movimento di base",
+        "level_3": "Il materiale offre una buona elasticità, per un'ampia e comoda libertà di movimento",
+        "level_4": "Il materiale offre un'eccellente elasticità con maggiore libertà di movimento",
+        "level_5": "Il materiale offre un'elasticità superiore in 4 direzioni, per la massima libertà di movimento e comfort",
+        "name": "Elasticità",
+        "no_info": "Nessuna informazione disponibile sull'elasticità"
+      },
+      "show_all": "Mostra tutti i vantaggi",
+      "show_less": "Mostra meno vantaggi",
+      "title": "Vantaggi",
+      "warmth": {
+        "level_1": "Il materiale offre un isolamento minimo, ideale per condizioni miti o attività intense",
+        "level_2": "Il materiale offre un isolamento leggero, adatto ad attività con clima fresco",
+        "level_3": "Il materiale offre un isolamento moderato, ideale per l'uso quotidiano con il freddo",
+        "level_4": "Il materiale offre un buon isolamento e ti tiene al caldo in condizioni fredde",
+        "level_5": "Il materiale offre un isolamento superiore, progettato per proteggere dal freddo estremo",
+        "name": "Calore",
+        "no_info": "Nessuna informazione disponibile sul calore"
+      },
+      "windproofness": {
+        "level_1": "Offre una protezione minima contro brezze leggere",
+        "level_2": "Offre una protezione di base contro il vento di tutti i giorni",
+        "level_3": "Offre una buona protezione con vento moderato",
+        "level_4": "Offre una protezione elevata in condizioni ventose grazie a materiali specifici",
+        "level_5": "Offre una protezione superiore contro venti forti grazie a un'avanzata tecnologia antivento",
+        "name": "Antivento",
+        "no_info": "Nessuna informazione disponibile sulla protezione dal vento"
+      }
+    }
+  },
+  "video": {
+    "no_support": "Il tuo browser non supporta il tag video."
+  },
+  "shopify": {
+    "checkout": {
+      "payment": {
+        "offsite_gateway_redirect_hint": "Verrai reindirizzato a una pagina di pagamento sicura per completare l'acquisto.",
+        "offsite_gateway_review_page_redirect_hint": "Dopo aver controllato l'ordine, verrai reindirizzato a una pagina di pagamento sicura per completare l'acquisto."
+      }
     }
   }
 }
