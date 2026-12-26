@@ -8,6 +8,14 @@
   function track(event, data) {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(Object.assign({ event: event, nf_ab: group || ab.preview || '' }, data));
+    trackClarity(event, data);
+  }
+
+  // Labels the Microsoft Clarity session with the groups and marks views and adds of the new blocks
+  function trackClarity(event, data) {
+    if (!group || typeof window.clarity !== 'function') return;
+    if (event === 'nf_ab_exposure') window.clarity('set', `nf_ab_${data.nf_test}`, data.nf_group);
+    else window.clarity('event', `${event}_${data.nf_block}`);
   }
 
   // Counts both groups on pages where a tested block exists, also when it is hidden for group a
