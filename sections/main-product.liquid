@@ -603,6 +603,8 @@
                     {{ block.settings.text | default: block.settings.page.title | escape }}
                   </button>
                 </modal-opener>
+              {%- when 'complete_set' -%}
+                {% render 'nf-complete-set', product: product, block: block, product_form_id: product_form_id %}
               {%- when 'complementary' -%}
                 <product-recommendations
                   class="complementary-products quick-add-hidden{% if block.settings.make_collapsible_row %} is-accordion{% endif %}{% if block.settings.enable_quick_add %} complementary-products-contains-quick-add{% endif %}"
@@ -1182,6 +1184,45 @@
           "default": true,
           "label": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.label",
           "info": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.info"
+        }
+      ]
+    },
+    {
+      "type": "complete_set",
+      "name": "NF · Complete the set",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "nf_countries",
+          "label": "Countries",
+          "default": "SK,BG,SI,HR",
+          "info": "Country codes separated by commas. Visitors from other countries do not see the new blocks."
+        },
+        {
+          "type": "select",
+          "id": "nf_show_to",
+          "label": "Show to",
+          "default": "split",
+          "options": [
+            { "value": "split", "label": "50% of visitors (test)" },
+            { "value": "all", "label": "Everyone" }
+          ]
+        },
+        {
+          "type": "textarea",
+          "id": "pairs",
+          "label": "Pairs of jacket and trousers",
+          "info": "One pair per line: jacket code | jacket handle | trousers code | trousers handle"
+        },
+        {
+          "type": "range",
+          "id": "min_sizes",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "label": "Minimum sizes in stock in one colour",
+          "default": 3
         }
       ]
     },

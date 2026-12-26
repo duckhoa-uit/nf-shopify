@@ -1,0 +1,162 @@
+{%- comment -%}
+  "Complete the set": offers the matching trousers on a jacket page and the matching jacket on a trousers page.
+  Accepts:
+  - product: Product object of the current page
+  - block: Block with the `pairs` setting
+  - product_form_id: Id of the main product form
+
+  `pairs` holds one pair per line: jacket code | jacket handle | trousers code | trousers handle
+  Codes are compared with the metafield custom.catalog_code, because product handles are translated per language.
+{%- endcomment -%}
+{%- liquid
+  assign current_code = product.metafields.custom.catalog_code.value
+  assign partner = nil
+  assign partner_type = ''
+  assign best_color = ''
+  if current_code != blank and block.settings.nf_countries contains localization.country.iso_code
+    assign rows = block.settings.pairs | newline_to_br | strip_newlines | split: '<br />'
+    for row in rows
+      assign cols = row | split: '|'
+      if cols.size < 4
+        continue
+      endif
+      assign jacket_code = cols[0] | strip
+      assign pants_code = cols[2] | strip
+      assign handle = ''
+      if jacket_code == current_code
+        assign handle = cols[3] | strip
+        assign partner_type = 'pants'
+      elsif pants_code == current_code
+        assign handle = cols[1] | strip
+        assign partner_type = 'jacket'
+      endif
+      if handle == ''
+        continue
+      endif
+      assign candidate = all_products[handle]
+      if candidate.id == blank or candidate.available == false or candidate.options.size != 2
+        continue
+      endif
+
+      # Pick the colour to preselect: the colour of this page if it is well stocked, else the best stocked one
+      capture pos
+        render 'get-color-option-position', product: candidate
+      endcapture
+      assign color_index = pos | strip | plus: 0 | minus: 1
+      capture pos
+        render 'get-color-option-position', product: product
+      endcapture
+      assign own_index = pos | strip | plus: 0 | minus: 1
+      assign own_color = product.selected_or_first_available_variant.options[own_index]
+      assign best_count = 0
+      assign own_count = 0
+      assign shown_colors = '|'
+      for value in candidate.options_with_values[color_index].values
+        assign value_name = value | append: ''
+        assign count = 0
+        for v in candidate.variants
+          if v.available and v.options[color_index] == value_name
+            assign count = count | plus: 1
+          endif
+        endfor
+        if count > 0
+          assign shown_colors = shown_colors | append: value_name | append: '|'
+        endif
+        if count > best_count
+          assign best_count = count
+          assign best_color = value_name
+        endif
+        if value_name == own_color
+          assign own_count = count
+        endif
+      endfor
+      if best_count < block.settings.min_sizes
+        continue
+      endif
+      if own_count >= block.settings.min_sizes
+        assign best_color = own_color
+      endif
+      assign partner = candidate
+      break
+    endfor
+  endif
+-%}
+{%- if partner != nil and product.available -%}
+  {%- assign size_index = 1 | minus: color_index -%}
+  {{ 'nf-aov.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'nf-aov.js' | asset_url }}" defer="defer"></script>
+  <nf-complete-set
+    class="nf-set quick-add-hidden"
+    data-main-form="{{ product_form_id }}"
+    data-partner-id="{{ partner.id }}"
+    data-partner-type="{{ partner_type }}"
+    data-color="{{ best_color | escape }}"
+    {% if block.settings.nf_show_to != 'all' %}data-nf-split="set"{% endif %}
+    data-nf-aov-view="complete_set"
+    {{ block.shopify_attributes }}
+  >
+    <h2 class="nf-set__heading">{{ 'cart.aov.set_heading' | t }}</h2>
+    <div class="nf-set__partner">
+      <a class="nf-set__media" href="{{ partner.url }}" tabindex="-1" aria-hidden="true">
+        {%- capture main_image -%}{% render 'get-variant-color-image', product: partner, color_value: best_color, width: 240, height: 240, crop: 'center', image_type: 'M' %}{%- endcapture -%}
+        <img src="{{ main_image | strip }}" alt="" width="104" height="104" loading="lazy" data-set-image>
+      </a>
+      <div class="nf-set__info">
+        <a class="nf-set__title" href="{{ partner.url }}">{{ partner.title | escape }}</a>
+        {% render 'automatic-discount-preview', product: partner, variant: partner.selected_or_first_available_variant, presentation: 'card' %}
+      </div>
+    </div>
+
+    <fieldset class="nf-set__group">
+      <legend class="nf-set__legend">{{ 'cart.aov.color' | t }}: <span data-set-color-name>{{ best_color | escape }}</span></legend>
+      <div class="nf-set__options">
+        {%- for value in partner.options_with_values[color_index].values -%}
+          {%- assign value_name = value | append: '' -%}
+          {%- assign key = value_name | prepend: '|' | append: '|' -%}
+          {%- unless shown_colors contains key -%}{%- continue -%}{%- endunless -%}
+          {%- capture color_image -%}{% render 'get-variant-color-image', product: partner, color_value: value_name, width: 240, height: 240, crop: 'center', image_type: 'M' %}{%- endcapture -%}
+          <label class="nf-set__color">
+            <input
+              type="radio"
+              class="visually-hidden"
+              name="nf-set-color-{{ block.id }}"
+              value="{{ value | escape }}"
+              data-image="{{ color_image | strip }}"
+              {% if value_name == best_color %}checked{% endif %}
+            >
+            <img src="{{ color_image | strip }}" alt="{{ value | escape }}" width="44" height="44" loading="lazy">
+          </label>
+        {%- endfor -%}
+      </div>
+    </fieldset>
+
+    <fieldset class="nf-set__group">
+      <legend class="nf-set__legend">{{ 'cart.aov.size' | t }}</legend>
+      <div class="nf-set__options" data-set-sizes></div>
+      <p class="nf-aov-error" role="alert" hidden data-set-size-error>{{ 'cart.aov.choose_size' | t }}</p>
+    </fieldset>
+
+    <p class="nf-set__own">{{ 'cart.aov.this_item' | t }}: <span data-set-own></span></p>
+    <button type="button" class="nf-set__button" data-set-add="both">{{ 'cart.aov.set_add_both' | t }}</button>
+    <button type="button" class="nf-set__link" data-set-add="partner">
+      {%- if partner_type == 'pants' -%}
+        {{ 'cart.aov.set_add_pants' | t }}
+      {%- else -%}
+        {{ 'cart.aov.set_add_jacket' | t }}
+      {%- endif -%}
+    </button>
+    <p class="nf-aov-error" role="alert" hidden data-nf-error>{{ 'cart.aov.error' | t }}</p>
+
+    <script type="application/json" data-set-variants>
+      [
+        {%- for v in partner.variants -%}
+          {"id":{{ v.id }},"color":{{ v.options[color_index] | json }},"size":{{ v.options[size_index] | json }},"available":{{ v.available }}}
+          {%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    </script>
+    <script type="application/json" data-set-own-variants>
+      { {%- for v in product.variants -%}"{{ v.id }}":{{ v.title | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }
+    </script>
+  </nf-complete-set>
+{%- endif -%}

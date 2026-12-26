@@ -230,6 +230,13 @@
               {% endif %}
             {% endcomment %}
 
+            {{ 'nf-aov.css' | asset_url | stylesheet_tag }}
+            <div hidden data-nf-cart-group="{{ cart.attributes._nf_ab | escape }}" data-nf-cart-count="{{ cart.item_count }}"></div>
+            <script src="{{ 'nf-aov.js' | asset_url }}" defer="defer"></script>
+            {%- if section.settings.fs_enabled and section.settings.nf_countries contains localization.country.iso_code -%}
+              {% render 'nf-free-shipping-bar', section: section %}
+            {%- endif -%}
+
             <div class="cart__items" id="main-cart-items" data-id="{{ section.id }}">
               <div class="js-contents">
                 {%- if cart != empty -%}
@@ -478,6 +485,10 @@
                 {%- endif -%}
               </div>
             </div>
+
+            {%- if section.settings.nf_countries contains localization.country.iso_code -%}
+              {% render 'nf-cart-addons', section: section %}
+            {%- endif -%}
 
             {% if section.settings.show_related_products %}
               <div class="nf-related-products">
@@ -902,6 +913,82 @@
       "id": "free_shipping_threshold",
       "label": "Free shipping threshold (in cents)",
       "default": 9000
+    },
+    {
+      "type": "header",
+      "content": "NF · Free shipping bar"
+    },
+    {
+      "type": "text",
+      "id": "nf_countries",
+      "label": "Countries",
+      "default": "SK,BG,SI,HR",
+      "info": "Country codes separated by commas. Visitors from other countries do not see the new blocks."
+    },
+    {
+      "type": "select",
+      "id": "nf_show_to",
+      "label": "Show to",
+      "default": "split",
+      "options": [
+        { "value": "split", "label": "50% of visitors (test)" },
+        { "value": "all", "label": "Everyone" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "fs_enabled",
+      "label": "Show free shipping bar",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "fs_thresholds",
+      "label": "Free shipping from (country:amount)",
+      "default": "SK:119,BG:129,SI:129,HR:129",
+      "info": "Country codes with amounts, separated by commas. Countries not listed show no bar. Keep in line with Settings > Shipping."
+    },
+    {
+      "type": "text",
+      "id": "fs_currency",
+      "label": "Currency of the amounts",
+      "default": "EUR"
+    },
+    {
+      "type": "text",
+      "id": "fs_free_tag",
+      "label": "Customer tag with free shipping always"
+    },
+    {
+      "type": "text",
+      "id": "fs_reduced_tag",
+      "label": "Customer tag with a lower amount"
+    },
+    {
+      "type": "number",
+      "id": "fs_reduced_threshold",
+      "label": "Lower amount for that tag",
+      "default": 80
+    },
+    {
+      "type": "header",
+      "content": "NF · Accessories in cart"
+    },
+    {
+      "type": "product_list",
+      "id": "addons",
+      "label": "Accessories",
+      "limit": 12,
+      "info": "One-size products work best. The first available variant is added with one click."
+    },
+    {
+      "type": "range",
+      "id": "addons_limit",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "label": "Products shown",
+      "default": 3
     },
     {
       "type": "header",

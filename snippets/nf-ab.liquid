@@ -1,0 +1,68 @@
+{%- comment -%}
+  50/50 split for the AOV tests. Two independent groups: `cart` (free-shipping bar + accessories) and `set` (complete the set).
+  Group a sees the shop as before, group b sees the new block.
+  The group is stored only when the visitor allows analytics; without a stored group the visitor sees the shop as before.
+  Blocks take part only when their "Show to" setting is "split".
+  Preview without joining the test: ?nf_ab=b shows the new blocks, ?nf_ab=a hides them, ?nf_ab=off ends the preview.
+{%- endcomment -%}
+<style>
+  html:not(.nf-ab-cart-b) [data-nf-split='cart'],
+  html:not(.nf-ab-set-b) [data-nf-split='set'] {
+    display: none !important;
+  }
+</style>
+<script>
+  (function () {
+    var key = 'nf_ab_1';
+    var root = document.documentElement;
+    var state = { groups: null, preview: null };
+    window.nfAb = state;
+    function apply(groups) {
+      if (groups.cart === 'b') root.classList.add('nf-ab-cart-b');
+      if (groups.set === 'b') root.classList.add('nf-ab-set-b');
+    }
+    {%- if request.design_mode %}
+      apply({ cart: 'b', set: 'b' });
+      return;
+    {%- endif %}
+    try {
+      var wanted = new URLSearchParams(location.search).get('nf_ab');
+      if (wanted === 'a' || wanted === 'b') sessionStorage.setItem(key, wanted);
+      if (wanted === 'off') sessionStorage.removeItem(key);
+      state.preview = sessionStorage.getItem(key);
+      if (state.preview) {
+        apply({ cart: state.preview, set: state.preview });
+        return;
+      }
+      var saved = JSON.parse(localStorage.getItem(key) || 'null');
+      if (saved && /^[ab]$/.test(saved.cart) && /^[ab]$/.test(saved.set)) {
+        state.groups = saved;
+        apply(saved);
+        return;
+      }
+    } catch (e) {
+      return;
+    }
+
+    // First visit: draw the groups once analytics is allowed. They apply from the next page, so nothing moves on this one.
+    function allowed() {
+      var privacy = window.Shopify && window.Shopify.customerPrivacy;
+      return !!(privacy && privacy.analyticsProcessingAllowed && privacy.analyticsProcessingAllowed());
+    }
+    function draw() {
+      try {
+        if (localStorage.getItem(key) || !allowed()) return;
+        var random = crypto.getRandomValues(new Uint8Array(2));
+        localStorage.setItem(key, JSON.stringify({ cart: random[0] & 1 ? 'b' : 'a', set: random[1] & 1 ? 'b' : 'a' }));
+      } catch (e) {}
+    }
+    document.addEventListener('visitorConsentCollected', draw);
+    window.addEventListener('load', function () {
+      var tries = 0;
+      (function wait() {
+        draw();
+        if (!allowed() && tries++ < 10) setTimeout(wait, 500);
+      })();
+    });
+  })();
+</script>

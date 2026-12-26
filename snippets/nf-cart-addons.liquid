@@ -1,0 +1,85 @@
+{%- comment -%}
+  One-click accessories in the cart. Products come from the section setting `addons`.
+  Skips products that are sold out or already in the cart.
+  Products that close the free-shipping gap are listed first.
+  Accepts:
+  - section: Section object
+{%- endcomment -%}
+{%- liquid
+  assign cart_ids = cart.items | map: 'product_id' | join: ',' | prepend: ',' | append: ','
+  assign limit = section.settings.addons_limit | default: 3
+
+  assign fs_gap = 0
+  assign fs_rows = section.settings.fs_thresholds | replace: ' ', '' | split: ','
+  for row in fs_rows
+    assign parts = row | split: ':'
+    if parts[0] == localization.country.iso_code
+      assign fs_gap = parts[1] | times: 100 | minus: cart.total_price
+      break
+    endif
+  endfor
+
+  assign first_ids = ','
+  assign other_ids = ','
+  for p in section.settings.addons
+    assign key = p.id | prepend: ',' | append: ','
+    unless p.available
+      continue
+    endunless
+    if cart_ids contains key
+      continue
+    endif
+    if fs_gap > 0 and p.price >= fs_gap
+      assign first_ids = first_ids | append: p.id | append: ','
+    else
+      assign other_ids = other_ids | append: p.id | append: ','
+    endif
+  endfor
+  assign ordered = first_ids | append: other_ids | replace: ',,', ',' | split: ','
+  assign shown = 0
+-%}
+{%- capture addon_rows -%}
+  {%- for id in ordered -%}
+    {%- if id == blank -%}{%- continue -%}{%- endif -%}
+    {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+    {%- assign wanted = id | plus: 0 -%}
+    {%- for p in section.settings.addons -%}
+      {%- if p.id == wanted -%}
+        {%- assign v = p.selected_or_first_available_variant -%}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- assign image = v.featured_image | default: p.featured_image -%}
+        <li class="nf-addon">
+          <a class="nf-addon__media" href="{{ v.url }}" tabindex="-1" aria-hidden="true">
+            {%- if image -%}
+              <img src="{{ image | image_url: width: 160 }}" alt="" width="72" height="72" loading="lazy">
+            {%- endif -%}
+          </a>
+          <div class="nf-addon__info">
+            <a class="nf-addon__title" href="{{ v.url }}">{{ p.title | escape }}</a>
+            {% render 'automatic-discount-preview', product: p, variant: v, presentation: 'card' %}
+          </div>
+          <button
+            type="button"
+            class="nf-addon__button"
+            data-nf-addon
+            data-variant-id="{{ v.id }}"
+            data-product-id="{{ p.id }}"
+            aria-label="{{ 'cart.aov.add' | t }}: {{ p.title | escape }}"
+          >
+            {{- 'cart.aov.add' | t -}}
+          </button>
+        </li>
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+  <div class="nf-addons" {% if section.settings.nf_show_to != 'all' %}data-nf-split="cart"{% endif %} data-nf-aov-view="cart_addons">
+    <h2 class="nf-addons__heading">{{ 'cart.aov.addons_heading' | t }}</h2>
+    <ul class="nf-addons__list" role="list">
+      {{- addon_rows -}}
+    </ul>
+    <p class="nf-aov-error" role="alert" hidden data-nf-error>{{ 'cart.aov.error' | t }}</p>
+  </div>
+{%- endif -%}

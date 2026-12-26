@@ -1,0 +1,56 @@
+{%- comment -%}
+  Free-shipping progress bar for the cart page.
+  Hidden when the visitor's country has no price-based free shipping.
+  Accepts:
+  - section: Section object with the fs_* settings
+{%- endcomment -%}
+{%- liquid
+  assign fs_threshold = 0
+  assign fs_member = false
+  assign fs_country = localization.country.iso_code
+  assign fs_rows = section.settings.fs_thresholds | replace: ' ', '' | split: ','
+  for row in fs_rows
+    assign parts = row | split: ':'
+    if parts[0] == fs_country
+      assign fs_threshold = parts[1] | times: 100
+      break
+    endif
+  endfor
+
+  if fs_threshold > 0 and customer
+    if section.settings.fs_free_tag != blank and customer.tags contains section.settings.fs_free_tag
+      assign fs_member = true
+    elsif section.settings.fs_reduced_tag != blank and customer.tags contains section.settings.fs_reduced_tag
+      assign fs_reduced = section.settings.fs_reduced_threshold | times: 100
+      if fs_reduced > 0 and fs_reduced < fs_threshold
+        assign fs_threshold = fs_reduced
+      endif
+    endif
+  endif
+
+  assign fs_gap = fs_threshold | minus: cart.total_price
+  assign fs_percent = 100
+  if fs_gap > 0 and fs_member == false
+    assign fs_percent = cart.total_price | times: 100 | divided_by: fs_threshold
+  endif
+-%}
+{%- if fs_threshold > 0 and cart.currency.iso_code == section.settings.fs_currency -%}
+  <div
+    class="nf-fs{% if fs_percent >= 100 %} nf-fs--done{% endif %}"
+    {% if section.settings.nf_show_to != 'all' %}data-nf-split="cart"{% endif %}
+    data-nf-aov-view="free_shipping_bar"
+    data-nf-aov-state="{% if fs_percent >= 100 %}reached{% else %}below{% endif %}"
+  >
+    <p class="nf-fs__text">
+      {%- if fs_member -%}
+        {{ 'cart.aov.fs_member' | t }}
+      {%- elsif fs_gap > 0 -%}
+        {%- assign fs_amount = fs_gap | money -%}
+        {{ 'cart.aov.fs_left_html' | t: amount: fs_amount }}
+      {%- else -%}
+        {{ 'cart.aov.fs_done' | t }}
+      {%- endif -%}
+    </p>
+    <div class="nf-fs__track" aria-hidden="true"><span style="width: {{ fs_percent }}%"></span></div>
+  </div>
+{%- endif -%}
