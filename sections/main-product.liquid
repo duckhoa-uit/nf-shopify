@@ -605,6 +605,8 @@
                 </modal-opener>
               {%- when 'complete_set' -%}
                 {% render 'nf-complete-set', product: product, block: block, product_form_id: product_form_id %}
+              {%- when 'pdp_accessories' -%}
+                {% render 'nf-pdp-accessories', product: product, block: block, product_form_id: product_form_id %}
               {%- when 'complementary' -%}
                 <product-recommendations
                   class="complementary-products quick-add-hidden{% if block.settings.make_collapsible_row %} is-accordion{% endif %}{% if block.settings.enable_quick_add %} complementary-products-contains-quick-add{% endif %}"
@@ -1223,6 +1225,43 @@
           "step": 1,
           "label": "Minimum sizes in stock in one colour",
           "default": 3
+        }
+      ]
+    },
+    {
+      "type": "pdp_accessories",
+      "name": "NF · Accessories",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "nf_countries",
+          "label": "Countries",
+          "default": "SK,BG,SI,HR",
+          "info": "Country codes separated by commas. Visitors from other countries do not see the block."
+        },
+        {
+          "type": "select",
+          "id": "nf_show_to",
+          "label": "Show to",
+          "default": "preview",
+          "options": [
+            { "value": "preview", "label": "Nobody (preview with ?nf_acc=b)" },
+            { "value": "split", "label": "50% of visitors (test)" },
+            { "value": "all", "label": "Everyone" }
+          ]
+        },
+        {
+          "type": "textarea",
+          "id": "rules",
+          "label": "Suggestions",
+          "info": "One per line, best first: page codes | slot | conditions | page colours | accessory handle | accessory colour code. Example: BU-*SNW,NO-*SNW|gloves|gender:men|*|handle|269"
+        },
+        {
+          "type": "textarea",
+          "id": "families",
+          "label": "Colour families",
+          "info": "One per line: name=colour codes separated by commas. The names can be used as page colours in the suggestions."
         }
       ]
     },

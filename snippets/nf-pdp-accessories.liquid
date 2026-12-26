@@ -1,0 +1,254 @@
+{%- comment -%}
+  Accessories that go with this product: gloves, hat, neck warmer, laundry perfume.
+  Accepts:
+  - product: Product object of the current page
+  - block: Block with the `rules` and `families` settings
+  - product_form_id: Id of the main product form
+
+  `rules` holds one suggestion per line, best first within a slot:
+  page codes | slot | conditions | page colours | accessory handle | accessory colour code
+  - page codes: start*part of custom.catalog_code, several separated by commas, for example BU-*SNW,NO-*SNW
+  - conditions: product tags that must all be there, ! means must not be there, country:SK is the visitor's country, * = none.
+    Example: season:winter,!season:summer,country:SK
+  - page colours: a family from `families`, or colour codes (the middle part of the SKU), or * = any colour
+  One row is shown per slot. A product is skipped until it is published, priced, in stock and has a photo of that colour.
+  Preview: ?nf_acc=b shows the block, ?nf_acc=a hides it, ?nf_acc=off ends the preview.
+{%- endcomment -%}
+{%- liquid
+  assign page_code = product.metafields.custom.catalog_code.value | default: ''
+  assign page_variant = product.selected_or_first_available_variant
+  assign page_color = page_variant.sku | split: '-' | slice: 1, 1 | first
+  assign in_country = false
+  assign country = localization.country.iso_code
+  assign countries = block.settings.nf_countries | replace: ' ', '' | split: ','
+  if countries contains country
+    assign in_country = true
+  endif
+  assign cart_ids = cart.items | map: 'product_id' | join: ',' | prepend: ',' | append: ','
+  assign closed_slots = '|'
+  assign shown_slots = '|'
+  assign families = block.settings.families | newline_to_br | strip_newlines | replace: ' ', '' | split: '<br/>'
+  assign page_colors = ''
+  for v in product.variants
+    assign v_color = v.sku | split: '-' | slice: 1, 1 | first
+    assign v_key = v_color | append: ','
+    unless page_colors contains v_key
+      assign page_colors = page_colors | append: v_key
+    endunless
+  endfor
+  assign page_colors = page_colors | split: ','
+-%}
+{%- capture rows_html -%}
+  {%- if page_code != '' and in_country -%}
+    {%- assign rules = block.settings.rules | newline_to_br | strip_newlines | split: '<br />' -%}
+    {%- for rule in rules -%}
+      {%- liquid
+        assign cols = rule | split: '|'
+        if cols.size < 6
+          continue
+        endif
+
+        assign fits = false
+        assign patterns = cols[0] | replace: ' ', '' | split: ','
+        for pattern in patterns
+          assign where = pattern | split: '*'
+          assign start_length = where[0].size
+          assign page_start = page_code | slice: 0, start_length
+          if page_start == where[0]
+            if where.size < 2 or page_code contains where[1]
+              assign fits = true
+              break
+            endif
+          endif
+        endfor
+        unless fits
+          continue
+        endunless
+
+        assign slot = cols[1] | strip
+        assign slot_key = slot | prepend: '|' | append: '|'
+        if closed_slots contains slot_key
+          continue
+        endif
+
+        assign conditions = cols[2] | replace: ' ', '' | split: ','
+        for condition in conditions
+          if condition == '*'
+            continue
+          endif
+          assign first_letter = condition | slice: 0, 1
+          assign start_word = condition | slice: 0, 8
+          if start_word == 'country:'
+            assign wanted_country = condition | remove_first: 'country:'
+            if wanted_country != country
+              assign fits = false
+            endif
+          elsif first_letter == '!'
+            assign tag = condition | remove_first: '!'
+            if product.tags contains tag
+              assign fits = false
+            endif
+          else
+            unless product.tags contains condition
+              assign fits = false
+            endunless
+          endif
+        endfor
+        unless fits
+          continue
+        endunless
+
+        assign colors = cols[3] | replace: ' ', ''
+        for family in families
+          assign family_parts = family | split: '='
+          if family_parts[0] == colors
+            assign colors = family_parts[1]
+            break
+          endif
+        endfor
+        assign color_key = colors | prepend: ',' | append: ','
+        if colors != '*'
+          assign fits = false
+          for c in page_colors
+            assign c_key = c | prepend: ',' | append: ','
+            if color_key contains c_key
+              assign fits = true
+              break
+            endif
+          endfor
+          unless fits
+            continue
+          endunless
+        endif
+
+        assign handle = cols[4] | strip
+        assign item = all_products[handle]
+        if item.id == blank or item.available == false or item.price == 0 or item.featured_image == blank
+          continue
+        endif
+
+        assign wanted_color = cols[5] | strip
+        assign first_variant = nil
+        assign total_sizes = 0
+        for v in item.variants
+          assign v_color = v.sku | split: '-' | slice: 1, 1 | first
+          if v_color == wanted_color
+            assign total_sizes = total_sizes | plus: 1
+            if v.available and v.price > 0 and first_variant == nil
+              assign first_variant = v
+            endif
+          endif
+        endfor
+        if first_variant == nil
+          continue
+        endif
+        if first_variant.featured_image == blank and total_sizes != item.variants.size
+          continue
+        endif
+
+        if colors == '*'
+          assign closed_slots = closed_slots | append: slot | append: '|'
+        endif
+        assign item_key = item.id | prepend: ',' | append: ','
+        if cart_ids contains item_key
+          assign closed_slots = closed_slots | append: slot | append: '|'
+          continue
+        endif
+
+        assign page_key = page_color | prepend: ',' | append: ','
+        assign is_shown = false
+        unless shown_slots contains slot_key
+          if colors == '*' or color_key contains page_key
+            assign is_shown = true
+            assign shown_slots = shown_slots | append: slot | append: '|'
+          endif
+        endunless
+
+        capture pos
+          render 'get-color-option-position', product: item
+        endcapture
+        assign color_index = pos | strip | plus: 0 | minus: 1
+        assign size_index = 1 | minus: color_index
+        assign image = first_variant.featured_image | default: item.featured_image
+        assign sorted = item.variants | sort: 'sku'
+      -%}
+      <li class="nf-acc__row" data-acc-slot="{{ slot | escape }}" data-acc-colors="{{ colors | escape }}" {% unless is_shown %}hidden{% endunless %}>
+        <a class="nf-acc__media" href="{{ first_variant.url }}" tabindex="-1" aria-hidden="true">
+          <img src="{{ image | image_url: width: 176 }}" alt="" width="88" height="88" loading="lazy">
+        </a>
+        <div class="nf-acc__info">
+          <a class="nf-acc__title" href="{{ first_variant.url }}">{{ item.title | escape }}</a>
+          {% render 'automatic-discount-preview', product: item, variant: first_variant, presentation: 'card' %}
+        </div>
+        <div class="nf-acc__buy">
+          {%- if total_sizes > 1 -%}
+            <select class="nf-acc__size" data-acc-size aria-label="{{ 'cart.aov.size' | t }}: {{ item.title | escape }}">
+              <option value="">{{ 'cart.aov.size' | t }}</option>
+              {%- for v in sorted -%}
+                {%- assign v_color = v.sku | split: '-' | slice: 1, 1 | first -%}
+                {%- if v_color == wanted_color and v.available and v.price > 0 -%}
+                  <option value="{{ v.id }}">{{ v.options[size_index] | escape }}</option>
+                {%- endif -%}
+              {%- endfor -%}
+            </select>
+          {%- endif -%}
+          <button
+            type="button"
+            class="nf-acc__button"
+            data-acc-add
+            data-product-id="{{ item.id }}"
+            {% if total_sizes == 1 %}data-variant-id="{{ first_variant.id }}"{% endif %}
+            aria-label="{{ 'cart.aov.add' | t }}: {{ item.title | escape }}"
+          >
+            {{- 'cart.aov.add' | t -}}
+          </button>
+        </div>
+        <p class="nf-acc__error" role="alert" hidden data-acc-size-error>{{ 'cart.aov.choose_size' | t }}</p>
+        <p class="nf-acc__error" role="alert" hidden data-acc-error>{{ 'cart.aov.error' | t }}</p>
+      </li>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign rows_check = rows_html | strip -%}
+{%- if rows_check != '' and product.available -%}
+  {{ 'nf-pdp-accessories.css' | asset_url | stylesheet_tag }}
+  <script>
+    // Group for this test, separate from the cart and set tests. Runs before the block, so nothing moves on the page.
+    (function () {
+      var key = 'nf_ab_acc_1';
+      var mode = {{ block.settings.nf_show_to | default: 'preview' | json }};
+      var state = (window.nfAcc = { mode: mode, group: '', preview: null });
+      try {
+        var wanted = new URLSearchParams(location.search).get('nf_acc');
+        if (wanted === 'a' || wanted === 'b') sessionStorage.setItem(key, wanted);
+        if (wanted === 'off') sessionStorage.removeItem(key);
+        state.preview = sessionStorage.getItem(key);
+        if (!state.preview && mode === 'split') {
+          var saved = localStorage.getItem(key);
+          if (saved === 'a' || saved === 'b') state.group = saved;
+        }
+      } catch (e) {}
+      var show = state.preview ? state.preview === 'b' : mode === 'all' || state.group === 'b';
+      {%- if request.design_mode %}
+      show = true;
+      {%- endif %}
+      if (show) document.documentElement.classList.add('nf-acc-on');
+    })();
+  </script>
+  <script src="{{ 'nf-pdp-accessories.js' | asset_url }}" defer="defer"></script>
+  <nf-pdp-accessories
+    class="nf-acc quick-add-hidden"
+    data-main-form="{{ product_form_id }}"
+    data-cart-count="{{ cart.item_count }}"
+    data-cart-group="{{ cart.attributes._nf_ab_acc | escape }}"
+    {{ block.shopify_attributes }}
+  >
+    <h2 class="nf-acc__heading">{{ 'cart.aov.acc_heading' | t }}</h2>
+    <ul class="nf-acc__list" role="list">
+      {{- rows_html -}}
+    </ul>
+    <script type="application/json" data-acc-page-colors>
+      { {%- for v in product.variants -%}"{{ v.id }}":{{ v.sku | split: '-' | slice: 1, 1 | first | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }
+    </script>
+  </nf-pdp-accessories>
+{%- endif -%}
