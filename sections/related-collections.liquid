@@ -1,0 +1,264 @@
+{%- comment -%}
+  Related categories under the product grid (internal links for SEO).
+  Order of sources:
+  1. Collection metafield custom.related_collections, when filled in the admin.
+  2. The default list below: numeric collection id, then English handles.
+  Empty and hidden collections are skipped.
+{%- endcomment -%}
+{%- liquid
+  assign related = collection.metafields.custom.related_collections.value
+  assign handles = ''
+  if related == blank
+    case collection.id
+      when 669269688652
+        assign handles = 'mens-transitional-jackets,hybrid-jackets,primaloft,mens-ski-clothing,waterproof-clothing,sale-jackets'
+      when 669267165516
+        assign handles = 'womens-transitional-jackets,hybrid-jackets,primaloft,womens-ski-clothing,waterproof-clothing,sale-jackets'
+      when 680983265612
+        assign handles = 'primaloft,mens-winter-trousers,hybrid-jackets,mens-transitional-jackets,mens-ski-clothing,insulated-jackets'
+      when 680983298380
+        assign handles = 'primaloft,womens-winter-trousers,hybrid-jackets,womens-transitional-jackets,womens-ski-clothing,insulated-jackets'
+      when 680901345612
+        assign handles = 'mens-transitional-jackets,hybrid-jackets,waterproof-clothing,mens-hiking-trousers,hiking-jackets'
+      when 680901411148
+        assign handles = 'womens-transitional-jackets,hybrid-jackets,waterproof-clothing,womens-hiking-trousers,hiking-jackets'
+      when 680900657484
+        assign handles = 'mens-transitional-jackets,hybrid-jackets,mens-softshell-trousers,polartec,softshell-jackets'
+      when 680900690252
+        assign handles = 'womens-transitional-jackets,hybrid-jackets,womens-softshell-trousers,polartec,softshell-jackets'
+      when 680982970700
+        assign handles = 'waterproof-clothing,mens-transitional-jackets,mens-softshell-jackets,waterproof-jackets'
+      when 680983003468
+        assign handles = 'waterproof-clothing,womens-waterproof-trousers,womens-transitional-jackets,womens-softshell-jackets,waterproof-jackets'
+      when 690272043340
+        assign handles = 'mens-transitional-jackets,mens-insulated-jackets,primaloft,casual-parka-jackets'
+      when 690272076108
+        assign handles = 'womens-transitional-jackets,womens-insulated-jackets,primaloft,casual-parka-jackets'
+      when 680901083468
+        assign handles = 'mens-ski-clothing,mens-skiing-trousers,mens-winter-trousers,primaloft,ski-jackets'
+      when 680901116236
+        assign handles = 'womens-ski-clothing,womens-skiing-trousers,womens-winter-trousers,primaloft,ski-jackets'
+      when 680900886860
+        assign handles = 'mens-skialp-trousers,hybrid-jackets,polartec,primaloft,mens-merino-layer,ski-touring-jackets'
+      when 680900985164
+        assign handles = 'womens-skialp-trousers,hybrid-jackets,polartec,primaloft,womens-merino-layer,ski-touring-jackets'
+      when 669269590348
+        assign handles = 'primaloft,mens-transitional-jackets,hybrid-jackets,polartec'
+      when 669269229900
+        assign handles = 'primaloft,womens-transitional-jackets,hybrid-jackets,polartec'
+      when 669269655884
+        assign handles = 'mens-winter-trousers,mens-ski-clothing,waterproof-clothing,sale-trousers,mens-softshell-trousers'
+      when 669269328204
+        assign handles = 'womens-winter-trousers,womens-ski-clothing,womens-waterproof-trousers,sale-trousers,womens-softshell-trousers'
+      when 680983920972
+        assign handles = 'mens-winter-trousers,mens-softshell-trousers,mens-hiking-jackets,hiking-trousers'
+      when 680984019276
+        assign handles = 'womens-winter-trousers,womens-waterproof-trousers,womens-softshell-trousers,womens-hiking-jackets,hiking-trousers'
+      when 680900755788
+        assign handles = 'mens-winter-trousers,mens-hiking-trousers,mens-softshell-jackets,softshell-trousers'
+      when 680900854092
+        assign handles = 'womens-winter-trousers,womens-hiking-trousers,womens-softshell-jackets,softshell-trousers'
+      when 680901247308
+        assign handles = 'mens-ski-clothing,mens-winter-trousers,mens-skiing-jackets,ski-trousers'
+      when 680901280076
+        assign handles = 'womens-ski-clothing,womens-winter-trousers,womens-skiing-jackets,ski-trousers'
+      when 680901017932
+        assign handles = 'mens-skialp-jackets,mens-winter-trousers,polartec,ski-touring-trousers'
+      when 680901050700
+        assign handles = 'womens-skialp-jackets,womens-winter-trousers,polartec,ski-touring-trousers'
+      when 669269623116
+        assign handles = 'mens-hiking-trousers,mens-clothing-t-shirts,shorts-skirts'
+      when 669269262668
+        assign handles = 'womens-skirts,womens-hiking-trousers,womens-clothing-t-shirts,shorts-skirts'
+      when 681200255308
+        assign handles = 'womens-shorts,leggings,womens-clothing-dress,shorts-skirts'
+      when 685446529356
+        assign handles = 'womens-winter-trousers,womens-merino-layer,womens-skirts,womens-hiking-trousers'
+      when 681198256460
+        assign handles = 'polartec,mens-merino-layer,mens-transitional-jackets,hybrid-jackets,fleece-midlayer'
+      when 681200582988
+        assign handles = 'polartec,womens-merino-layer,womens-transitional-jackets,hybrid-jackets,fleece-midlayer'
+      when 669269524812
+        assign handles = 'polartec,mens-merino-layer,mens-clothing-vests,fleece-midlayer,hoodies-sweatpants'
+      when 669269164364
+        assign handles = 'polartec,womens-merino-layer,womens-clothing-vests,fleece-midlayer,hoodies-sweatpants'
+      when 669267132748
+        assign handles = 'mens-merino-layer,mens-long-sleeved-tops,mens-clothing-shorts,t-shirts'
+      when 669269295436
+        assign handles = 'womens-merino-layer,womens-long-sleeved-tops,womens-shorts,t-shirts'
+      when 681223913804
+        assign handles = 'merino-layer,mens-long-sleeved-tops,mens-fleece-midlayer,polartec'
+      when 681223979340
+        assign handles = 'merino-layer,womens-long-sleeved-tops,womens-fleece-midlayer,polartec'
+      when 690275352908
+        assign handles = 'mens-merino-layer,mens-clothing-t-shirts,mens-clothing-shirts,long-sleeved-tops'
+      when 690275451212
+        assign handles = 'womens-merino-layer,womens-clothing-t-shirts,womens-fleece-midlayer,long-sleeved-tops'
+      when 669269360972
+        assign handles = 'mens-clothing-fleece-sweatshirts,mens-clothing-t-shirts,activity-free-time,hoodies-sweatpants'
+      when 669267198284
+        assign handles = 'womens-clothing-fleece-sweatshirts,leggings,activity-free-time,hoodies-sweatpants'
+      when 669269557580
+        assign handles = 'mens-long-sleeved-tops,mens-clothing-t-shirts,shirts'
+      when 669266116940
+        assign handles = 'mens-ski-clothing,mens-winter-trousers,mens-transitional-jackets,mens-merino-layer,waterproof-clothing,polartec'
+      when 669266149708
+        assign handles = 'womens-ski-clothing,womens-winter-trousers,womens-transitional-jackets,womens-merino-layer,waterproof-clothing,polartec'
+      when 669266051404
+        assign handles = 'insulated-jackets,fleece-midlayer,t-shirts,merino-layer,waterproof-clothing,shorts-skirts,primaloft,polartec'
+      when 682789339468
+        assign handles = 'womens-ski-clothing,mens-ski-clothing,ski-jackets,ski-trousers,insulated-jackets,primaloft'
+      when 682836427084
+        assign handles = 'ski-touring-jackets,ski-touring-trousers,hybrid-jackets,polartec,merino-layer,primaloft'
+      when 682836296012
+        assign handles = 'hiking-jackets,hiking-trousers,waterproof-clothing,softshell-jackets,softshell-trousers,merino-layer,t-shirts,shorts-skirts'
+      when 683021074764
+        assign handles = 'casual-parka-jackets,hoodies-sweatpants,shirts,t-shirts,shorts-skirts,long-sleeved-tops'
+      when 686978826572
+        assign handles = 'insulated-jackets,hybrid-jackets,fleece-midlayer,hiking-trousers'
+      when 681205072204
+        assign handles = 'insulated-jackets,hiking-trousers,fleece-midlayer,softshell-jackets,ski-jackets'
+      when 680900297036
+        assign handles = 'mens-ski-clothing,mens-winter-trousers,mens-transitional-jackets,mens-merino-layer'
+      when 680900329804
+        assign handles = 'womens-ski-clothing,womens-winter-trousers,womens-transitional-jackets,womens-merino-layer'
+      when 682591846732
+        assign handles = 'ski-touring-jackets,ski-touring-trousers,polartec,primaloft,merino-layer'
+      when 669266706764
+        assign handles = 'equipment-headband,balaclavas,neck-gaiters-scarves,equipment-gloves'
+      when 681204744524
+        assign handles = 'equipment-headband,equipment-headwear,neck-gaiters-scarves,merino-layer'
+      when 681204810060
+        assign handles = 'equipment-headband,equipment-headwear,balaclavas,merino-layer'
+      when 669266805068
+        assign handles = 'equipment-headwear,neck-gaiters-scarves,mens-ski-clothing,womens-ski-clothing'
+      when 681207988556
+        assign handles = 'equipment-headband,equipment-headwear,equipment-gloves,equipment-backpacks'
+      when 685249659212
+        assign handles = 'sale-jackets,sale-trousers,sale-fleece,sale-winter-jackets,sale-footwear'
+      when 691283591500
+        assign handles = 'sale-jackets,sale-trousers,sale-fleece,sale-winter-jackets'
+      when 691283689804
+        assign handles = 'sale-jackets,sale-trousers,sale-fleece,sale-winter-jackets'
+      when 706201420108
+        assign handles = 'sale-jackets,sale-ski-jackets,sale-fleece'
+      when 706201452876
+        assign handles = 'sale-jackets,sale-ski-trousers,sale-winter-jackets'
+      when 706201485644
+        assign handles = 'sale-trousers,sale-ski-jackets,sale-softshell-trousers'
+      when 706201813324
+        assign handles = 'sale-trousers,sale-hiking,sale-jackets'
+      when 690271715660
+        assign handles = 'mens-hiking-jackets,womens-hiking-jackets,waterproof-jackets,softshell-jackets,hiking-trousers'
+      when 690271813964
+        assign handles = 'mens-waterproof-jackets,womens-waterproof-jackets,waterproof-clothing,softshell-jackets'
+      when 690271846732
+        assign handles = 'mens-softshell-jackets,womens-softshell-jackets,softshell-trousers,waterproof-jackets,hybrid-jackets'
+      when 690271912268
+        assign handles = 'mens-insulated-jackets,womens-insulated-jackets,primaloft,casual-parka-jackets,ski-jackets'
+      when 690272207180
+        assign handles = 'mens-casual-parka-jackets,womens-casual-parka-jackets,insulated-jackets'
+      when 690272272716
+        assign handles = 'mens-hiking-trousers,womens-hiking-trousers,softshell-trousers,shorts-skirts,hiking-jackets'
+      when 690272338252
+        assign handles = 'mens-softshell-trousers,womens-softshell-trousers,hiking-trousers,softshell-jackets'
+      when 690272600396
+        assign handles = 'mens-clothing-shorts,womens-shorts,womens-skirts,t-shirts,hiking-trousers'
+      when 690272633164
+        assign handles = 'mens-clothing-t-shirts,womens-clothing-t-shirts,long-sleeved-tops,merino-layer,shirts'
+      when 690272764236
+        assign handles = 'mens-clothing-shirts,long-sleeved-tops,t-shirts'
+      when 690273091916
+        assign handles = 'merino-layer,womens-merino-layer,mens-long-sleeved-tops,mens-fleece-midlayer'
+      when 690273124684
+        assign handles = 'merino-layer,mens-merino-layer,womens-long-sleeved-tops,womens-fleece-midlayer'
+      when 690273222988
+        assign handles = 'mens-merino-layer,womens-merino-layer,long-sleeved-tops,fleece-midlayer,polartec'
+      when 690273354060
+        assign handles = 'mens-fleece-midlayer,womens-fleece-midlayer,polartec,merino-layer,hoodies-sweatpants'
+      when 690273386828
+        assign handles = 'mens-clothing-hoodies-and-sweatpants,womens-clothing-hoodies-and-sweatpants,fleece-midlayer,t-shirts'
+      when 690273550668
+        assign handles = 'mens-skiing-jackets,womens-skiing-jackets,ski-trousers,insulated-jackets,ski-touring-jackets'
+      when 690273616204
+        assign handles = 'mens-skiing-trousers,womens-skiing-trousers,ski-jackets,ski-touring-trousers'
+      when 690273780044
+        assign handles = 'mens-skialp-jackets,womens-skialp-jackets,ski-touring-trousers,hybrid-jackets,polartec'
+      when 690273878348
+        assign handles = 'mens-skialp-trousers,womens-skialp-trousers,ski-touring-jackets,polartec'
+      when 690275582284
+        assign handles = 'mens-long-sleeved-tops,womens-long-sleeved-tops,merino-layer,t-shirts,shirts'
+      when 706987491660
+        assign handles = 'womens-skiing-jackets,womens-skiing-trousers,womens-merino-layer,mens-ski-clothing,equipment-gloves'
+      when 706987524428
+        assign handles = 'mens-skiing-jackets,mens-skiing-trousers,mens-merino-layer,womens-ski-clothing,equipment-gloves'
+      when 706987557196
+        assign handles = 'mens-waterproof-jackets,womens-waterproof-jackets,womens-waterproof-trousers,equipment-shoes'
+      when 681206677836
+        assign handles = 'waterproof-clothing,womens-waterproof-jackets,womens-hiking-trousers,womens-skiing-trousers'
+      when 706987589964
+        assign handles = 'mens-skiing-trousers,mens-softshell-trousers,mens-insulated-jackets,womens-winter-trousers'
+      when 706987622732
+        assign handles = 'womens-skiing-trousers,womens-softshell-trousers,womens-insulated-jackets,mens-winter-trousers'
+      when 706987655500
+        assign handles = 'primaloft,mens-fleece-midlayer,womens-fleece-midlayer,hybrid-jackets,ski-touring-jackets'
+      when 706987721036
+        assign handles = 'polartec,mens-insulated-jackets,womens-insulated-jackets,hybrid-jackets,insulated-jackets'
+      when 706987688268
+        assign handles = 'mens-transitional-jackets,womens-transitional-jackets,primaloft,polartec,ski-touring-jackets'
+      when 706987819340
+        assign handles = 'mens-softshell-jackets,mens-hiking-jackets,hybrid-jackets,womens-transitional-jackets,mens-waterproof-jackets'
+      when 706987852108
+        assign handles = 'womens-softshell-jackets,womens-hiking-jackets,hybrid-jackets,mens-transitional-jackets,womens-waterproof-jackets'
+      when 669266739532
+        assign handles = 'equipment-headwear,balaclavas,neck-gaiters-scarves,equipment-gloves'
+      when 706201256268
+        assign handles = 'sale-winter-jackets,sale-ski-jackets,sale-trousers,sale-fleece'
+      when 706201289036
+        assign handles = 'sale-ski-trousers,sale-softshell-trousers,sale-jackets'
+    endcase
+    assign handles = handles | split: ','
+  endif
+-%}
+{%- capture items -%}
+  {%- if related != blank -%}
+    {%- for item in related limit: 8 -%}
+      {%- if item.products_count > 0 and item.id != collection.id and item.metafields.seo.hidden != 1 -%}
+        <li><a class="related-collections__link" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- for handle in handles limit: 8 -%}
+      {%- assign item = collections[handle] -%}
+      {%- if item.products_count > 0 and item.id != collection.id and item.metafields.seo.hidden != 1 -%}
+        <li><a class="related-collections__link" href="{{ item.url }}">{{ item.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if items != blank -%}
+  {%- style -%}
+    .related-collections { padding-top: 8px; padding-bottom: 40px; }
+    .related-collections__heading { margin: 0 0 16px; font-size: 20px; line-height: 1.3; font-weight: 700; color: #0f0f0f; }
+    .related-collections__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .related-collections__link { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1px solid #c9ced2; border-radius: 4px; font-size: 14px; line-height: 1.3; color: #0f0f0f; text-decoration: none; }
+    .related-collections__link:hover { border-color: #0f0f0f; }
+    .related-collections__link:focus-visible { outline: 2px solid #0f0f0f; outline-offset: 2px; }
+    @media screen and (min-width: 750px) {
+      .related-collections { padding-bottom: 56px; }
+      .related-collections__heading { font-size: 24px; }
+    }
+  {%- endstyle -%}
+  <nav class="related-collections page-width" aria-labelledby="RelatedCollections-{{ section.id }}">
+    <h2 id="RelatedCollections-{{ section.id }}" class="related-collections__heading">{{ 'general.related_collections' | t }}</h2>
+    <ul class="related-collections__list" role="list">{{ items }}</ul>
+  </nav>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Related collections",
+  "class": "section",
+  "settings": []
+}
+{% endschema %}
