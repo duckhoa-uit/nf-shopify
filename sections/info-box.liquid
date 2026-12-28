@@ -50,18 +50,6 @@
   endif
 
   assign info_box_button_url = section.settings.button_url
-  case request.locale.iso_code
-    when 'bg'
-      assign info_box_button_url = 'https://northfinder.bg/pages/black-friday'
-    when 'de'
-      assign info_box_button_url = 'https://shop.northfinder.com/de/pages/black-friday'
-    when 'hr'
-      assign info_box_button_url = 'https://shop.northfinder.com/hr/pages/black-friday'
-    when 'sk'
-      assign info_box_button_url = 'https://northfinder.sk/pages/black-friday'
-    when 'sl'
-      assign info_box_button_url = 'https://shop.northfinder.com/sl/pages/black-friday'
-  endcase
 -%}
 
 <style>
