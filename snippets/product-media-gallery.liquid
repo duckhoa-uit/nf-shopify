@@ -627,6 +627,19 @@
   # Variables removed as they were unused in the template
 -%}
 
+{%- comment -%}
+  Main photo speed. Without padding-bottom the first photo has zero height until the gallery JavaScript has run.
+  nf_photo_speed: off = as before, on = photo visible at once, split = on every second day (shop time) to compare days.
+{%- endcomment -%}
+{%- liquid
+  assign nf_photo_fast = false
+  assign nf_day_parity = "now" | date: "%Y-%m-%d" | date: "%s" | plus: 0 | divided_by: 86400 | modulo: 2
+  if section.settings.nf_photo_speed == "on"
+    assign nf_photo_fast = true
+  elsif section.settings.nf_photo_speed == "split" and nf_day_parity == 0
+    assign nf_photo_fast = true
+  endif
+-%}
 <media-gallery
   id="MediaGallery-{{ section.id }}"
   role="region"
@@ -635,6 +648,8 @@
   data-active-color="{{ active_color_data_attr }}"
   data-section-id="{{ section.id }}"
   data-initial-media-id="{{ initial_media_id }}"
+  data-nf-photo="{% if nf_photo_fast %}fast{% else %}before{% endif %}"
+  data-nf-day="{{ nf_day_parity }}"
   class="relative"
 >
   <div id="GalleryStatus-{{ section.id }}" class="visually-hidden" role="status"></div>
@@ -666,7 +681,7 @@
         >
           <div
             class="product__media media relative h-0 w-full"
-            style="--ratio: {{ initial_media_ratio }}; --preview-ratio: {{ initial_media_ratio }}; aspect-ratio: {{ initial_media_ratio }};"
+            style="--ratio: {{ initial_media_ratio }}; --preview-ratio: {{ initial_media_ratio }}; aspect-ratio: {{ initial_media_ratio }};{% if nf_photo_fast %} padding-bottom: {{ 100.0 | divided_by: initial_media_ratio }}%;{% endif %}"
           >
             <div class="absolute inset-0 h-full w-full">
               <img
@@ -721,7 +736,7 @@
       >
         <div
           class="product__media media relative h-0 w-full"
-          style="--ratio: {{ initial_media_ratio }}; --preview-ratio: {{ initial_media_ratio }}; aspect-ratio: {{ initial_media_ratio }};"
+          style="--ratio: {{ initial_media_ratio }}; --preview-ratio: {{ initial_media_ratio }}; aspect-ratio: {{ initial_media_ratio }};{% if nf_photo_fast %} padding-bottom: {{ 100.0 | divided_by: initial_media_ratio }}%;{% endif %}"
         >
           <div class="absolute inset-0 h-full w-full">
             <img
