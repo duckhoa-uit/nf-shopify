@@ -34,17 +34,17 @@
 {% endschema %}
 
 {%- liquid
-  assign info_box_title = section.settings.title
+  assign info_box_title = 'sections.info_box.title' | t
   if info_box_title == blank
     assign info_box_title = 'sections.info_box.title' | t
   endif
 
-  assign info_box_subtitle = section.settings.subtitle
+  assign info_box_subtitle = 'sections.info_box.subtitle' | t
   if info_box_subtitle == blank
     assign info_box_subtitle = 'sections.info_box.subtitle' | t
   endif
 
-  assign info_box_button_text = section.settings.button_text
+  assign info_box_button_text = 'sections.info_box.button_text' | t
   if info_box_button_text == blank
     assign info_box_button_text = 'sections.info_box.button_text' | t
   endif
