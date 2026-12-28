@@ -2,7 +2,7 @@
  EComposer (https://ecomposer.io)
  You SHOULD NOT modify source code in this page because
  It is automatically generated from EComposer
- At 2026-12-07 08:04:24
+ At 2026-12-28 18:04:28
  {% endcomment %} 
  
  {% assign ecom_root_url = routes.root_url %}
@@ -15,12 +15,13 @@
 {{ content_for_header }}
 {% render 'ecom_header', ECOM_THEME: true %}{% endif %}
 {{'ecom-6afabf44a8605c558b09a4d3.css' | asset_url | stylesheet_tag }}
+<script src="{{'ecom-6afabf44a8605c558b09a4d3.js' | asset_url }}" defer="defer"></script>
 <script type="text/javascript" class="ecom-page-info">
  window.EComposer = window.EComposer || {};
  window.EComposer.TEMPLATE_ID="6afabf44a8605c558b09a4d3";
  window.EComposer.PAGE = {"title":"homepage-3.2","type":"home","slug":"ecom-homepage-32","plan_id":4,"template_id":"6afabf44a8605c558b09a4d3"};
  </script>
-<div class="ecom-builder" id="ecom-homepage-32"><div class="ecom-sections" data-section-id="{{section.id}}"><section class="ec-flex-wp ecom-row ecom-core ecom-section ecom-0kyhpinv8t4a"><div class="ecom-inner"><div class="ecom-block ecom-core core__block ecom-width-desktop ecom-width-mb elmspace ecom-36ky5swl4g6"><div data-v-cdc7f2ab="" class="ecom__element ecom-element element__code exporting" section_id="ecom-0kyhpinv8t4a" deep="2"><!DOCTYPE html>
+<div class="ecom-builder ecom-layout-6afabf44a8605c558b09a4d3" id="ecom-homepage-32"><div class="ecom-sections" data-section-id="{{section.id}}"><section class="ec-flex-wp ecom-row ecom-core ecom-section ecom-0kyhpinv8t4a"><div class="ecom-inner"><div class="ecom-block ecom-core core__block ecom-width-desktop ecom-width-mb elmspace ecom-36ky5swl4g6"><div data-v-cdc7f2ab="" class="ecom__element ecom-element element__code exporting" section_id="ecom-0kyhpinv8t4a" deep="2"><!DOCTYPE html>
 <html lang="sk">
 <head>
 <meta charset="UTF-8">
@@ -47,14 +48,14 @@ html,body{margin:0;padding:0}
 #nfhp ._s0-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.25);flex-shrink:0}
 </style>
 <div class="_s0">
- <a href="https://shop.northfinder.com/collections/black-friday" class="_s0-inner">
- <span class="_s0-label">Black Friday is here</span>
+ <a href="https://shop.northfinder.com/collections/sale" class="_s0-inner">
+ <span class="_s0-label">New Year sale is on</span>
  <span class="_s0-dot"></span>
  <span class="_s0-link">Shop the deals →</span>
  </a>
 </div>
 </div>
-<script>(function(){var l=(window.Shopify&&Shopify.locale)?Shopify.locale:(document.documentElement.lang||'en');l=(l||'en').slice(0,2).toLowerCase();var T={sk:['Black Friday je tu','Pozri zľavy →'],de:['Black Friday ist da','Zu den Angeboten →'],hr:['Black Friday je stigao','Pogledaj ponude →'],sl:['Black Friday je tu','Oglej si ponudbe →'],bg:['Black Friday е тук','Виж отстъпките →']};var t=T[l];if(!t)return;var lab=document.querySelector('._s0-label');var lnk=document.querySelector('._s0-link');if(lab)lab.textContent=t[0];if(lnk)lnk.textContent=t[1];})();</script>
+<script>(function(){var l=(window.Shopify&&Shopify.locale)?Shopify.locale:(document.documentElement.lang||'en');l=(l||'en').slice(0,2).toLowerCase();var T={sk:['Novoročný výpredaj je tu','Pozri zľavy →'],de:['Der Neujahrs-Sale ist da','Zu den Angeboten →'],hr:['Novogodišnja rasprodaja je tu','Pogledaj ponude →'],sl:['Novoletna razprodaja je tu','Oglej si ponudbe →'],bg:['Новогодишната разпродажба е тук','Виж отстъпките →']};var t=T[l];if(!t)return;var lab=document.querySelector('._s0-label');var lnk=document.querySelector('._s0-link');if(lab)lab.textContent=t[0];if(lnk)lnk.textContent=t[1];})();</script>
 </body>
 </html></div></div> </div><div class="ecom-section__overlay"><div class="ecom-overlay"></div></div></section> <section class="ec-flex-wp ecom-row ecom-core ecom-section ecom-ygknmgsap8"><div class="ecom-inner"><div class="ecom-block ecom-core core__block ecom-width-desktop ecom-width-mb elmspace ecom-8hcfr0ox5im"><div data-v-cdc7f2ab="" class="ecom__element ecom-element element__code exporting" section_id="ecom-ygknmgsap8" deep="2"><!DOCTYPE html>
 <html lang="sk">
@@ -109,13 +110,13 @@ html,body{margin:0;padding:0}
 <script>
 (function(){
  var PC='https://cdn.shopify.com/videos/c/o/v/105916ce5a7c434486a5129488288ed8.mp4';
- var MOB='https://cdn.shopify.com/videos/c/o/v/37bcf881b7b24f63a41ee47fe422b2f1.mp4';var MOBPOSTER='https://cdn.shopify.com/s/files/1/1009/2838/9452/files/northfinder-hero-mobile-poster.jpg?v=1797452388';/* UX audit 16.12.2026 p.6: old MOB was 1c8b46d0b6f747a6a1934bd4785088dc.mp4 = 19.89MB, kept in Files */
+ var MOB='https://cdn.shopify.com/videos/c/o/v/1c8b46d0b6f747a6a1934bd4785088dc.mp4';
  var v=document.getElementById('_s1-vid');
  if(!v)return;
  v.setAttribute('playsinline','');
  v.setAttribute('muted','');
  v.muted=true;
- var isMob=window.innerWidth<768;if(isMob)v.poster=MOBPOSTER;v.src=isMob?MOB:PC;
+ v.src=window.innerWidth>=768?PC:MOB;
  function tryPlay(){v.muted=true;v.play().catch(function(){});}
  v.addEventListener('canplay',tryPlay,{once:true});
  v.load();
