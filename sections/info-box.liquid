@@ -49,7 +49,8 @@
     assign info_box_button_text = 'sections.info_box.button_text' | t
   endif
 
-  assign info_box_button_url = routes.collections_url | append: '/sale'
+  assign nf_root = routes.root_url | remove_last: '/'
+  assign info_box_button_url = nf_root | append: '/collections/sale'
 -%}
 
 <style>
