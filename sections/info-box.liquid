@@ -51,7 +51,7 @@
 
   assign info_box_button_url = section.settings.button_url
   if info_box_button_url == blank
-    assign info_box_button_url = collections['sale'].url
+    assign info_box_button_url = routes.collections_url | append: '/sale'
   endif
 -%}
 

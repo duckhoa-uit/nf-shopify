@@ -125,13 +125,6 @@
               "name": {{ shop.name | json }}
             }
           },
-          {%- if product.metafields.reviews.rating.value != blank -%}
-            "aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "{{ product.metafields.reviews.rating.value }}",
-              "reviewCount": "{{ product.metafields.reviews.rating_count.value | default: 1 }}"
-            },
-          {%- endif -%}
           "category": {{ product.type | json }}
         }
       {%- elsif request.page_type == 'article' -%}
