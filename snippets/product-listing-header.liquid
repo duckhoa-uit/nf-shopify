@@ -7,7 +7,7 @@
   - has_products: {Boolean} Whether the current page has products
   - enable_sorting: {Boolean}
   - products_per_page: {Number} Current page size
-  - pills_source: {String} 'activities' or 'size'
+  - pills_source: {String} 'activities', 'size' or 'kind' (activities switches to kind when an activity is active)
   - action_url: {String} URL the products-per-page form submits to
 
   Usage:
@@ -18,21 +18,40 @@
   {%- liquid
     assign pills_source = pills_source | default: 'activities'
     assign activities_filter = null
+    assign size_filter = null
+    assign kind_filter = null
+    assign activity_source_filter = null
 
     for filter in results.filters
-      if pills_source == 'size'
-        if filter.param_name == 'filter.p.m.custom_features.custom_size'
-          assign activities_filter = filter
-          break
-        endif
-      elsif filter.param_name == 'filter.p.m.custom_features.activities'
-        assign activities_filter = filter
-        break
-      elsif filter.param_name == 'filter.p.m.features.activities'
-        assign activities_filter = filter
-        break
-      endif
+      case filter.param_name
+        when 'filter.p.m.custom_features.custom_size'
+          assign size_filter = filter
+        when 'filter.p.m.custom_features.kind'
+          assign kind_filter = filter
+        when 'filter.p.m.custom_features.activities', 'filter.p.m.features.activities'
+          if activity_source_filter == null
+            assign activity_source_filter = filter
+          endif
+      endcase
     endfor
+
+    comment
+      Once an activity is chosen (activity menu links), activity pills switch to kind pills so shoppers can narrow by product type.
+    endcomment
+    if pills_source == 'activities' and activity_source_filter and kind_filter
+      if activity_source_filter.active_values.size > 0
+        assign pills_source = 'kind'
+      endif
+    endif
+
+    case pills_source
+      when 'size'
+        assign activities_filter = size_filter
+      when 'kind'
+        assign activities_filter = kind_filter
+      else
+        assign activities_filter = activity_source_filter
+    endcase
   -%}
 
   <div
@@ -47,7 +66,7 @@
         comment
           Size pills keep the filter's own order (XS, S, M...). Activities put active values first under AND.
         endcomment
-        if activities_filter.operator == 'AND' and pills_source != 'size'
+        if activities_filter.operator == 'AND' and pills_source == 'activities'
           assign active_activity_values = activities_filter.values | where: 'active', true
           assign inactive_activity_values = activities_filter.values | where: 'active', false
           assign activity_values = active_activity_values | concat: inactive_activity_values
@@ -58,7 +77,7 @@
         <div class="child-collections-scroll">
           <div class="child-collections-list">
             {%- for value in activity_values -%}
-              {%- if pills_source == 'size' and value.count == 0 and value.active == false -%}
+              {%- if pills_source != 'activities' and value.count == 0 and value.active == false -%}
                 {%- continue -%}
               {%- endif -%}
               {%- if value.count == 0 and value.active == false -%}
