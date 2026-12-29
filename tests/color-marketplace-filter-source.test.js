@@ -13,6 +13,19 @@ describe("color marketplace filter badges", () => {
     expect(facets.match(/render 'color-marketplace-badge'/g)?.length).toBeGreaterThanOrEqual(2);
   });
 
+  test("every badge resolves its color by metaobject ID, not by the translated label", () => {
+    const facets = readProjectFile("snippets/facets.liquid");
+    const renders = facets.match(/render 'color-marketplace-badge',[\s\S]*?%}/g);
+
+    expect(renders).toHaveLength(3);
+    renders.forEach((render) => {
+      expect(render).toMatch(/value: (active_)?value\.value,/);
+      expect(render).toContain("color_map: color_marketplace_map");
+    });
+    expect(facets).toContain("for entry in shop.metaobjects.color_marketplace.values");
+    expect(readProjectFile("snippets/color-marketplace-badge.liquid")).toContain("if color_map contains entry_marker");
+  });
+
   test("badge prefers a native swatch then a hex map for known marketplace colors", () => {
     const source = readProjectFile("snippets/color-marketplace-badge.liquid");
 

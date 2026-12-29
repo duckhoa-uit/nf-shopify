@@ -23,6 +23,16 @@
   assign total_active_values = 0
   assign default_presentation = 'text'
   assign sale_off_filter_param = 'filter.p.m.custom.sale_off'
+
+  comment
+    Filter labels are translated, so badges match entries by metaobject ID: "|id:handle:hex|id:handle:hex|".
+    Loops stop at 50 entries. Don't paginate: it would follow the product grid's ?page.
+  endcomment
+  assign color_marketplace_map = '|'
+  for entry in shop.metaobjects.color_marketplace.values
+    assign entry_id = entry.system.id | append: '' | split: '/' | last
+    assign color_marketplace_map = color_marketplace_map | append: entry_id | append: ':' | append: entry.system.handle | append: ':' | append: entry.hex_code.value | append: '|'
+  endfor
   if results.url
     assign results_url = results.url
   else
@@ -79,7 +89,8 @@
             {%- endfor -%}
             {%- if filter_type == 'vertical' -%}
               <div class="active-facets active-facets-desktop">
-                {%- assign nf_active_count = total_active_values -%}<div class="active-facets-vertical-filter mb-4">
+                {%- assign nf_active_count = total_active_values -%}
+                <div class="active-facets-vertical-filter mb-4">
                   {%- unless results.filters == empty -%}
                     <h2
                       class="facets__heading facets__heading--vertical "
@@ -106,6 +117,8 @@
                                   {%- if filter.param_name contains 'color_marketplace' -%}
                                     {% render 'color-marketplace-badge',
                                       label: active_value.label,
+                                      value: active_value.value,
+                                      color_map: color_marketplace_map,
                                       swatch: active_value.swatch
                                     %}
                                   {%- endif -%}
@@ -267,7 +280,12 @@
                               <span class="facet-checkbox__text flex w-full items-center justify-between" aria-hidden="true">
                                 <div class="facet-checkbox__text-label text-foreground flex items-center gap-2 text-[0.9375rem] leading-[1.125rem] capitalize {% if value.active %} font-semibold{% endif %}">
                                   {%- if is_color_marketplace -%}
-                                    {% render 'color-marketplace-badge', label: value.label, swatch: value.swatch %}
+                                    {% render 'color-marketplace-badge',
+                                      label: value.label,
+                                      value: value.value,
+                                      color_map: color_marketplace_map,
+                                      swatch: value.swatch
+                                    %}
                                   {%- endif -%}
                                   {{- value.label | escape }}
                                 </div>
@@ -532,7 +550,11 @@
               {{ 'products.facets.sort_button' | t }}
             {%- endif -%}
           </span>
-          {%- if nf_active_count > 0 -%}<span class="mobile-facets__count">{{ nf_active_count }}</span><span class="mobile-facets__result-count">· {{ results.products_count }}</span>{%- endif -%}<span class="mobile-facets__open-label small-hide">
+          {%- if nf_active_count > 0 -%}
+            <span class="mobile-facets__count">{{ nf_active_count }}</span
+            ><span class="mobile-facets__result-count">· {{ results.products_count }}</span>
+          {%- endif -%}
+          <span class="mobile-facets__open-label small-hide">
             {%- if enable_filtering -%}
               {{ 'products.facets.filter_button' | t }}
             {%- endif -%}
@@ -640,7 +662,12 @@
                                 <span class="facet-checkbox__text w-full" aria-hidden="true">
                                   <span class="facet-checkbox__text-label inline-flex items-center gap-2 capitalize">
                                     {%- if is_color_marketplace -%}
-                                      {% render 'color-marketplace-badge', label: value.label, swatch: value.swatch %}
+                                      {% render 'color-marketplace-badge',
+                                        label: value.label,
+                                        value: value.value,
+                                        color_map: color_marketplace_map,
+                                        swatch: value.swatch
+                                      %}
                                     {%- endif -%}
                                     {{- value.label | escape }}
                                   </span> ({{- value.count -}})

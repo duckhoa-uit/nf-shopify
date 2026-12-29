@@ -3,13 +3,16 @@
 
   Renders a square color chip for `custom_features.color_marketplace` filter
   values. Prefers a native Search & Discovery swatch, then a hex map aligned
-  with the legacy Prestashop PLP chips.
+  with the legacy Prestashop PLP chips. Colors resolve by metaobject ID, so they
+  don't depend on the translated label; the label is only a fallback.
 
   @param {string} label - Filter value label (required)
+  @param {string} [value] - Filter value, the entry's metaobject GID
+  @param {string} [color_map] - "|id:handle:hex|" list of color_marketplace entries
   @param {object} [swatch] - Optional Shopify swatch drop
 
   @example
-    {% render 'color-marketplace-badge', label: value.label, swatch: value.swatch %}
+  {% render 'color-marketplace-badge', label: value.label, value: value.value, color_map: color_marketplace_map, swatch: value.swatch %}
 {% enddoc %}
 
 {%- liquid
@@ -17,6 +20,17 @@
   assign color_key = badge_label | handleize | downcase
   assign badge_hex = ''
   assign badge_modifier = ''
+  assign marketplace_hex = ''
+
+  assign entry_id = value | append: '' | split: '/' | last
+  if entry_id != blank
+    assign entry_marker = '|' | append: entry_id | append: ':'
+    if color_map contains entry_marker
+      assign entry_parts = color_map | split: entry_marker | last | split: '|' | first | split: ':'
+      assign color_key = entry_parts[0]
+      assign marketplace_hex = entry_parts[1] | default: '' | strip
+    endif
+  endif
 
   if color_key == 'multicolor'
     assign badge_hex = 'multicolor'
@@ -30,8 +44,10 @@
   endif
 
   if badge_hex == blank
-    assign marketplace_entry = shop.metaobjects.color_marketplace[color_key]
-    assign marketplace_hex = marketplace_entry.hex_code.value | default: '' | strip
+    if marketplace_hex == blank
+      assign marketplace_entry = shop.metaobjects.color_marketplace[color_key]
+      assign marketplace_hex = marketplace_entry.hex_code.value | default: '' | strip
+    endif
     if marketplace_hex != blank
       unless marketplace_hex contains '#'
         assign marketplace_hex = '#' | append: marketplace_hex
@@ -183,14 +199,7 @@
   }
 
   .color-marketplace-badge--multicolor {
-    background: linear-gradient(
-      135deg,
-      #ff0000 0%,
-      #ffff00 25%,
-      #00ff00 50%,
-      #0000ff 75%,
-      #800080 100%
-    );
+    background: linear-gradient(135deg, #ff0000 0%, #ffff00 25%, #00ff00 50%, #0000ff 75%, #800080 100%);
   }
 
   .color-marketplace-badge--swatch {
