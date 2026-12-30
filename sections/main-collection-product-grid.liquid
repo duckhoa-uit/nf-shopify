@@ -85,7 +85,7 @@
         <!-- Product Grid Container -->
         <div class="product-grid-wrapper {% if collection.products.size == 0 %}full-width{% endif %}">
           <div
-            class="product-grid-container {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            class="product-grid-container"
             id="ProductGridContainer"
             {% if settings.animations_reveal_on_scroll %}
               data-cascade
@@ -120,7 +120,7 @@
                       {%- assign lazy_load = true -%}
                     {%- endif -%}
                     <li
-                      class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                      class="grid__item{% if settings.animations_reveal_on_scroll and lazy_load %} scroll-trigger animate--slide-in{% endif %}"
                       {% if settings.animations_reveal_on_scroll %}
                         data-cascade
                         style="--animation-order: {{ forloop.index }};"

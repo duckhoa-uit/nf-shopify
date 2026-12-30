@@ -95,7 +95,7 @@
           >
             {% assign skip_card_product_styles = false %}
             {%- for block in section.blocks -%}
-              {% assign lazy_load = false %}
+              {% assign lazy_load = true %}
               {%- if forloop.index > 2 -%}
                 {%- assign lazy_load = true -%}
               {%- endif -%}

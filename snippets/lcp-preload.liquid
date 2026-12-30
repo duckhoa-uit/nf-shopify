@@ -1,0 +1,31 @@
+{%- comment -%}
+  Preloads the main image of the page (the LCP image) with high priority.
+
+  The page markup sits behind about 500 KB of head and menu code, so the browser finds the main image late.
+  This snippet reads the image from the rendered page, so the preload always matches the image shown:
+  - an <img> that starts with `data-lcp-image src="..." srcset="..." sizes="..."` (product cards)
+  - the mobile video poster of the EComposer home page (`MOBPOSTER='...'`)
+  If neither is found, nothing is output.
+
+  Accepts:
+  - page_content: {String} content_for_layout (required)
+{%- endcomment -%}
+{%- liquid
+  assign lcp_parts = page_content | split: 'data-lcp-image '
+  if lcp_parts.size > 1
+    assign lcp_tag = lcp_parts[1] | split: '>' | first
+    assign lcp_src = lcp_tag | split: 'src="' | slice: 1, 1 | first | split: '"' | first
+    assign lcp_srcset = lcp_tag | split: 'srcset="' | slice: 1, 1 | first | split: '"' | first | strip_newlines | strip
+    assign lcp_sizes = lcp_tag | split: 'sizes="' | slice: 1, 1 | first | split: '"' | first
+  elsif request.page_type == 'index'
+    assign lcp_parts = page_content | split: "MOBPOSTER='"
+    if lcp_parts.size > 1
+      assign lcp_poster = lcp_parts[1] | split: "'" | first
+    endif
+  endif
+-%}
+{%- if lcp_src != blank -%}
+  <link rel="preload" as="image" href="{{ lcp_src }}" imagesrcset="{{ lcp_srcset }}" imagesizes="{{ lcp_sizes }}" fetchpriority="high">
+{%- elsif lcp_poster != blank -%}
+  <link rel="preload" as="image" href="{{ lcp_poster }}" media="(max-width: 767px)" fetchpriority="high">
+{%- endif -%}

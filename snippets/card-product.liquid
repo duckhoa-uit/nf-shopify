@@ -203,11 +203,11 @@
               data-original-srcset="{%- if model_image.width >= 200 -%}{{ model_image | image_url: width: 200 }} 200w,{%- endif -%}{%- if model_image.width >= 300 -%}{{ model_image | image_url: width: 300 }} 300w,{%- endif -%}{%- if model_image.width >= 400 -%}{{ model_image | image_url: width: 400 }} 400w,{%- endif -%}{%- if model_image.width >= 500 -%}{{ model_image | image_url: width: 500 }} 500w{%- endif -%}"
             >
               <img
-                src="{{ model_image | image_url: width: 400 }}"
+                {% if lazy_load == false %}data-lcp-image {% endif %}src="{{ model_image | image_url: width: 400 }}"
                 srcset="{%- if model_image.width >= 200 -%}{{ model_image | image_url: width: 200 }} 200w,{%- endif -%}{%- if model_image.width >= 300 -%}{{ model_image | image_url: width: 300 }} 300w,{%- endif -%}{%- if model_image.width >= 400 -%}{{ model_image | image_url: width: 400 }} 400w,{%- endif -%}{%- if model_image.width >= 500 -%}{{ model_image | image_url: width: 500 }} 500w{%- endif -%}"
                 sizes="(min-width: 990px) calc(33.33vw - 2rem), (min-width: 750px) calc(50vw - 1.5rem), calc(50vw - 1rem)"
                 alt="{{ model_image.alt | escape }}"
-                loading="lazy"
+                {% if lazy_load == false %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}
                 decoding="async"
                 width="{{ model_image.width }}"
                 height="{{ model_image.height }}"
