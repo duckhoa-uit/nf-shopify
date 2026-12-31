@@ -1,0 +1,25 @@
+/* nf-pdp-fix.css — 31.12.2026
+   Pryvodyt holovnu knopku PDP do dyzajn-manualu Northfinder.
+   Bulo zmirjano na zhyvii storintsi: fon #121212, radius 3px, vysota 44px,
+   letter-spacing normal. Manual: chervonyj, radius 4, 48/52 px, rozriadka.
+   #C72D0C, a ne #E3350E, bo napys 14px bilym na #E3350E daie 4,39:1 —
+   nyzhche porohu AA. Na #C72D0C vyhodyt 5,5:1.
+   Tema na Tailwind (py-3, rounded-3), tomu @layer theme + !important —
+   bez nioho utility-shar vygraie. */
+@layer theme {
+  .northfinder-product-page .product-form__submit.button--primary {
+    background-color: #C72D0C !important;
+    color: #FFFFFF !important;
+    border-radius: 4px !important;
+    min-height: 48px !important;
+    letter-spacing: 0.06em !important;
+  }
+  .northfinder-product-page .product-form__submit.button--primary:hover {
+    background-color: #AD270A !important;
+  }
+  @media (max-width: 749px) {
+    .northfinder-product-page .product-form__submit.button--primary {
+      min-height: 52px !important;
+    }
+  }
+}

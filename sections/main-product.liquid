@@ -60,6 +60,8 @@
     >
   {%- endif -%}
 
+  {{ 'nf-pdp-fix.css' | asset_url | stylesheet_tag }}
+
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
 
   <div class="page-width">
