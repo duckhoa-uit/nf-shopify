@@ -1,0 +1,38 @@
+/* nf-pdp-sticky.css - mobile sticky add-to-cart bar on the product page */
+.nf-sticky-atc{
+  position:fixed;left:0;right:0;bottom:0;z-index:1000;
+  display:none;align-items:center;gap:12px;
+  padding:10px 20px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  background:#fff;
+  box-shadow:0 -1px 0 #D5D8DA;
+  transform:translateY(110%);
+  transition:transform .18s ease-out;
+}
+@media (max-width:749px){.nf-sticky-atc{display:flex}}
+.nf-sticky-atc.is-on{transform:translateY(0)}
+.nf-sticky-atc__price{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.nf-sticky-atc__now{font-size:17px;font-weight:600;white-space:nowrap}
+.nf-sticky-atc__was{font-size:13px;font-weight:400;color:#6B6B6B;text-decoration:line-through;white-space:nowrap}
+.nf-sticky-atc__was:empty{display:none}
+.nf-sticky-atc__btn{
+  flex:1 1 auto;min-width:0;
+  height:48px;padding:0 20px;border:0;border-radius:4px;
+  background:#C72D0C;color:#fff;
+  font:inherit;font-size:14px;font-weight:600;line-height:1;
+  letter-spacing:.06em;text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  cursor:pointer;
+}
+.nf-sticky-atc__btn:hover{background:#AD270A}
+.nf-sticky-atc__btn:focus-visible{outline:2px solid #121212;outline-offset:2px}
+.nf-sticky-atc__btn[disabled]{background:#D5D8DA;color:#6B6B6B;cursor:default}
+/* keep the floating widgets clear of the bar while it is shown */
+html.nf-sticky-on #bon-loyalty-btn,
+html.nf-sticky-on #cookiescript_badge{
+  transform:translateY(calc(-1 * var(--nf-sticky-h,68px))) !important;
+}
+@media (min-width:750px){
+  html.nf-sticky-on #bon-loyalty-btn,
+  html.nf-sticky-on #cookiescript_badge{transform:none !important}
+}

@@ -61,6 +61,8 @@
   {%- endif -%}
 
   {{ 'nf-pdp-fix.css' | asset_url | stylesheet_tag }}
+  {{ 'nf-pdp-sticky.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'nf-pdp-sticky.js' | asset_url }}" defer="defer"></script>
 
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
 
